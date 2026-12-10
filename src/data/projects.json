@@ -1,0 +1,114 @@
+[
+  {
+    "type": "image",
+    "title": "MotoLedger",
+    "description": "An internal business-management PWA designed for a used-motorcycle operation. It brings motorcycle inventory, purchase capital, service and operating expenses, cash movement, savings, and business performance into one organized workspace.",
+    "descriptionId": "PWA manajemen bisnis internal yang dirancang untuk operasional jual-beli motor bekas. Aplikasi ini menyatukan inventaris motor, modal pembelian, biaya servis dan operasional, arus kas, tabungan, serta performa usaha dalam satu ruang kerja.",
+    "details": "The product work includes inventory and sold-status tracking, purchase and service cost records, owner cash outflows, savings accounts, role-based workspace access, monthly business targets, analytics, reporting, and data export/restore workflows.",
+    "detailsId": "Pengembangan produk mencakup pencatatan inventaris dan status terjual, modal pembelian dan biaya servis, pengeluaran kas Owner, rekening tabungan, akses workspace berbasis peran, target usaha bulanan, analitik, laporan, serta alur ekspor dan pemulihan data.",
+    "media": "",
+    "role": "Full-stack product development · Internal business PWA",
+    "roleId": "Pengembangan produk full-stack · PWA bisnis internal",
+    "year": "2026",
+    "category": "Product",
+    "image": "./Asset/img/projects/motoledger-overview.webp",
+    "gallery": [
+      "./Asset/img/projects/motoledger-overview.webp",
+      "./Asset/img/projects/motoledger-analytics.webp",
+      "./Asset/img/projects/motoledger-management.webp"
+    ],
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Docker",
+      "JavaScript"
+    ],
+    "url": "https://github.com/firgiahmadsuryaman/motoledger-professional"
+  },
+  {
+    "type": "image",
+    "title": "WealthPilot",
+    "description": "A personal finance dashboard that organizes transactions, cash flow, investments, and financial goals. It separates invested principal from current market value and profit/loss so long-term financial progress is easier to understand.",
+    "descriptionId": "Dashboard keuangan pribadi untuk mengelola transaksi, arus kas, investasi, dan target keuangan. Modal yang diinvestasikan dipisahkan dari nilai pasar saat ini serta untung/rugi agar perkembangan keuangan jangka panjang lebih mudah dipahami.",
+    "details": "The project includes a transaction ledger, balance validation, weighted-average cost calculations, market monitoring for SPY and USD/IDR, flexible financial targets, and CSV export. Gold-price snapshots are entered manually from Tring!; the application does not execute trades or connect to a broker account.",
+    "detailsId": "Proyek ini mencakup ledger transaksi, validasi saldo, perhitungan harga pokok rata-rata tertimbang, pemantauan pasar SPY dan USD/IDR, target keuangan fleksibel, serta ekspor CSV. Snapshot harga emas dimasukkan secara manual dari Tring!; aplikasi ini tidak mengeksekusi transaksi atau terhubung ke akun broker.",
+    "media": "",
+    "role": "Personal finance product · Dashboard & analytics",
+    "roleId": "Produk keuangan pribadi · Dashboard & analitik",
+    "year": "2026",
+    "category": "Finance",
+    "image": "./Asset/img/projects/wealthpilot-market-monitor.webp",
+    "gallery": [
+      "./Asset/img/projects/wealthpilot-market-monitor.webp"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "https://github.com/firgiahmadsuryaman/wealthpilot-personal-finance-dashboard"
+  },
+  {
+    "type": "image",
+    "title": "Attendance UTI",
+    "description": "A web-based academic attendance prototype for Universitas Teknokrat Indonesia. It brings together Admin, Lecturer, and Student dashboards, course schedules, QR/token attendance sessions, face enrollment and verification, attendance reports, and PDF/Excel exports.",
+    "descriptionId": "Prototipe presensi akademik berbasis web untuk Universitas Teknokrat Indonesia. Sistem ini menggabungkan dashboard Admin, Dosen, dan Mahasiswa, jadwal mata kuliah, sesi presensi QR/token, pendaftaran dan verifikasi wajah, laporan kehadiran, serta ekspor PDF/Excel.",
+    "details": "Face enrollment uses guided camera samples. Attendance verification checks face profile matching, session token, approved course enrollment, the session time window, and duplicate attendance. Blink/head-movement checks are basic liveness safeguards, not production-grade anti-spoofing. The prototype is not connected to the university’s official academic system.",
+    "detailsId": "Pendaftaran wajah menggunakan panduan sampel kamera. Verifikasi presensi memeriksa kecocokan profil wajah, token sesi, status pengambilan mata kuliah yang disetujui, batas waktu sesi, dan presensi ganda. Pemeriksaan kedipan/gerakan kepala merupakan perlindungan liveness dasar, bukan anti-spoofing tingkat produksi. Prototipe ini belum terhubung ke sistem akademik resmi universitas.",
+    "media": "",
+    "role": "Academic attendance · Face verification prototype",
+    "roleId": "Presensi akademik · Prototipe verifikasi wajah",
+    "year": "2026",
+    "category": "Education",
+    "image": "./Asset/img/projects/attendance-admin.webp",
+    "gallery": [
+      "./Asset/img/projects/attendance-admin.webp",
+      "./Asset/img/projects/attendance-login.webp",
+      "./Asset/img/projects/attendance-programs.webp"
+    ],
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "MySQL / SQLite",
+      "OpenCV",
+      "MediaPipe"
+    ],
+    "url": "https://github.com/firgiahmadsuryaman/smart-attendance-uti"
+  },
+  {
+    "type": "image",
+    "title": "WisataKu",
+    "subtitle": "Lampung Tourism Platform",
+    "description": "A tourism discovery platform focused on destinations across Lampung. The experience brings destination exploration, search and category filters, destination details, ratings and reviews, and an analytics dashboard into one connected tourism product.",
+    "descriptionId": "Platform penjelajahan wisata yang berfokus pada destinasi di Lampung. Pengalaman produk ini menggabungkan eksplorasi destinasi, pencarian dan filter kategori, detail tempat wisata, rating dan ulasan, serta dashboard analitik dalam satu ekosistem pariwisata.",
+    "details": "The public project documentation describes three connected components: a NestJS and TypeScript REST API with Prisma and PostgreSQL, a Next.js admin CMS, and an Android application built with React Native Expo. Documented modules include destination and category management, user accounts, favorites, reviews, destination details, and tourism analytics.",
+    "detailsId": "Dokumentasi proyek publik menjelaskan tiga komponen yang saling terhubung: REST API berbasis NestJS dan TypeScript dengan Prisma serta PostgreSQL, CMS admin berbasis Next.js, dan aplikasi Android menggunakan React Native Expo. Modul yang didokumentasikan mencakup pengelolaan destinasi dan kategori, akun pengguna, favorit, ulasan, detail wisata, serta analitik pariwisata.",
+    "media": "",
+    "role": "Tourism technology · Web CMS & Android ecosystem",
+    "roleId": "Teknologi pariwisata · CMS web & ekosistem Android",
+    "year": "2026",
+    "category": "Travel",
+    "image": "./Asset/img/projects/wisataku-home.webp",
+    "gallery": [
+      "./Asset/img/projects/wisataku-home.webp",
+      "./Asset/img/projects/wisataku-explore.webp",
+      "./Asset/img/projects/wisataku-analytics.webp"
+    ],
+    "stack": [
+      "NestJS",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Next.js",
+      "React Native Expo"
+    ],
+    "url": "https://github.com/firgiahmadsuryaman/SaiBumi-Explore",
+    "sourceLabel": "GitHub source · SaiBumi Explore"
+  }
+]
