@@ -317,7 +317,7 @@
     var paper = document.getElementById('cv-paper');
     if (!scale || !viewport || !paper) return;
     scale.style.transform = 'scale(' + zoom + ')';
-    scale.style.marginBottom = Math.max(0, (paper.offsetHeight * (zoom - 1))) + 'px';
+    scale.style.marginBottom = (paper.offsetHeight * (zoom - 1)) + 'px';
     document.getElementById('zoom-label').textContent = Math.round(zoom * 100) + '%';
   }
   function fitZoom() {
