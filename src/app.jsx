@@ -325,16 +325,18 @@ function App() {
         <Portfolio onProject={setProject}/>
         <section className="cv-promo section-wrap" aria-labelledby="cv-promo-title">
           <div className="cv-promo-copy">
-            <span className="eyebrow">FREE COMMUNITY TOOL / OPEN TO EVERYONE</span>
-            <h2 id="cv-promo-title">YOUR NEXT OPPORTUNITY<br/>STARTS WITH A CV<span className="accent">.</span></h2>
-            <p>Build a clear, professional CV for your next job, internship, scholarship, or project opportunity. Four templates, live A4 preview, and free PDF export — no account required.</p>
-            <a className="cv-promo-link" href="/buat-cv-gratis/">BUAT CV GRATIS <ArrowUpRight size={17}/></a>
+            <span className="eyebrow">FREE COMMUNITY TOOL / GRATIS UNTUK SEMUA</span>
+            <h2 id="cv-promo-title">BUAT CV GRATIS ONLINE<br/>LEBIH SIAP MELAMAR<span className="accent">.</span></h2>
+            <p>Buat CV profesional secara gratis dengan contoh CV fresh graduate dan profesional yang sudah terisi. Pilih template CV ATS atau desain modern, edit dalam Bahasa Indonesia maupun English, lihat pratinjau A4, lalu download PDF tanpa registrasi.</p>
+            <a className="cv-promo-link" href="/buat-cv-gratis/">BUAT CV GRATIS SEKARANG <ArrowUpRight size={17}/></a>
+            <a className="cv-promo-language" href="/free-cv-builder/" lang="en">Prefer English? Open the English CV builder ↗</a>
           </div>
           <div className="cv-promo-features">
-            <span><b>01</b> FOUR PROFESSIONAL TEMPLATES</span>
-            <span><b>02</b> LIVE A4 DOCUMENT PREVIEW</span>
-            <span><b>03</b> FREE PDF EXPORT · NO LOGIN</span>
-            <span><b>04</b> DATA STAYS IN YOUR BROWSER</span>
+            <span><b>01</b> CONTOH CV FRESH GRADUATE & PROFESIONAL</span>
+            <span><b>02</b> 4 TEMPLATE CV · ATS CLASSIC & MODERN</span>
+            <span><b>03</b> BAHASA INDONESIA & ENGLISH</span>
+            <span><b>04</b> PRATINJAU A4 · DOWNLOAD PDF GRATIS</span>
+            <span><b>05</b> TANPA LOGIN · DATA DISIMPAN DI BROWSER</span>
           </div>
         </section>
         <Recognition/>
