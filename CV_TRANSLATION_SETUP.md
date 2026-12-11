@@ -11,7 +11,9 @@ The CV builder works without translation credentials. Indonesian and English inp
 
 Official documentation:
 - [Cloud Translation pricing and included monthly credit](https://cloud.google.com/products/translate/pricing)
-- [Supported languages](https://cloud.google.com/translate/docs/languages)
+- [Cloud Translation Basic v2 translate API](https://docs.cloud.google.com/translate/docs/reference/rest/v2/translate)
+- [API-key authentication](https://docs.cloud.google.com/translate/docs/authentication)
+- [Supported languages](https://docs.cloud.google.com/translate/docs/languages)
 
 ## 2. Create and restrict an API key
 
@@ -32,6 +34,8 @@ In the Vercel dashboard:
    - Value: the restricted Google API key
    - Environment: Production (add Preview too only when you intend to test previews).
 4. Save the variable and redeploy the project.
+
+For Vercel Preview deployments, add the same key to the Preview environment only when you intend to test translation. The endpoint automatically allows the current Vercel deployment host using the `VERCEL_URL` system variable. For a separate custom preview hostname, optionally add a comma-separated `CV_TRANSLATE_ALLOWED_ORIGINS` environment variable containing the exact HTTPS origin(s), without paths.
 
 The endpoint is available at \`/api/translate\`. The API key is read only by the server-side function and is never sent to the browser.
 
