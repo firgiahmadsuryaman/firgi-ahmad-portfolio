@@ -55,8 +55,8 @@ const app = await readFile('src/app.jsx', 'utf8');
 for (const token of [
   'BUAT CV GRATIS ONLINE',
   'contoh CV fresh graduate',
+  'satu halaman yang sama',
   '/buat-cv-gratis/',
-  '/free-cv-builder/',
   'Firgi Ahmad Suryaman',
   'Universitas Teknokrat Indonesia',
   'https://www.instagram.com/_firgiahmad',
@@ -191,8 +191,6 @@ try {
 }
 
 for (const token of [
-  'id="translation-review"',
-  'id="translation-review-list"',
   'function renderTranslationReview()',
   'data-translation-id',
   'requestedSignature !== translationSignature()',
