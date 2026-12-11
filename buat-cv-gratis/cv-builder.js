@@ -388,13 +388,13 @@
       ? uiText('noTranslate')
       : (ready ? uiText('updateTranslation') : uiText('translatePreview'));
     status.textContent = !needed
-      ? 'Bahasa input dan bahasa dokumen sudah sama.'
+      ? uiText('inputSame')
       : (ready
         ? uiText('translateReady')
         : uiText('translateNeeded'));
     if (download) download.title = needed && !ready
-      ? 'Terjemahkan CV sebelum membuat PDF ' + cvData.documentLanguage.toUpperCase()
-      : 'Download CV sebagai PDF';
+      ? uiText('translateDownloadTitle') + cvData.documentLanguage.toUpperCase()
+      : uiText('downloadTitle');
   }
 
   function decodeTranslation(value) {
