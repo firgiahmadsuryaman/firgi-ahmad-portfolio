@@ -6,42 +6,123 @@
   <meta name="theme-color" content="#080b12" />
   <meta name="author" content="Firgi Ahmad Suryaman" />
   <meta name="application-name" content="Firgi Ahmad Suryaman — Portfolio" />
-  <meta name="description" content="Official portfolio of Firgi Ahmad Suryaman, Informatics student at Universitas Teknokrat Indonesia and aspiring software engineer. Explore his software projects, technical skills, and product-building work." />
+  <meta name="description" content="Explore the portfolio of Firgi Ahmad Suryaman, an Informatics student at Universitas Teknokrat Indonesia focused on software engineering, backend and full-stack development, and building practical digital products." />
   <link rel="canonical" href="https://www.firgiahmad.web.id/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Firgi Ahmad Suryaman — Portfolio" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
   <meta property="og:url" content="https://www.firgiahmad.web.id/" />
+  <meta property="og:title" content="Firgi Ahmad Suryaman | Informatics Student & Software Developer" />
+  <meta property="og:description" content="Selected software projects, technical interests, and product-building work by Firgi Ahmad Suryaman." />
+  <meta property="og:image" content="https://www.firgiahmad.web.id/Asset/img/firgi-portrait.webp" />
+  <meta property="og:image:alt" content="Portrait of Firgi Ahmad Suryaman" />
+  <meta property="og:image:width" content="1254" />
+  <meta property="og:image:height" content="1254" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FIRGI AHMAD SURYAMAN | Informatics Student & Software Developer" />
-  <meta name="twitter:description" content="Selected software projects, product engineering, and technology work by Firgi Ahmad." />
+  <meta name="twitter:title" content="Firgi Ahmad Suryaman | Informatics Student & Software Developer" />
+  <meta name="twitter:description" content="Selected software projects, technical interests, and product-building work by Firgi Ahmad Suryaman." />
+  <meta name="twitter:image" content="https://www.firgiahmad.web.id/Asset/img/firgi-portrait.webp" />
+  <meta name="twitter:image:alt" content="Portrait of Firgi Ahmad Suryaman" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Firgi Ahmad Suryaman",
-    "url": "https://www.firgiahmad.web.id/",
-    "jobTitle": "Informatics Student and Software Developer",
-    "description": "Informatics student at Universitas Teknokrat Indonesia, interested in software engineering, backend and full-stack development, APIs, databases, and digital product development.",
-    "sameAs": [
-      "https://github.com/firgiahmadsuryaman",
-      "https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/"
-    ],
-    "knowsAbout": [
-      "Software Engineering",
-      "Full-Stack Development",
-      "Backend Development",
-      "Web Applications",
-      "APIs",
-      "Databases",
-      "Digital Product Development"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.firgiahmad.web.id/#person",
+        "name": "Firgi Ahmad Suryaman",
+        "url": "https://www.firgiahmad.web.id/",
+        "image": "https://www.firgiahmad.web.id/Asset/img/firgi-portrait.webp",
+        "jobTitle": "Informatics Student and Software Developer",
+        "description": "Informatics student at Universitas Teknokrat Indonesia, interested in software engineering, backend and full-stack development, APIs, databases, and digital product development.",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Teknokrat Indonesia",
+          "url": "https://teknokrat.ac.id/"
+        },
+        "sameAs": [
+          "https://github.com/firgiahmadsuryaman",
+          "https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/"
+        ],
+        "knowsAbout": [
+          "Software Engineering",
+          "Full-Stack Development",
+          "Backend Development",
+          "Web Applications",
+          "APIs",
+          "Databases",
+          "Digital Product Development"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.firgiahmad.web.id/#website",
+        "url": "https://www.firgiahmad.web.id/",
+        "name": "Firgi Ahmad Suryaman — Portfolio",
+        "inLanguage": ["en", "id"],
+        "publisher": {
+          "@id": "https://www.firgiahmad.web.id/#person"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://www.firgiahmad.web.id/#selected-projects",
+        "name": "Selected Software Projects by Firgi Ahmad Suryaman",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": 4,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "MotoLedger",
+              "description": "An internal business-management PWA for used-motorcycle inventory, purchase capital, operating expenses, cash flow, savings, and business reporting.",
+              "url": "https://github.com/firgiahmadsuryaman/motoledger-professional",
+              "author": {"@id": "https://www.firgiahmad.web.id/#person"}
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "WealthPilot",
+              "description": "A personal finance dashboard for transaction records, cash flow, investment tracking, and financial goals.",
+              "url": "https://github.com/firgiahmadsuryaman/wealthpilot-personal-finance-dashboard",
+              "author": {"@id": "https://www.firgiahmad.web.id/#person"}
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Attendance UTI",
+              "description": "A web-based academic attendance prototype with role-based dashboards, QR and token sessions, face enrollment and verification, and attendance reports.",
+              "url": "https://github.com/firgiahmadsuryaman/smart-attendance-uti",
+              "author": {"@id": "https://www.firgiahmad.web.id/#person"}
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "WisataKu",
+              "description": "A Lampung tourism discovery platform with destination exploration, search, category filters, ratings, reviews, and analytics.",
+              "url": "https://github.com/firgiahmadsuryaman/SaiBumi-Explore",
+              "author": {"@id": "https://www.firgiahmad.web.id/#person"}
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
-  <meta property="og:title" content="FIRGI AHMAD SURYAMAN | Informatics Student & Software Developer" />
-  <meta property="og:description" content="Selected software projects, product engineering, and technology work by Firgi Ahmad." />
-  <title>FIRGI AHMAD SURYAMAN | Informatics Student & Software Developer</title>
+  <title>Firgi Ahmad Suryaman | Informatics Student & Software Developer</title>
   <link rel="icon" href="./Asset/img/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="./Asset/img/firgi-portrait.webp" as="image" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,6 +134,6 @@
 </head>
 <body>
   <div id="root"></div>
-  <noscript><main style="background:#080b12;color:#f2f4f8;padding:40px;font-family:sans-serif"><h1>Firgi Ahmad Suryaman | Informatics Student & Software Builder</h1><p>Aktifkan JavaScript untuk membuka portfolio interaktif.</p><a style="color:#60a5fa" href="https://github.com/firgiahmadsuryaman">GitHub</a></main></noscript>
+  <noscript><main style="background:#080b12;color:#f2f4f8;padding:40px;font-family:sans-serif"><h1>Firgi Ahmad Suryaman | Informatics Student & Software Developer</h1><p>Portfolio of Firgi Ahmad Suryaman, an Informatics student at Universitas Teknokrat Indonesia. Explore selected projects in software engineering, backend and full-stack development, and digital product development.</p><ul><li><a href="https://github.com/firgiahmadsuryaman/motoledger-professional">MotoLedger</a> — internal motorcycle business management PWA.</li><li><a href="https://github.com/firgiahmadsuryaman/wealthpilot-personal-finance-dashboard">WealthPilot</a> — personal finance dashboard.</li><li><a href="https://github.com/firgiahmadsuryaman/smart-attendance-uti">Attendance UTI</a> — academic attendance web prototype.</li><li><a href="https://github.com/firgiahmadsuryaman/SaiBumi-Explore">WisataKu</a> — Lampung tourism discovery platform.</li></ul><p><a href="https://github.com/firgiahmadsuryaman">GitHub</a> · <a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/">LinkedIn</a></p><p>Enable JavaScript for the full interactive portfolio.</p></main></noscript>
 </body>
 </html>
