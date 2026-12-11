@@ -25,7 +25,8 @@
       "Docker",
       "JavaScript"
     ],
-    "url": "https://github.com/firgiahmadsuryaman/motoledger-professional"
+    "url": "https://github.com/firgiahmadsuryaman/motoledger-professional",
+    "detailUrl": "/projects/motoledger/"
   },
   {
     "type": "image",
@@ -51,7 +52,8 @@
       "CSS",
       "JavaScript"
     ],
-    "url": "https://github.com/firgiahmadsuryaman/wealthpilot-personal-finance-dashboard"
+    "url": "https://github.com/firgiahmadsuryaman/wealthpilot-personal-finance-dashboard",
+    "detailUrl": "/projects/wealthpilot/"
   },
   {
     "type": "image",
@@ -79,7 +81,8 @@
       "OpenCV",
       "MediaPipe"
     ],
-    "url": "https://github.com/firgiahmadsuryaman/smart-attendance-uti"
+    "url": "https://github.com/firgiahmadsuryaman/smart-attendance-uti",
+    "detailUrl": "/projects/attendance-uti/"
   },
   {
     "type": "image",
@@ -109,6 +112,7 @@
       "React Native Expo"
     ],
     "url": "https://github.com/firgiahmadsuryaman/SaiBumi-Explore",
-    "sourceLabel": "GitHub source · SaiBumi Explore"
+    "sourceLabel": "GitHub source · SaiBumi Explore",
+    "detailUrl": "/projects/wisataku/"
   }
 ]
