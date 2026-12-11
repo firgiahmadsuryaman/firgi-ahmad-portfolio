@@ -24,6 +24,7 @@
     inputLanguage: 'id',
     documentLanguage: 'id',
     demoMode: false,
+    demoType: '',
     translatedFields: {},
     translatedSignature: ''
   };
@@ -46,7 +47,7 @@
     ],
     skills: 'HTML, CSS, JavaScript, Python, SQL, Git, Komunikasi, Kerja tim, Pemecahan masalah',
     languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Intermediate',
-    inputLanguage: 'id', documentLanguage: 'id', demoMode: true
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'graduate'
   };
 
   var SAMPLE_PROFESSIONAL_ID = {
@@ -88,7 +89,7 @@
     ],
     skills: 'HTML, CSS, JavaScript, Python, SQL, Git, Communication, Teamwork, Problem Solving',
     languages: 'Indonesian — Native\nEnglish — Intermediate',
-    inputLanguage: 'en', documentLanguage: 'en', demoMode: true
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'graduate'
   };
 
   var SAMPLE_PROFESSIONAL_EN = {
@@ -112,10 +113,15 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true
   };
 
-  var cvData = clone(SAMPLE_GRADUATE_ID);
+  var UI_LANGUAGE_STORAGE_KEY = 'firgi_cv_ui_language_v1';
+  function storedInterfaceLanguage() {
+    try { return localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'id'; }
+    catch (error) { return 'id'; }
+  }
+  var UI_LANGUAGE = storedInterfaceLanguage();
+  var cvData = clone(UI_LANGUAGE === 'en' ? SAMPLE_GRADUATE_EN : SAMPLE_GRADUATE_ID);
   var renderData = cvData;
-  var renderLanguage = 'id';
-  var UI_LANGUAGE = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var renderLanguage = cvData.documentLanguage;
   var UI_TEXT = {
     id: {
       emptyExperience: 'Belum ada pengalaman. Tambahkan proyek kuliah, organisasi, magang, freelance, atau pekerjaan.',
