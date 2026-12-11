@@ -22,6 +22,9 @@ const requiredFiles = [
   'src/app.jsx',
   'src/styles.css',
   'src/data/projects.json',
+  'buat-cv-gratis/index.html',
+  'buat-cv-gratis/cv-builder.css',
+  'buat-cv-gratis/cv-builder.js',
 ];
 
 for (const file of requiredFiles) {
@@ -107,6 +110,35 @@ for (const project of projects) {
     console.error(`Incomplete project card: ${project.title}`);
     process.exitCode = 1;
   }
+}
+
+
+const cvHtml = await readFile('buat-cv-gratis/index.html', 'utf8');
+for (const token of [
+  'Buat CV profesional.',
+  'https://www.firgiahmad.web.id/buat-cv-gratis/',
+  'FAQPage',
+  'Tidak perlu akun',
+  'Tidak ada proses unggah CV ke server',
+]) {
+  if (!cvHtml.includes(token)) {
+    console.error('Missing free CV builder page content: ' + token);
+    process.exitCode = 1;
+  }
+}
+
+const cvScript = await readFile('buat-cv-gratis/cv-builder.js', 'utf8');
+try {
+  new Function(cvScript);
+} catch (error) {
+  console.error('CV builder JavaScript has a syntax error: ' + error.message);
+  process.exitCode = 1;
+}
+
+const sitemap = await readFile('sitemap.xml', 'utf8');
+if (!sitemap.includes('https://www.firgiahmad.web.id/buat-cv-gratis/')) {
+  console.error('The free CV builder URL is missing from sitemap.xml.');
+  process.exitCode = 1;
 }
 
 if (!process.exitCode) console.log('Portfolio checks passed.');
