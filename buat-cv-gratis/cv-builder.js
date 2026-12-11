@@ -449,7 +449,6 @@
       return;
     }
 
-    var previousLanguage = UI_LANGUAGE;
     var preserveDesign = {
       template: cvData.template,
       fontFamily: cvData.fontFamily,
