@@ -143,7 +143,15 @@
       photoAdded: 'Foto profil berhasil ditambahkan.',
       emptyReset: 'Formulir CV berhasil dikosongkan.',
       loadedSample: 'Contoh CV berhasil dimuat. Silakan ganti dengan data Anda.',
-      blankReady: 'CV kosong siap diisi.'
+      blankReady: 'CV kosong siap diisi.',
+      saveStatus: 'Tersimpan otomatis di perangkat ini',
+      storageFull: 'Penyimpanan browser penuh — hapus foto atau ekspor PDF',
+      downloadTitle: 'Download CV sebagai PDF',
+      translateDownloadTitle: 'Terjemahkan CV sebelum membuat PDF ',
+      demoDownloadConfirm: 'Anda masih menggunakan data contoh. Ganti data dengan informasi Anda sendiri sebelum mengunduh? Pilih OK untuk kembali mengedit, atau Cancel untuk tetap mencetak contoh.',
+      resetConfirm: 'Kosongkan seluruh data CV yang tersimpan di browser ini? Tindakan ini tidak dapat dibatalkan.',
+      blankConfirm: 'Mulai dari CV kosong? Data saat ini akan diganti.',
+      photoError: 'Foto tidak dapat diproses.'
     },
     en: {
       emptyExperience: 'No experience added yet. Add academic projects, student organizations, internships, freelance work, or employment.',
@@ -171,7 +179,15 @@
       photoAdded: 'Profile photo added.',
       emptyReset: 'The CV form has been cleared.',
       loadedSample: 'Example CV loaded. Replace it with your own details.',
-      blankReady: 'Your blank CV is ready.'
+      blankReady: 'Your blank CV is ready.',
+      saveStatus: 'Automatically saved on this device',
+      storageFull: 'Browser storage is full — remove the photo or export the PDF',
+      downloadTitle: 'Download CV as PDF',
+      translateDownloadTitle: 'Translate your CV before creating the ',
+      demoDownloadConfirm: 'You are still using sample information. Replace it with your own details before downloading? Choose OK to keep editing, or Cancel to print this sample.',
+      resetConfirm: 'Clear all CV information saved in this browser? This action cannot be undone.',
+      blankConfirm: 'Start with a blank CV? Your current content will be replaced.',
+      photoError: 'The photo could not be processed.'
     }
   };
   function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
@@ -200,10 +216,10 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cvData));
       var status = document.getElementById('save-status');
-      if (status) status.textContent = 'Tersimpan otomatis di perangkat ini';
+      if (status) status.textContent = uiText('saveStatus');
     } catch (error) {
       var statusEl = document.getElementById('save-status');
-      if (statusEl) statusEl.textContent = 'Penyimpanan browser penuh — hapus foto atau ekspor PDF';
+      if (statusEl) statusEl.textContent = uiText('storageFull');
       console.warn('CV local storage could not be saved:', error);
     }
   }
@@ -467,7 +483,7 @@
     var preview = document.getElementById('photo-preview');
     var remove = document.getElementById('remove-photo');
     if (cvData.photo) {
-      preview.innerHTML = '<img src="' + cvData.photo + '" alt="Foto profil CV">';
+      preview.innerHTML = '<img src="' + cvData.photo + '" alt="' + (UI_LANGUAGE === 'en' ? 'CV profile photo' : 'Foto profil CV') + '">';
       remove.hidden = false;
     } else {
       preview.textContent = 'FOTO';
@@ -727,7 +743,7 @@
     if (preview) window.setTimeout(fitZoom, 40);
   }
   function resetAll() {
-    if (!window.confirm('Kosongkan seluruh data CV yang tersimpan di browser ini? Tindakan ini tidak dapat dibatalkan.')) return;
+    if (!window.confirm(uiText('resetConfirm'))) return;
     var language = document.documentElement.lang === 'en' ? 'en' : 'id';
     cvData = clone(DEFAULT_DATA);
     cvData.inputLanguage = language;
@@ -742,18 +758,18 @@
   function compressPhoto(file) {
     return new Promise(function (resolve, reject) {
       if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
-        reject(new Error('Gunakan foto JPG, PNG, atau WebP.'));
+        reject(new Error(UI_LANGUAGE === 'en' ? 'Use a JPG, PNG, or WebP photo.' : 'Gunakan foto JPG, PNG, atau WebP.'));
         return;
       }
       if (file.size > 5 * 1024 * 1024) {
-        reject(new Error('Ukuran foto maksimal 5 MB.'));
+        reject(new Error(UI_LANGUAGE === 'en' ? 'The maximum photo size is 5 MB.' : 'Ukuran foto maksimal 5 MB.'));
         return;
       }
       var reader = new FileReader();
-      reader.onerror = function () { reject(new Error('Foto tidak dapat dibaca.')); };
+      reader.onerror = function () { reject(new Error(UI_LANGUAGE === 'en' ? 'The photo could not be read.' : 'Foto tidak dapat dibaca.')); };
       reader.onload = function () {
         var image = new Image();
-        image.onerror = function () { reject(new Error('File foto tidak valid.')); };
+        image.onerror = function () { reject(new Error(UI_LANGUAGE === 'en' ? 'The photo file is invalid.' : 'File foto tidak valid.')); };
         image.onload = function () {
           var max = 700;
           var ratio = Math.min(1, max / Math.max(image.width, image.height));
@@ -761,7 +777,7 @@
           canvas.width = Math.max(1, Math.round(image.width * ratio));
           canvas.height = Math.max(1, Math.round(image.height * ratio));
           var context = canvas.getContext('2d');
-          if (!context) { reject(new Error('Browser tidak mendukung pemrosesan foto.')); return; }
+          if (!context) { reject(new Error(UI_LANGUAGE === 'en' ? 'Your browser does not support photo processing.' : 'Browser tidak mendukung pemrosesan foto.')); return; }
           context.fillStyle = '#ffffff';
           context.fillRect(0, 0, canvas.width, canvas.height);
           context.drawImage(image, 0, 0, canvas.width, canvas.height);
@@ -773,7 +789,7 @@
     });
   }
   async function downloadPDF() {
-    if (cvData.demoMode && !window.confirm('Anda masih menggunakan data contoh. Ganti data dengan informasi Anda sendiri sebelum mengunduh? Pilih OK untuk kembali mengedit, atau Cancel untuk tetap mencetak contoh.')) return;
+    if (cvData.demoMode && !window.confirm(uiText('demoDownloadConfirm'))) return;
     if (cvData.documentLanguage !== cvData.inputLanguage && !translationReady()) {
       var translated = await translateCV();
       if (!translated) return;
@@ -892,7 +908,7 @@
         renderPreview();
         showToast(uiText('photoAdded'));
       }).catch(function (error) {
-        showToast(error.message || 'Foto tidak dapat diproses.');
+        showToast(error.message || uiText('photoError'));
       });
       event.target.value = '';
     });
@@ -907,7 +923,7 @@
     document.getElementById('download-button').addEventListener('click', downloadPDF);
     document.getElementById('reset-button').addEventListener('click', resetAll);
     document.getElementById('blank-cv-button').addEventListener('click', function () {
-      if (!window.confirm('Mulai dari CV kosong? Data saat ini akan diganti.')) return;
+      if (!window.confirm(uiText('blankConfirm'))) return;
       var language = document.documentElement.lang === 'en' ? 'en' : 'id';
       cvData = clone(DEFAULT_DATA);
       cvData.inputLanguage = language;
