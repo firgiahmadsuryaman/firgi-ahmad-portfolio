@@ -170,13 +170,15 @@
     return items.map(function (item) {
       var heading = item[headingKey] || '';
       var sub = item[subKey] || '';
+      var location = item.location || '';
+      var subline = [sub, location].filter(Boolean).map(escapeHtml).join(' · ');
       var date = item[dateKey] || '';
       var bullets = Array.isArray(item.bullets) ? item.bullets : [];
       var notes = bullets.length ? '<ul>' + bullets.map(function (line) { return '<li>' + escapeHtml(line) + '</li>'; }).join('') + '</ul>' : '';
       var extra = item[noteKey] ? '<p class="cv-note">' + escapeHtml(item[noteKey]) + '</p>' : '';
-      if (!heading && !sub && !date && !notes && !extra) return '';
+      if (!heading && !subline && !date && !notes && !extra) return '';
       return '<div class="cv-item"><div class="cv-item-head"><h3 class="cv-item-title">' + escapeHtml(heading) + '</h3><span class="cv-item-date">' + escapeHtml(date) + '</span></div>' +
-        (sub ? '<p class="cv-item-sub">' + escapeHtml(sub) + '</p>' : '') + notes + extra + '</div>';
+        (subline ? '<p class="cv-item-sub">' + subline + '</p>' : '') + notes + extra + '</div>';
     }).join('');
   }
   function summaryHtml() {
