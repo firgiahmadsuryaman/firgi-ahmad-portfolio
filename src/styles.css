@@ -299,3 +299,5 @@ html[data-motion=off] .idea-board,html[data-motion=off] .product-showcase{transi
 @media(max-width:1100px){.desktop-nav{gap:19px;margin-left:2%}}
 @media(max-width:800px){.cv-promo{grid-template-columns:1fr;gap:26px}.cv-promo-features{max-width:560px}.hero-tool-link{display:flex;width:fit-content}}
 @media(max-width:600px){.cv-promo{padding-top:44px;padding-bottom:44px}.cv-promo-copy h2{font-size:31px}.cv-promo-copy>p{font-size:11px}.cv-promo-features span{font-size:8px}}
+
+.cv-promo-language{display:inline-flex;margin:12px 0 0 14px;color:#9fc7ff;font-size:10px;font-weight:700;letter-spacing:.02em}.cv-promo-language:hover{color:#fff}@media(max-width:600px){.cv-promo-language{display:flex;margin:13px 0 0}}
