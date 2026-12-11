@@ -8,9 +8,7 @@
   <meta name="description" content="Buat CV online gratis dengan contoh CV fresh graduate dan profesional, 4 template CV ATS, editor Bahasa Indonesia & English, pratinjau A4, dan download PDF tanpa login.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.firgiahmad.web.id/buat-cv-gratis/">
-  <link rel="alternate" hreflang="id" href="https://www.firgiahmad.web.id/buat-cv-gratis/">
-  <link rel="alternate" hreflang="en" href="https://www.firgiahmad.web.id/free-cv-builder/">
-  <link rel="alternate" hreflang="x-default" href="https://www.firgiahmad.web.id/buat-cv-gratis/">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" href="/Asset/img/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/Asset/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/Asset/img/apple-touch-icon.png" sizes="180x180">
@@ -87,7 +85,13 @@
       <a href="#cara-pakai">Cara Pakai</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="header-link" href="#cv-builder">Mulai Buat CV <span aria-hidden="true">↗</span></a>
+    <div class="header-tools">
+      <div class="language-switch" role="group" aria-label="Pilih bahasa halaman">
+        <button type="button" data-ui-language="id" class="is-active" aria-pressed="true">ID</button>
+        <button type="button" data-ui-language="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="header-link" href="#cv-builder">Mulai Buat CV <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
   <main>
@@ -185,7 +189,7 @@
                     <strong>Foto profil</strong>
                     <small>Digunakan pada template Modern Sidebar dan Executive.</small>
                     <div class="photo-actions">
-                      <label class="file-button">Pilih foto<input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                      <label class="file-button"><span id="photo-pick-label">Pilih foto</span><input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
                       <button id="remove-photo" class="text-button" type="button" hidden>Hapus foto</button>
                     </div>
                   </div>
@@ -197,10 +201,10 @@
                     </div>
                   </div>
                   <div class="language-grid">
-                    <label class="field"><span>Bahasa yang digunakan untuk mengisi CV</span>
+                    <label class="field"><span id="input-language-label">Bahasa yang digunakan untuk mengisi CV</span>
                       <select id="input-language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
                     </label>
-                    <label class="field"><span>Bahasa dokumen yang akan diunduh</span>
+                    <label class="field"><span id="document-language-label">Bahasa dokumen yang akan diunduh</span>
                       <select id="document-language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select>
                     </label>
                   </div>
