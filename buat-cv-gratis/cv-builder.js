@@ -522,7 +522,7 @@
   function renderATS() {
     var experience = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var education = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
-    return '<div class="cv-doc template-ats"><header class="cv-header"><h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
+    return '<div class="cv-doc template-ats"><header class="cv-header"><h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       '<div class="cv-contact">' + contactLine() + '</div></header>' +
       section(docText('summary'), summaryHtml()) +
@@ -538,11 +538,11 @@
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-modern"><aside class="cv-sidebar">' +
       (renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="Foto profil">' : '') +
-      '<h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
+      '<h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       contact + section(docText('skills'), skillHtml(true)) + section(docText('languages'), languagesHtml()) +
       '</aside><div class="cv-main">' + section(docText('profile'), summaryHtml()) + section(docText('experience'), exp) +
-      section(docText('education'), edu) + section('Sertifikasi', certHtml()) + '</div></div>';
+      section(docText('education'), edu) + section(docText('certificates'), certHtml()) + '</div></div>';
   }
   function renderExecutive() {
     var exp = itemList(renderData.experiences, 'role', 'company', 'period', null);
@@ -550,14 +550,14 @@
     return '<div class="cv-doc template-executive">' + headerHtml(true, false) +
       '<div class="cv-body">' + section(docText('profile'), summaryHtml()) +
       '<div class="cv-two-col"><div>' + section(docText('experience'), exp) + section(docText('education'), edu) + '</div>' +
-      '<div>' + section(docText('skills'), skillHtml(true)) + section('Sertifikasi', certHtml()) + section(docText('languages'), languagesHtml()) + '</div></div></div></div>';
+      '<div>' + section(docText('skills'), skillHtml(true)) + section(docText('certificates'), certHtml()) + section(docText('languages'), languagesHtml()) + '</div></div></div></div>';
   }
   function renderSwiss() {
     var exp = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-swiss">' + headerHtml(false, false) +
       section(docText('profile'), summaryHtml()) + section(docText('experience'), exp) + section(docText('education'), edu) +
-      section(docText('skills'), skillHtml(false)) + section('Sertifikasi', certHtml()) + section(docText('languages'), languagesHtml()) + '</div>';
+      section(docText('skills'), skillHtml(false)) + section(docText('certificates'), certHtml()) + section(docText('languages'), languagesHtml()) + '</div>';
   }
   function renderPreview() {
     var target = document.getElementById('cv-render-target');
