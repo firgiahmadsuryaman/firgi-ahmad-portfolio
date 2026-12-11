@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo Static portfolio: dependencies are not required for deployment",
-  "buildCommand": "echo Static portfolio: serving index.html and Asset/ directly",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
   "outputDirectory": "."
 }
