@@ -229,3 +229,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .cv-doc{min-height:297mm!important}
   .cv-item,.cv-section{break-inside:avoid}
 }
+
+@media print{.paper-scale{margin-bottom:0!important}}
