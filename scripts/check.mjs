@@ -175,8 +175,8 @@ if (sitemap.includes('free-cv-builder/')) {
   process.exitCode = 1;
 }
 
-const vercel = JSON.parse(await readFile('vercel.json', 'utf8'));
-if (!Array.isArray(vercel.redirects) || !vercel.redirects.some((rule) =>
+const vercelRedirectConfig = JSON.parse(await readFile('vercel.json', 'utf8'));
+if (!Array.isArray(vercelRedirectConfig.redirects) || !vercelRedirectConfig.redirects.some((rule) =>
   rule.source === '/free-cv-builder/:path*' && rule.destination === '/buat-cv-gratis/' && rule.permanent === true
 )) {
   console.error('The retired English CV builder URL must permanently redirect to the single CV builder page.');
@@ -190,16 +190,9 @@ try {
   process.exitCode = 1;
 }
 
-for (const [label, html] of [['Indonesian', cvHtml], ['English', englishCvHtml]]) {
-  for (const token of ['id="translation-review"', 'id="translation-review-list"']) {
-    if (!html.includes(token)) {
-      console.error(label + ' CV page is missing its translated-text review editor: ' + token);
-      process.exitCode = 1;
-    }
-  }
-}
-
 for (const token of [
+  'id="translation-review"',
+  'id="translation-review-list"',
   'function renderTranslationReview()',
   'data-translation-id',
   'requestedSignature !== translationSignature()',
