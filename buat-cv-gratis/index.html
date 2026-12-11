@@ -207,6 +207,11 @@
                   <button id="translate-button" class="button button-translate" type="button">Terjemahkan & lihat pratinjau</button>
                   <p id="translation-status" class="translation-status" role="status" aria-live="polite">Pilih bahasa input dan bahasa dokumen.</p>
                   <p class="translation-disclaimer">Nama orang, email, nomor telepon, nama perusahaan atau institusi, serta tautan dipertahankan. Periksa kembali semua hasil terjemahan karena istilah pekerjaan dan konteks profesional dapat memerlukan penyuntingan.</p>
+                  <details id="translation-review" class="translation-review" hidden>
+                    <summary>Periksa dan edit hasil terjemahan sebelum mengunduh</summary>
+                    <div id="translation-review-list" class="translation-review-list"></div>
+                    <p class="translation-disclaimer">Perubahan di bagian ini hanya mengubah versi dokumen terjemahan. Teks asli yang Anda isi tetap tersimpan terpisah.</p>
+                  </details>
                 </div>
                 <div class="form-grid">
                   <label class="field field-wide"><span>Nama lengkap</span><input data-field="name" autocomplete="name" maxlength="100" placeholder="Contoh: Nama Lengkap Anda"></label>
