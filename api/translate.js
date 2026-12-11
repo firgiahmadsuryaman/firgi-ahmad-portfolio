@@ -63,6 +63,11 @@ function getClientKey(req) {
 
 function allowRate(ip) {
   const now = Date.now();
+  if (rateBuckets.size > 1_000) {
+    for (const [key, bucket] of rateBuckets) {
+      if (now - bucket.startedAt >= 60_000) rateBuckets.delete(key);
+    }
+  }
   const bucket = rateBuckets.get(ip);
   if (!bucket || now - bucket.startedAt >= 60_000) {
     rateBuckets.set(ip, { startedAt: now, count: 1 });
@@ -85,7 +90,7 @@ module.exports = async function translateCV(req, res) {
   }
 
   const contentLength = Number(req.headers["content-length"] || 0);
-  if (contentLength > 24_000) {
+  if (contentLength > 48_000) {
     return json(res, 413, { error: message(req, "requestSize") });
   }
 
