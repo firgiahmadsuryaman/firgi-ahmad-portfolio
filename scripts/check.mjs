@@ -151,6 +151,7 @@ try {
 }
 for (const token of [
   'function setInterfaceLanguage(language)',
+  'function sampleForLanguage(which, language)',
   'SAMPLE_GRADUATE_EN',
   'SAMPLE_PROFESSIONAL_EN',
   'applyStaticCopy()',
