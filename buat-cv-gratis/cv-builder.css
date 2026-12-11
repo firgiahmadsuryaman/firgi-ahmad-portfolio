@@ -274,3 +274,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media print{
   .sample-bar,.demo-notice{display:none!important}
 }
+
+.translation-review{margin-top:12px;padding-top:11px;border-top:1px solid #d8e3ef}
+.translation-review[hidden]{display:none}
+.translation-review summary{cursor:pointer;font-size:10px;font-weight:800;color:#1c3857;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.translation-review summary::-webkit-details-marker{display:none}
+.translation-review summary:after{content:'+';font-size:18px;font-weight:400;color:#2563eb}
+.translation-review[open] summary:after{content:'−'}
+.translation-review-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.translation-edit-field{display:flex;flex-direction:column;gap:5px}
+.translation-edit-field>span{font-size:9px;font-weight:700;color:#52677f}
+.translation-edit-field textarea{width:100%;min-height:54px;resize:vertical;border:1px solid #cdd9e7;border-radius:6px;padding:8px 9px;background:#fff;color:#172033;font-size:10px;line-height:1.55}
+.translation-edit-field textarea:focus{outline:2px solid #93b4dc;outline-offset:1px;border-color:#54769e}
+@media print{.translation-review{display:none!important}}
