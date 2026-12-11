@@ -275,3 +275,11 @@ html[data-motion=off] .idea-board,html[data-motion=off] .product-showcase{transi
 
 /* Accessible full-name text for search engines and assistive technology; visually unchanged. */
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* FA personal identity — refined Logo 8 monogram */
+.wordmark{gap:10px;font-family:var(--body);font-size:inherit;letter-spacing:0;white-space:nowrap}
+.wordmark .brand-symbol{width:36px;height:30px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 0 9px #168bff35)}
+.wordmark .brand-name{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--ink);align-self:center;margin:0;line-height:1}
+.footer-wordmark .brand-symbol{width:40px;height:31px}
+.footer-wordmark .brand-name{font-size:11px}
+@media(max-width:600px){.wordmark{gap:8px}.wordmark .brand-symbol{width:32px;height:27px}.wordmark .brand-name{font-size:10px;letter-spacing:.13em}}

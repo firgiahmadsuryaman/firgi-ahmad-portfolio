@@ -72,7 +72,7 @@ function Header({ enabled, onToggle }) {
   }, []);
   const links = [['portfolio', 'Projects'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
-    <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home">FIRGI<span>®</span></a>
+    <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions">
       <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Pause animations' : 'Enable animations'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
@@ -328,7 +328,7 @@ function App() {
         <Journey/>
         <Contact/>
       </main>
-      <footer className="footer"><a className="wordmark" href="#home">FIRGI<span>®</span></a><span>© {new Date().getFullYear()} FIRGI AHMAD SURYAMAN. BUILT WITH PURPOSE.</span><div><a href="https://github.com/firgiahmadsuryaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="#contact" aria-label="Contact"><ArrowUpRight size={18}/></a></div></footer>
+      <footer className="footer"><a className="wordmark footer-wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a><span>© {new Date().getFullYear()} FIRGI AHMAD SURYAMAN. BUILT WITH PURPOSE.</span><div><a href="https://github.com/firgiahmadsuryaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="#contact" aria-label="Contact"><ArrowUpRight size={18}/></a></div></footer>
       <AnimatePresence>{project && <ProjectDialog key={project.title} project={project} onClose={close}/>}</AnimatePresence>
     </MotionConfig>
   </MotionContext.Provider>;
