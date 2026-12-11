@@ -115,6 +115,67 @@
   var cvData = clone(SAMPLE_GRADUATE_ID);
   var renderData = cvData;
   var renderLanguage = 'id';
+  var UI_LANGUAGE = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var UI_TEXT = {
+    id: {
+      emptyExperience: 'Belum ada pengalaman. Tambahkan proyek kuliah, organisasi, magang, freelance, atau pekerjaan.',
+      emptyEducation: 'Belum ada pendidikan yang ditambahkan.',
+      emptyCertification: 'Belum ada sertifikasi atau pelatihan.',
+      experience: 'Pengalaman', education: 'Pendidikan', certification: 'Sertifikasi',
+      remove: 'Hapus', role: 'Peran / posisi / nama proyek', rolePlaceholder: 'Contoh: Anggota tim pengembang aplikasi',
+      organization: 'Perusahaan / organisasi / institusi', organizationPlaceholder: 'Nama organisasi atau tempat kegiatan',
+      period: 'Periode', location: 'Lokasi', locationPlaceholder: 'Bandar Lampung',
+      contribution: 'Kontribusi / pencapaian (satu poin per baris)', contributionPlaceholder: 'Tuliskan kontribusi yang benar-benar Anda lakukan...',
+      school: 'Institusi pendidikan', schoolPlaceholder: 'Nama sekolah / universitas', degree: 'Gelar / jurusan / IPK (opsional)',
+      degreePlaceholder: 'S1 Informatika, IPK 3.75/4.00', graduation: 'Periode / tahun lulus', city: 'Kota',
+      achievement: 'Prestasi atau kegiatan relevan (opsional)', achievementPlaceholder: 'Prestasi akademik, organisasi, atau topik tugas akhir...',
+      certificationName: 'Nama sertifikasi / pelatihan', issuer: 'Penerbit', year: 'Tahun',
+      inputSame: 'Bahasa input dan bahasa dokumen sudah sama.',
+      translateReady: 'Terjemahan siap. Periksa isi CV sebelum mengunduh PDF.',
+      translateNeeded: 'Isi CV akan dikirim ke Google Cloud Translation saat Anda meminta terjemahan.',
+      noTranslate: 'Tidak perlu diterjemahkan', updateTranslation: 'Perbarui terjemahan', translatePreview: 'Terjemahkan & lihat pratinjau',
+      translateSending: 'Mengirim teks yang diperlukan ke Google Cloud Translation. Jangan tutup halaman ini.',
+      translating: 'Sedang menerjemahkan…', noText: 'Belum ada teks yang perlu diterjemahkan.',
+      translationSuccess: 'Terjemahan siap. Silakan periksa pratinjau CV.',
+      languageSame: 'Bahasa CV sudah sesuai. Tidak perlu diterjemahkan.',
+      previewPending: 'Pratinjau masih menggunakan bahasa input. Terjemahkan dahulu untuk melihat hasil ',
+      document: 'Dokumen: ',
+      photoAdded: 'Foto profil berhasil ditambahkan.',
+      emptyReset: 'Formulir CV berhasil dikosongkan.',
+      loadedSample: 'Contoh CV berhasil dimuat. Silakan ganti dengan data Anda.',
+      blankReady: 'CV kosong siap diisi.'
+    },
+    en: {
+      emptyExperience: 'No experience added yet. Add academic projects, student organizations, internships, freelance work, or employment.',
+      emptyEducation: 'No education has been added yet.',
+      emptyCertification: 'No certifications or training have been added yet.',
+      experience: 'Experience', education: 'Education', certification: 'Certification',
+      remove: 'Remove', role: 'Role / position / project title', rolePlaceholder: 'Example: Application development team member',
+      organization: 'Company / organization / institution', organizationPlaceholder: 'Organization or workplace name',
+      period: 'Period', location: 'Location', locationPlaceholder: 'Jakarta, Indonesia',
+      contribution: 'Contributions / achievements (one bullet per line)', contributionPlaceholder: 'Describe contributions you actually made...',
+      school: 'School / university', schoolPlaceholder: 'School or university name', degree: 'Degree / major / GPA (optional)',
+      degreePlaceholder: 'B.Sc. in Informatics, GPA 3.75/4.00', graduation: 'Period / graduation year', city: 'City',
+      achievement: 'Academic achievements or relevant activities (optional)', achievementPlaceholder: 'Academic awards, student activities, or final-year project...',
+      certificationName: 'Certification / training name', issuer: 'Issuer', year: 'Year',
+      inputSame: 'Your input and document languages are the same.',
+      translateReady: 'Translation is ready. Review your CV before downloading the PDF.',
+      translateNeeded: 'CV text will be sent to Google Cloud Translation only when you request a translation.',
+      noTranslate: 'Translation not needed', updateTranslation: 'Update translation', translatePreview: 'Translate & preview',
+      translateSending: 'Sending the required text to Google Cloud Translation. Please keep this page open.',
+      translating: 'Translating…', noText: 'There is no text to translate yet.',
+      translationSuccess: 'Translation is ready. Please review your CV preview.',
+      languageSame: 'The CV is already in the selected language.',
+      previewPending: 'The preview still uses the input language. Translate it to see the ',
+      document: 'Document: ',
+      photoAdded: 'Profile photo added.',
+      emptyReset: 'The CV form has been cleared.',
+      loadedSample: 'Example CV loaded. Replace it with your own details.',
+      blankReady: 'Your blank CV is ready.'
+    }
+  };
+  function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
+
   var zoom = 0.78;
   var toastTimer = null;
 
@@ -308,13 +369,13 @@
     var ready = translationReady();
     button.disabled = !needed;
     button.textContent = !needed
-      ? 'Tidak perlu diterjemahkan'
-      : (ready ? 'Perbarui terjemahan' : 'Terjemahkan & lihat pratinjau');
+      ? uiText('noTranslate')
+      : (ready ? uiText('updateTranslation') : uiText('translatePreview'));
     status.textContent = !needed
       ? 'Bahasa input dan bahasa dokumen sudah sama.'
       : (ready
-        ? 'Terjemahan siap. Periksa isi CV sebelum mengunduh PDF.'
-        : 'Isi CV akan dikirim ke Google Cloud Translation saat Anda meminta terjemahan.');
+        ? uiText('translateReady')
+        : uiText('translateNeeded'));
     if (download) download.title = needed && !ready
       ? 'Terjemahkan CV sebelum membuat PDF ' + cvData.documentLanguage.toUpperCase()
       : 'Download CV sebagai PDF';
@@ -328,7 +389,7 @@
 
   function translateCV() {
     if (cvData.documentLanguage === cvData.inputLanguage) {
-      showToast('Bahasa CV sudah sesuai. Tidak perlu diterjemahkan.');
+      showToast(uiText('languageSame'));
       return Promise.resolve(true);
     }
 
@@ -339,7 +400,7 @@
       saveData();
       renderPreview();
       updateTranslationUI();
-      showToast('Belum ada teks yang perlu diterjemahkan.');
+      showToast(uiText('noText'));
       return Promise.resolve(true);
     }
 
@@ -347,9 +408,9 @@
     var status = document.getElementById('translation-status');
     if (button) {
       button.disabled = true;
-      button.textContent = 'Sedang menerjemahkan…';
+      button.textContent = uiText('translating');
     }
-    if (status) status.textContent = 'Mengirim teks yang diperlukan ke Google Cloud Translation. Jangan tutup halaman ini.';
+    if (status) status.textContent = uiText('translateSending');
 
     return fetch('/api/translate', {
       method: 'POST',
@@ -380,7 +441,7 @@
       saveData();
       renderPreview();
       updateTranslationUI();
-      showToast('Terjemahan siap. Silakan periksa pratinjau CV.');
+      showToast(uiText('translationSuccess'));
       return true;
     }).catch(function (error) {
       if (status) status.textContent = error.message || 'Terjemahan gagal. Silakan coba lagi.';
@@ -399,7 +460,7 @@
     saveData();
     renderAll();
     fitZoom();
-    showToast('Contoh CV berhasil dimuat. Silakan ganti dengan data Anda.');
+    showToast(uiText('loadedSample'));
   }
 
   function updatePhotoPreview() {
@@ -422,46 +483,46 @@
   function renderExperiences() {
     var container = document.getElementById('experience-list');
     if (!cvData.experiences.length) {
-      container.innerHTML = '<div class="empty-list">Belum ada pengalaman. Anda dapat menambahkan proyek kuliah, organisasi, magang, freelance, atau pekerjaan.</div>';
+      container.innerHTML = '<div class="empty-list">' + uiText('emptyExperience') + '</div>';
       return;
     }
     container.innerHTML = cvData.experiences.map(function (item, index) {
-      return '<article class="dynamic-card"><div class="dynamic-card-head"><span>Pengalaman #' + (index + 1) + '</span><button class="remove-item" type="button" data-remove="experiences" data-index="' + index + '">Hapus</button></div><div class="form-grid">' +
-        field('Peran / posisi / nama proyek', item.role, 'experiences', index, 'role', 'Contoh: Anggota tim pengembang aplikasi', true) +
-        field('Perusahaan / organisasi / institusi', item.company, 'experiences', index, 'company', 'Nama organisasi atau tempat kegiatan', true) +
-        field('Periode', item.period, 'experiences', index, 'period', 'Jan 2025 – Mar 2025', false) +
-        field('Lokasi', item.location, 'experiences', index, 'location', 'Bandar Lampung', false) +
-        textAreaField('Kontribusi / pencapaian (satu poin per baris)', (item.bullets || []).join('\n'), 'experiences', index, 'bullets', 'Tuliskan kontribusi yang benar-benar Anda lakukan...') +
+      return '<article class="dynamic-card"><div class="dynamic-card-head"><span>' + uiText('experience') + ' #' + (index + 1) + '</span><button class="remove-item" type="button" data-remove="experiences" data-index="' + index + '">' + uiText('remove') + '</button></div><div class="form-grid">' +
+        field(uiText('role'), item.role, 'experiences', index, 'role', uiText('rolePlaceholder'), true) +
+        field(uiText('organization'), item.company, 'experiences', index, 'company', uiText('organizationPlaceholder'), true) +
+        field(uiText('period'), item.period, 'experiences', index, 'period', 'Jan 2025 – Mar 2025', false) +
+        field(uiText('location'), item.location, 'experiences', index, 'location', uiText('locationPlaceholder'), false) +
+        textAreaField(uiText('contribution'), (item.bullets || []).join('\n'), 'experiences', index, 'bullets', uiText('contributionPlaceholder')) +
         '</div></article>';
     }).join('');
   }
   function renderEducations() {
     var container = document.getElementById('education-list');
     if (!cvData.educations.length) {
-      container.innerHTML = '<div class="empty-list">Belum ada pendidikan yang ditambahkan.</div>';
+      container.innerHTML = '<div class="empty-list">' + uiText('emptyEducation') + '</div>';
       return;
     }
     container.innerHTML = cvData.educations.map(function (item, index) {
-      return '<article class="dynamic-card"><div class="dynamic-card-head"><span>Pendidikan #' + (index + 1) + '</span><button class="remove-item" type="button" data-remove="educations" data-index="' + index + '">Hapus</button></div><div class="form-grid">' +
-        field('Institusi pendidikan', item.school, 'educations', index, 'school', 'Nama sekolah / universitas', true) +
-        field('Gelar / jurusan / IPK (opsional)', item.degree, 'educations', index, 'degree', 'S1 Informatika, IPK 3.75/4.00', true) +
-        field('Periode / tahun lulus', item.period, 'educations', index, 'period', '2023 – 2027', false) +
-        field('Kota', item.location, 'educations', index, 'location', 'Bandar Lampung', false) +
-        textAreaField('Prestasi atau kegiatan relevan (opsional)', item.note, 'educations', index, 'note', 'Prestasi akademik, organisasi, atau topik tugas akhir...') +
+      return '<article class="dynamic-card"><div class="dynamic-card-head"><span>' + uiText('education') + ' #' + (index + 1) + '</span><button class="remove-item" type="button" data-remove="educations" data-index="' + index + '">' + uiText('remove') + '</button></div><div class="form-grid">' +
+        field(uiText('school'), item.school, 'educations', index, 'school', uiText('schoolPlaceholder'), true) +
+        field(uiText('degree'), item.degree, 'educations', index, 'degree', uiText('degreePlaceholder'), true) +
+        field(uiText('graduation'), item.period, 'educations', index, 'period', '2023 – 2027', false) +
+        field(uiText('city'), item.location, 'educations', index, 'location', uiText('locationPlaceholder'), false) +
+        textAreaField(uiText('achievement'), item.note, 'educations', index, 'note', uiText('achievementPlaceholder')) +
         '</div></article>';
     }).join('');
   }
   function renderCertifications() {
     var container = document.getElementById('certification-list');
     if (!cvData.certifications.length) {
-      container.innerHTML = '<div class="empty-list">Belum ada sertifikasi atau pelatihan.</div>';
+      container.innerHTML = '<div class="empty-list">' + uiText('emptyCertification') + '</div>';
       return;
     }
     container.innerHTML = cvData.certifications.map(function (item, index) {
-      return '<article class="dynamic-card"><div class="dynamic-card-head"><span>Sertifikasi #' + (index + 1) + '</span><button class="remove-item" type="button" data-remove="certifications" data-index="' + index + '">Hapus</button></div><div class="form-grid">' +
-        field('Nama sertifikasi / pelatihan', item.name, 'certifications', index, 'name', 'Nama sertifikasi', true) +
-        field('Penerbit', item.issuer, 'certifications', index, 'issuer', 'Lembaga penerbit', false) +
-        field('Tahun', item.year, 'certifications', index, 'year', '2026', false) +
+      return '<article class="dynamic-card"><div class="dynamic-card-head"><span>' + uiText('certification') + ' #' + (index + 1) + '</span><button class="remove-item" type="button" data-remove="certifications" data-index="' + index + '">' + uiText('remove') + '</button></div><div class="form-grid">' +
+        field(uiText('certificationName'), item.name, 'certifications', index, 'name', uiText('certificationName'), true) +
+        field(uiText('issuer'), item.issuer, 'certifications', index, 'issuer', uiText('issuer'), false) +
+        field(uiText('year'), item.year, 'certifications', index, 'year', '2026', false) +
         '</div></article>';
     }).join('');
   }
@@ -583,8 +644,8 @@
     var pending = cvData.documentLanguage !== cvData.inputLanguage && !translationReady();
     var previewStatus = document.getElementById('preview-language-status');
     if (previewStatus) previewStatus.textContent = pending
-      ? 'Pratinjau masih menggunakan bahasa input. Terjemahkan dahulu untuk melihat hasil ' + cvData.documentLanguage.toUpperCase() + '.'
-      : 'Dokumen: ' + cvData.documentLanguage.toUpperCase();
+      ? uiText('previewPending') + cvData.documentLanguage.toUpperCase() + '.'
+      : uiText('document') + cvData.documentLanguage.toUpperCase();
     updateTranslationUI();
   }
   function renderAll() {
@@ -676,7 +737,7 @@
     switchTab('profile');
     switchMobilePreview(false);
     fitZoom();
-    showToast('Formulir CV berhasil dikosongkan.');
+    showToast(uiText('emptyReset'));
   }
   function compressPhoto(file) {
     return new Promise(function (resolve, reject) {
@@ -829,7 +890,7 @@
         updatePhotoPreview();
         saveData();
         renderPreview();
-        showToast('Foto profil berhasil ditambahkan.');
+        showToast(uiText('photoAdded'));
       }).catch(function (error) {
         showToast(error.message || 'Foto tidak dapat diproses.');
       });
@@ -856,7 +917,7 @@
       switchTab('profile');
       switchMobilePreview(false);
       fitZoom();
-      showToast('CV kosong siap diisi.');
+      showToast(uiText('blankReady'));
     });
     document.getElementById('zoom-out').addEventListener('click', function () { setZoom(zoom - 0.06); });
     document.getElementById('zoom-in').addEventListener('click', function () { setZoom(zoom + 0.06); });
