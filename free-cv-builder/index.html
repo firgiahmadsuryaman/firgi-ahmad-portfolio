@@ -35,7 +35,7 @@
         "@type":"WebApplication",
         "@id":"https://www.firgiahmad.web.id/free-cv-builder/#app",
         "name":"Free CV Builder — Firgi Ahmad",
-        "url":"https://www.firgiahmad.web.id/buat-cv-gratis/",
+        "url":"https://www.firgiahmad.web.id/free-cv-builder/",
         "applicationCategory":"BusinessApplication",
         "operatingSystem":"Any",
         "browserRequirements":"Requires JavaScript and a modern browser",
@@ -63,10 +63,10 @@
         "name":"How to create a free online CV and download it as a PDF",
         "inLanguage":"en",
         "step":[
-          {"@type":"HowToStep","name":"Pilih contoh atau mulai dari kosong","text":"Gunakan contoh CV fresh graduate atau profesional sebagai panduan, atau kosongkan formulir untuk memulai dari awal."},
-          {"@type":"HowToStep","name":"Isi data diri dan pengalaman","text":"Lengkapi identitas, ringkasan, pengalaman kerja atau proyek, pendidikan, sertifikasi, dan keahlian dengan informasi yang benar."},
-          {"@type":"HowToStep","name":"Pilih template dan bahasa dokumen","text":"Pilih salah satu dari empat template. Tentukan bahasa input dan bahasa dokumen PDF."},
-          {"@type":"HowToStep","name":"Periksa pratinjau dan unduh PDF","text":"Tinjau hasil A4, periksa ejaan serta hasil terjemahan bila digunakan, lalu simpan dokumen sebagai PDF melalui browser."}
+          {"@type":"HowToStep","name":"Choose an example or start from scratch","text":"Load a ready-to-edit fresh graduate or professional CV example, or choose a blank form to start from scratch."},
+          {"@type":"HowToStep","name":"Enter your details and experience","text":"Add accurate contact details, a professional summary, work or project experience, education, certifications, and skills."},
+          {"@type":"HowToStep","name":"Choose a template and document language","text":"Select one of the four templates and choose the input language and the language for your PDF document."},
+          {"@type":"HowToStep","name":"Review the preview and download your PDF","text":"Review the A4 document and check spelling and any translated wording before saving it as a PDF through your browser."}
         ]
       }
     ]
@@ -84,7 +84,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="/">Portfolio</a>
-      <a href="#cara-pakai">How it works</a>
+      <a href="#how-it-works">How it works</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="header-link" href="#cv-builder">Start building <span aria-hidden="true">↗</span></a>
@@ -219,9 +219,9 @@
                 </div>
               </div>
               <div class="form-section">
-                <div class="section-title-row"><div><span class="panel-kicker">PROFILE SUMMARY</span><h3>Ringkasan Profesional</h3></div><span class="optional-label">Recommended: 2–4 sentences</span></div>
-                <label class="field"><span>Describe your skills, focus, and professional value</span><textarea data-field="summary" rows="5" maxlength="900" placeholder="Saya adalah mahasiswa / profesional yang memiliki minat pada ... Memiliki pengalaman dalam ... dan terbiasa menggunakan ..."></textarea></label>
-                <p class="field-help">Tulis informasi yang benar dan relevan dengan posisi yang dilamar. Hindari klaim atau angka yang tidak dapat dibuktikan.</p>
+                <div class="section-title-row"><div><span class="panel-kicker">PROFILE SUMMARY</span><h3>Professional Summary</h3></div><span class="optional-label">Recommended: 2–4 sentences</span></div>
+                <label class="field"><span>Describe your skills, focus, and professional value</span><textarea data-field="summary" rows="5" maxlength="900" placeholder="I am a student / professional interested in ... I have experience with ... and I am comfortable using ..."></textarea></label>
+                <p class="field-help">Use accurate information that is relevant to the role. Avoid claims or metrics you cannot support.</p>
               </div>
             </section>
 
@@ -245,13 +245,13 @@
 
             <section class="form-panel" data-panel="skills" role="tabpanel" hidden>
               <div class="form-section">
-                <div class="section-title-row"><div><span class="panel-kicker">CORE COMPETENCIES</span><h3>Keahlian</h3></div></div>
-                <label class="field"><span>Key skills (separate each skill with a comma)</span><textarea data-field="skills" rows="4" maxlength="700" placeholder="Microsoft Excel, Komunikasi, Python, Project Management"></textarea></label>
+                <div class="section-title-row"><div><span class="panel-kicker">CORE COMPETENCIES</span><h3>Skills</h3></div></div>
+                <label class="field"><span>Key skills (separate each skill with a comma)</span><textarea data-field="skills" rows="4" maxlength="700" placeholder="Microsoft Excel, Communication, Python, Project Management"></textarea></label>
                 <p class="field-help">Include hard and soft skills relevant to the role you are applying for.</p>
               </div>
               <div class="form-section">
                 <div class="section-title-row"><div><span class="panel-kicker">LANGUAGES</span><h3>Languages</h3></div></div>
-                <label class="field"><span>One language per line</span><textarea data-field="languages" rows="4" maxlength="350" placeholder="Bahasa Indonesia — Native&#10;Bahasa Inggris — Intermediate"></textarea></label>
+                <label class="field"><span>One language per line</span><textarea data-field="languages" rows="4" maxlength="350" placeholder="Indonesian — Native&#10;English — Intermediate"></textarea></label>
               </div>
             </section>
 
@@ -266,7 +266,7 @@
                   <button type="button" class="color-option" data-color="#166534" style="--swatch:#166534" aria-label="Green"></button>
                   <button type="button" class="color-option" data-color="#7f1d1d" style="--swatch:#7f1d1d" aria-label="Burgundy"></button>
                   <button type="button" class="color-option" data-color="#3730a3" style="--swatch:#3730a3" aria-label="Indigo"></button>
-                  <input id="custom-color" type="color" value="#172b45" aria-label="Pilih warna kustom">
+                  <input id="custom-color" type="color" value="#172b45" aria-label="Choose a custom color">
                 </div></label>
               </div>
               <div class="form-section">
@@ -281,16 +281,16 @@
           <div class="preview-toolbar">
             <div><span class="panel-kicker">LIVE DOCUMENT</span><strong>A4 Preview</strong><small id="preview-language-status">Document: Indonesian</small><small>210 × 297 mm · Tampilan estimasi</small></div>
             <div class="preview-actions">
-              <button id="zoom-out" type="button" aria-label="Perkecil pratinjau">−</button><span id="zoom-label">Fit</span><button id="zoom-in" type="button" aria-label="Perbesar pratinjau">+</button><button id="fit-preview" type="button">Fit</button>
+              <button id="zoom-out" type="button" aria-label="Zoom out preview">−</button><span id="zoom-label">Fit</span><button id="zoom-in" type="button" aria-label="Zoom in preview">+</button><button id="fit-preview" type="button">Fit</button>
             </div>
           </div>
           <div class="paper-viewport" id="paper-viewport">
             <div class="paper-scale" id="paper-scale"><article id="cv-paper" class="cv-paper" aria-label="Dokumen CV"><div id="cv-render-target"></div></article></div>
           </div>
-          <div class="preview-footer"><span><i></i> Pratinjau diperbarui otomatis</span><span>PDF dibuat melalui browser Anda</span></div>
+          <div class="preview-footer"><span><i></i> Pratinjau diperbarui otomatis</span><span>PDF is generated in your browser</span></div>
         </section>
       </div>
-      <div class="mobile-preview-switch" aria-label="Pilih tampilan">
+      <div class="mobile-preview-switch" aria-label="Choose a view">
         <button id="mobile-editor-button" type="button" class="is-active">Editor</button>
         <button id="mobile-preview-button" type="button">A4 Preview</button>
       </div>
