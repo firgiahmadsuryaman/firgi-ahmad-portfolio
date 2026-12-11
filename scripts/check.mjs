@@ -42,7 +42,7 @@ for (const file of requiredFiles) {
 
 const html = await readFile('index.html', 'utf8');
 for (const token of [
-  'FIRGI AHMAD SURYAMAN',
+  'Firgi Ahmad Suryaman',
   'firgi-portrait.webp',
   './Asset/dist/locale.js',
 ]) {
@@ -121,8 +121,9 @@ for (const token of [
   'Buat CV profesional.',
   'https://www.firgiahmad.web.id/buat-cv-gratis/',
   'FAQPage',
-  'Tidak perlu akun',
-  'tidak ada proses unggah CV ke server',
+  'Gratis tanpa registrasi',
+  'Website tidak menyimpan CV di server',
+  'Google Cloud Translation',
 ]) {
   if (!cvHtml.includes(token)) {
     console.error('Missing free CV builder page content: ' + token);
