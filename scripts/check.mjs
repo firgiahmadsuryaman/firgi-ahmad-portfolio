@@ -25,6 +25,9 @@ const requiredFiles = [
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
+  'free-cv-builder/index.html',
+  'api/translate.js',
+  'CV_TRANSLATION_SETUP.md',
 ];
 
 for (const file of requiredFiles) {
@@ -136,8 +139,41 @@ try {
 }
 
 const sitemap = await readFile('sitemap.xml', 'utf8');
-if (!sitemap.includes('https://www.firgiahmad.web.id/buat-cv-gratis/')) {
-  console.error('The free CV builder URL is missing from sitemap.xml.');
+for (const cvUrl of [
+  'https://www.firgiahmad.web.id/buat-cv-gratis/',
+  'https://www.firgiahmad.web.id/free-cv-builder/',
+]) {
+  if (!sitemap.includes(cvUrl)) {
+    console.error('Missing CV builder URL in sitemap.xml: ' + cvUrl);
+    process.exitCode = 1;
+  }
+}
+
+const englishCvHtml = await readFile('free-cv-builder/index.html', 'utf8');
+for (const token of [
+  '<html lang="en">',
+  'Free Online CV Builder',
+  'https://www.firgiahmad.web.id/free-cv-builder/',
+  'hreflang="id"',
+  'hreflang="en"',
+]) {
+  if (!englishCvHtml.includes(token)) {
+    console.error('Missing English CV builder SEO content: ' + token);
+    process.exitCode = 1;
+  }
+}
+
+const translateApi = await readFile('api/translate.js', 'utf8');
+try {
+  new Function('module', 'process', 'fetch', 'setTimeout', 'clearTimeout', translateApi);
+} catch (error) {
+  console.error('Translation API JavaScript has a syntax error: ' + error.message);
+  process.exitCode = 1;
+}
+
+const translationSetup = await readFile('CV_TRANSLATION_SETUP.md', 'utf8');
+if (!translationSetup.includes('GOOGLE_TRANSLATE_API_KEY') || !translationSetup.includes('Vercel')) {
+  console.error('Missing Google Translation deployment instructions.');
   process.exitCode = 1;
 }
 
