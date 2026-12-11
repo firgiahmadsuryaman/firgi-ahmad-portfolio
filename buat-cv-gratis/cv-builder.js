@@ -37,7 +37,8 @@
     summary: 'Mahasiswa Informatika tingkat akhir yang memiliki minat dalam pengembangan aplikasi web, backend, dan pengelolaan basis data. Terbiasa bekerja dalam tim proyek perkuliahan, menyusun kebutuhan aplikasi, membangun fitur, serta melakukan pengujian dasar. Ingin mengembangkan kemampuan sebagai Junior Software Developer.',
     experiences: [
       { role: 'Anggota Tim Pengembang', company: 'Proyek Kuliah — Aplikasi Inventaris Kampus (Contoh)', period: '2025', location: 'Bandar Lampung', bullets: ['Membangun halaman pengelolaan data barang menggunakan HTML, CSS, dan JavaScript.', 'Membantu merancang tabel basis data dan menghubungkan formulir dengan proses penyimpanan.', 'Melakukan pengujian alur tambah, ubah, dan hapus data bersama anggota tim.'] },
-      { role: 'Staf Divisi Acara', company: 'Organisasi Mahasiswa Informatika (Contoh)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Membantu menyusun agenda kegiatan dan koordinasi kebutuhan acara.', 'Berkolaborasi dengan anggota divisi lain untuk memastikan kegiatan berjalan sesuai jadwal.'] }
+      { role: 'Staf Divisi Acara', company: 'Organisasi Mahasiswa Informatika (Contoh)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Membantu menyusun agenda kegiatan dan koordinasi kebutuhan acara.', 'Berkolaborasi dengan anggota divisi lain untuk memastikan kegiatan berjalan sesuai jadwal.'] },
+      { role: 'Relawan Koordinator Publikasi', company: 'Seminar Teknologi Kampus (Contoh)', period: '2024', location: 'Bandar Lampung', bullets: ['Menyiapkan informasi kegiatan untuk kanal media sosial organisasi.', 'Membantu dokumentasi dan distribusi materi publikasi kepada peserta.'] }
     ],
     educations: [
       { school: 'Universitas Contoh Lampung', degree: 'S1 Informatika | IPK 3,75/4,00 (Contoh)', period: '2022 – 2026', location: 'Bandar Lampung', note: 'Proyek akhir: Pengembangan aplikasi inventaris berbasis web (Contoh).' }
@@ -58,7 +59,8 @@
     summary: 'Profesional pemasaran digital dengan pengalaman simulasi dalam pengelolaan kampanye media sosial, penyusunan kalender konten, dan analisis performa. Terbiasa bekerja dengan target, membuat laporan berkala, dan berkolaborasi dengan tim kreatif untuk meningkatkan kualitas komunikasi digital.',
     experiences: [
       { role: 'Digital Marketing Specialist', company: 'Perusahaan Simulasi Nusantara (Contoh)', period: '2023 – 2025', location: 'Jakarta', bullets: ['Menyusun kalender konten bulanan untuk beberapa kanal media sosial.', 'Memantau jangkauan, interaksi, dan performa kampanye menggunakan dashboard analitik.', 'Berkolaborasi dengan tim desain untuk menyiapkan materi promosi sesuai brief.'] },
-      { role: 'Social Media Intern', company: 'Studio Kreatif Contoh', period: '2022 – 2023', location: 'Jakarta', bullets: ['Membantu penjadwalan konten dan riset tren industri.', 'Menyusun rekap mingguan performa konten untuk evaluasi tim.'] }
+      { role: 'Social Media Intern', company: 'Studio Kreatif Contoh', period: '2022 – 2023', location: 'Jakarta', bullets: ['Membantu penjadwalan konten dan riset tren industri.', 'Menyusun rekap mingguan performa konten untuk evaluasi tim.'] },
+      { role: 'Content Marketing Associate', company: 'Mitra Digital Contoh', period: '2021 – 2022', location: 'Jakarta', bullets: ['Menulis dan mengoptimalkan deskripsi produk untuk kanal digital.', 'Membantu menyiapkan laporan performa konten dan rekomendasi editorial.'] }
     ],
     educations: [
       { school: 'Universitas Contoh Indonesia', degree: 'S1 Ilmu Komunikasi | IPK 3,70/4,00 (Contoh)', period: '2018 – 2022', location: 'Jakarta', note: 'Fokus pembelajaran: komunikasi digital dan strategi media.' }
@@ -79,7 +81,8 @@
     summary: 'Final-year Informatics student interested in web application development, backend engineering, and database management. Experienced in academic team projects, translating requirements into application features, and performing basic software testing. Seeking an opportunity to grow as a Junior Software Developer.',
     experiences: [
       { role: 'Development Team Member', company: 'Campus Inventory Web App — Academic Project (Sample)', period: '2025', location: 'Bandar Lampung', bullets: ['Built inventory management pages using HTML, CSS, and JavaScript.', 'Helped design database tables and connect forms to data persistence workflows.', 'Tested create, update, and delete workflows with the project team.'] },
-      { role: 'Event Division Staff', company: 'Informatics Student Organization (Sample)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Helped prepare event schedules and coordinate event requirements.', 'Collaborated with other divisions to keep activities on schedule.'] }
+      { role: 'Event Division Staff', company: 'Informatics Student Organization (Sample)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Helped prepare event schedules and coordinate event requirements.', 'Collaborated with other divisions to keep activities on schedule.'] },
+      { role: 'Volunteer Communications Coordinator', company: 'Campus Technology Seminar (Sample)', period: '2024', location: 'Bandar Lampung', bullets: ['Prepared event announcements for the student organization’s social channels.', 'Assisted with event documentation and distribution of information to attendees.'] }
     ],
     educations: [
       { school: 'Example University of Lampung', degree: 'B.Sc. in Informatics | GPA 3.75/4.00 (Sample)', period: '2022 – 2026', location: 'Bandar Lampung', note: 'Final project: Development of a web-based inventory application (Sample).' }
@@ -100,7 +103,8 @@
     summary: 'Digital marketing professional with sample experience in social media campaign management, content calendar planning, and performance analysis. Comfortable working with targets, preparing periodic reports, and collaborating with creative teams to improve digital communications.',
     experiences: [
       { role: 'Digital Marketing Specialist', company: 'Nusantara Sample Company', period: '2023 – 2025', location: 'Jakarta', bullets: ['Prepared monthly content calendars for multiple social media channels.', 'Monitored reach, engagement, and campaign performance using analytics dashboards.', 'Worked with designers to prepare promotional materials based on project briefs.'] },
-      { role: 'Social Media Intern', company: 'Example Creative Studio', period: '2022 – 2023', location: 'Jakarta', bullets: ['Assisted with content scheduling and industry trend research.', 'Prepared weekly content performance summaries for team reviews.'] }
+      { role: 'Social Media Intern', company: 'Example Creative Studio', period: '2022 – 2023', location: 'Jakarta', bullets: ['Assisted with content scheduling and industry trend research.', 'Prepared weekly content performance summaries for team reviews.'] },
+      { role: 'Content Marketing Associate', company: 'Example Digital Partner', period: '2021 – 2022', location: 'Jakarta', bullets: ['Wrote and optimized product descriptions for digital channels.', 'Helped prepare content performance reports and editorial recommendations.'] }
     ],
     educations: [
       { school: 'Example University of Indonesia', degree: 'B.A. in Communication Studies | GPA 3.70/4.00 (Sample)', period: '2018 – 2022', location: 'Jakarta', note: 'Academic focus: digital communication and media strategy.' }
@@ -283,7 +287,7 @@
     { selector: '.form-panel[data-panel="design"] option[value="compact"]', id: 'Padat — 92%', en: 'Compact — 92%' },
     { selector: '.form-panel[data-panel="design"] option[value="standard"]', id: 'Standar — 100%', en: 'Standard — 100%' },
     { selector: '.form-panel[data-panel="design"] option[value="comfortable"]', id: 'Lega — 106%', en: 'Comfortable — 106%' },
-    { selector: '.form-panel[data-panel="design"] .field > span', id: 'Warna aksen', en: 'Accent color' },
+    { selector: '.form-panel[data-panel="design"] div.field > span', id: 'Warna aksen', en: 'Accent color' },
     { selector: '.form-panel[data-panel="design"] .form-section:nth-child(2) h3', id: 'Tips singkat', en: 'Quick Tips' },
     { selector: '.tip-list li:nth-child(1)', id: 'Gunakan template ATS Classic untuk struktur yang lebih sederhana.', en: 'Use the ATS Classic template for a simpler document structure.' },
     { selector: '.tip-list li:nth-child(2)', id: 'Sesuaikan isi CV dengan posisi dan kata kunci lowongan.', en: 'Tailor your CV to the role and keywords in the job description.' },
