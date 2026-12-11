@@ -380,6 +380,67 @@
     return DOCUMENT_LABELS[renderLanguage][key] || DOCUMENT_LABELS.id[key] || key;
   }
 
+  function translationFieldLabel(id) {
+    var parts = id.split('.');
+    if (id === 'title') return UI_LANGUAGE === 'en' ? 'Target role / job title' : 'Posisi yang dituju / jabatan';
+    if (id === 'summary') return UI_LANGUAGE === 'en' ? 'Professional summary' : 'Ringkasan profesional';
+    if (parts[0] === 'experiences') {
+      var experienceLabel = uiText('experience') + ' #' + (Number(parts[1]) + 1);
+      if (parts[2] === 'role') return experienceLabel + ' — ' + uiText('role');
+      return experienceLabel + ' — ' + (UI_LANGUAGE === 'en' ? 'Achievement / bullet #' : 'Pencapaian / poin #') + (Number(parts[4]) + 1);
+    }
+    if (parts[0] === 'educations') {
+      var educationLabel = uiText('education') + ' #' + (Number(parts[1]) + 1);
+      return educationLabel + (parts[2] === 'degree'
+        ? (UI_LANGUAGE === 'en' ? ' — Degree / major' : ' — Gelar / jurusan')
+        : (UI_LANGUAGE === 'en' ? ' — Academic note' : ' — Catatan akademik'));
+    }
+    if (parts[0] === 'certifications') return uiText('certification') + ' #' + (Number(parts[1]) + 1) + ' — ' + uiText('certificationName');
+    if (parts[0] === 'skills') return (UI_LANGUAGE === 'en' ? 'Skill' : 'Keahlian') + ' #' + (Number(parts[1]) + 1);
+    if (parts[0] === 'languages') return (UI_LANGUAGE === 'en' ? 'Language' : 'Bahasa') + ' #' + (Number(parts[1]) + 1);
+    return id;
+  }
+
+  function renderTranslationReview() {
+    var panel = document.getElementById('translation-review');
+    var list = document.getElementById('translation-review-list');
+    if (!panel || !list) return;
+
+    var ready = cvData.documentLanguage !== cvData.inputLanguage && translationReady();
+    var segments = ready ? collectTranslationSegments(cvData).segments : [];
+    var items = segments.filter(function (segment) {
+      return Object.prototype.hasOwnProperty.call(cvData.translatedFields || {}, segment.id);
+    });
+
+    if (!ready || !items.length) {
+      panel.hidden = true;
+      list.innerHTML = '';
+      return;
+    }
+
+    panel.hidden = false;
+    var existing = Array.prototype.slice.call(list.querySelectorAll('[data-translation-id]'));
+    var sameStructure = existing.length === items.length && existing.every(function (field, index) {
+      return field.getAttribute('data-translation-id') === items[index].id;
+    });
+
+    if (sameStructure) {
+      existing.forEach(function (field) {
+        var id = field.getAttribute('data-translation-id');
+        var value = String(cvData.translatedFields[id] || '');
+        if (document.activeElement !== field && field.value !== value) field.value = value;
+      });
+      return;
+    }
+
+    list.innerHTML = items.map(function (item) {
+      return '<label class="translation-edit-field"><span>' + escapeHtml(translationFieldLabel(item.id)) +
+        '</span><textarea rows="2" maxlength="1800" data-translation-id="' + escapeHtml(item.id) + '">' +
+        escapeHtml(cvData.translatedFields[item.id]) + '</textarea></label>';
+    }).join('');
+    panel.open = true;
+  }
+
   function updateTranslationUI() {
     var button = document.getElementById('translate-button');
     var status = document.getElementById('translation-status');
@@ -399,6 +460,7 @@
     if (download) download.title = needed && !ready
       ? uiText('translateDownloadTitle') + cvData.documentLanguage.toUpperCase()
       : uiText('downloadTitle');
+    renderTranslationReview();
   }
 
   function decodeTranslation(value) {
@@ -881,6 +943,15 @@
       }
     });
     document.getElementById('translate-button').addEventListener('click', translateCV);
+    document.getElementById('translation-review-list').addEventListener('input', function (event) {
+      var field = event.target.closest('[data-translation-id]');
+      if (!field) return;
+      var id = field.getAttribute('data-translation-id');
+      if (!Object.prototype.hasOwnProperty.call(cvData.translatedFields || {}, id)) return;
+      cvData.translatedFields[id] = field.value;
+      saveData();
+      renderPreview();
+    });
     document.querySelectorAll('[data-sample]').forEach(function (button) {
       button.addEventListener('click', function () { loadSample(button.getAttribute('data-sample')); });
     });
