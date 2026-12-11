@@ -25,6 +25,9 @@ const requiredFiles = [
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
+  'free-cv-builder/index.html',
+  'api/translate.js',
+  'CV_TRANSLATION_SETUP.md',
 ];
 
 for (const file of requiredFiles) {
@@ -39,7 +42,7 @@ for (const file of requiredFiles) {
 
 const html = await readFile('index.html', 'utf8');
 for (const token of [
-  'FIRGI AHMAD SURYAMAN',
+  'Firgi Ahmad Suryaman',
   'firgi-portrait.webp',
   './Asset/dist/locale.js',
 ]) {
@@ -51,6 +54,10 @@ for (const token of [
 
 const app = await readFile('src/app.jsx', 'utf8');
 for (const token of [
+  'BUAT CV GRATIS ONLINE',
+  'contoh CV fresh graduate',
+  '/buat-cv-gratis/',
+  '/free-cv-builder/',
   'Firgi Ahmad Suryaman',
   'Universitas Teknokrat Indonesia',
   'https://www.instagram.com/_firgiahmad',
@@ -118,8 +125,9 @@ for (const token of [
   'Buat CV profesional.',
   'https://www.firgiahmad.web.id/buat-cv-gratis/',
   'FAQPage',
-  'Tidak perlu akun',
-  'tidak ada proses unggah CV ke server',
+  'Gratis tanpa registrasi',
+  'Website tidak menyimpan CV di server',
+  'Google Cloud Translation',
 ]) {
   if (!cvHtml.includes(token)) {
     console.error('Missing free CV builder page content: ' + token);
@@ -136,8 +144,65 @@ try {
 }
 
 const sitemap = await readFile('sitemap.xml', 'utf8');
-if (!sitemap.includes('https://www.firgiahmad.web.id/buat-cv-gratis/')) {
-  console.error('The free CV builder URL is missing from sitemap.xml.');
+for (const cvUrl of [
+  'https://www.firgiahmad.web.id/buat-cv-gratis/',
+  'https://www.firgiahmad.web.id/free-cv-builder/',
+]) {
+  if (!sitemap.includes(cvUrl)) {
+    console.error('Missing CV builder URL in sitemap.xml: ' + cvUrl);
+    process.exitCode = 1;
+  }
+}
+
+const englishCvHtml = await readFile('free-cv-builder/index.html', 'utf8');
+for (const token of [
+  '<html lang="en">',
+  'Free Online CV Builder',
+  'https://www.firgiahmad.web.id/free-cv-builder/',
+  'hreflang="id"',
+  'hreflang="en"',
+]) {
+  if (!englishCvHtml.includes(token)) {
+    console.error('Missing English CV builder SEO content: ' + token);
+    process.exitCode = 1;
+  }
+}
+
+const translateApi = await readFile('api/translate.js', 'utf8');
+try {
+  new Function('module', 'process', 'fetch', 'setTimeout', 'clearTimeout', translateApi);
+} catch (error) {
+  console.error('Translation API JavaScript has a syntax error: ' + error.message);
+  process.exitCode = 1;
+}
+
+for (const [label, html] of [['Indonesian', cvHtml], ['English', englishCvHtml]]) {
+  for (const token of ['id="translation-review"', 'id="translation-review-list"']) {
+    if (!html.includes(token)) {
+      console.error(label + ' CV page is missing its translated-text review editor: ' + token);
+      process.exitCode = 1;
+    }
+  }
+}
+
+for (const token of [
+  'function renderTranslationReview()',
+  'data-translation-id',
+  'requestedSignature !== translationSignature()',
+  'download.disabled = needed && !ready',
+  'translateBeforeDownload',
+]) {
+  if (!cvScript.includes(token)) {
+    console.error('Missing translated CV review or stale-response protection: ' + token);
+    process.exitCode = 1;
+  }
+}
+
+const translationSetup = await readFile('CV_TRANSLATION_SETUP.md', 'utf8');
+if (!translationSetup.includes('GOOGLE_TRANSLATE_API_KEY') ||
+    !translationSetup.includes('CV_TRANSLATE_ALLOWED_ORIGINS') ||
+    !translationSetup.includes('Vercel')) {
+  console.error('Missing Google Translation deployment instructions.');
   process.exitCode = 1;
 }
 
