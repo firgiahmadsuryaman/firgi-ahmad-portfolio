@@ -434,7 +434,10 @@
 
     return fetch('/api/translate', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CV-UI-Language': UI_LANGUAGE
+      },
       body: JSON.stringify({
         sourceLanguage: cvData.inputLanguage,
         targetLanguage: cvData.documentLanguage,
