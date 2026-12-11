@@ -172,8 +172,26 @@ try {
   process.exitCode = 1;
 }
 
+for (const [label, html] of [['Indonesian', cvHtml], ['English', englishCvHtml]]) {
+  for (const token of ['id="translation-review"', 'id="translation-review-list"']) {
+    if (!html.includes(token)) {
+      console.error(label + ' CV page is missing its translated-text review editor: ' + token);
+      process.exitCode = 1;
+    }
+  }
+}
+
+for (const token of ['function renderTranslationReview()', 'data-translation-id', 'requestedSignature !== translationSignature()']) {
+  if (!cvScript.includes(token)) {
+    console.error('Missing translated CV review or stale-response protection: ' + token);
+    process.exitCode = 1;
+  }
+}
+
 const translationSetup = await readFile('CV_TRANSLATION_SETUP.md', 'utf8');
-if (!translationSetup.includes('GOOGLE_TRANSLATE_API_KEY') || !translationSetup.includes('Vercel')) {
+if (!translationSetup.includes('GOOGLE_TRANSLATE_API_KEY') ||
+    !translationSetup.includes('CV_TRANSLATE_ALLOWED_ORIGINS') ||
+    !translationSetup.includes('Vercel')) {
   console.error('Missing Google Translation deployment instructions.');
   process.exitCode = 1;
 }
