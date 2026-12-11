@@ -117,13 +117,20 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'professional'
   };
 
+  function sampleForLanguage(which, language) {
+    var samples = language === 'en'
+      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
+      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
+    return clone(samples[which] || samples.graduate);
+  }
+
   var UI_LANGUAGE_STORAGE_KEY = 'firgi_cv_ui_language_v1';
   function storedInterfaceLanguage() {
     try { return localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'id'; }
     catch (error) { return 'id'; }
   }
   var UI_LANGUAGE = storedInterfaceLanguage();
-  var cvData = clone(UI_LANGUAGE === 'en' ? SAMPLE_GRADUATE_EN : SAMPLE_GRADUATE_ID);
+  var cvData = sampleForLanguage('graduate', UI_LANGUAGE);
   var renderData = cvData;
   var renderLanguage = cvData.documentLanguage;
   var UI_TEXT = {
@@ -456,10 +463,7 @@
     if (cvData.demoMode) {
       var sampleType = cvData.demoType ||
         (/^ANDIKA/i.test(String(cvData.name || '')) ? 'professional' : 'graduate');
-      var samples = UI_LANGUAGE === 'en'
-        ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
-        : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
-      cvData = clone(samples[sampleType] || samples.graduate);
+      cvData = sampleForLanguage(sampleType, UI_LANGUAGE);
       cvData.demoType = sampleType;
       cvData.template = preserveDesign.template;
       cvData.fontFamily = preserveDesign.fontFamily;
@@ -512,7 +516,7 @@
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        cvData = clone(UI_LANGUAGE === 'en' ? SAMPLE_GRADUATE_EN : SAMPLE_GRADUATE_ID);
+        cvData = sampleForLanguage('graduate', UI_LANGUAGE);
         cvData.demoType = 'graduate';
         return;
       }
@@ -543,10 +547,7 @@
           accentColor: cvData.accentColor,
           photo: cvData.photo
         };
-        var languageSamples = UI_LANGUAGE === 'en'
-          ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
-          : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
-        cvData = clone(languageSamples[savedSampleType] || languageSamples.graduate);
+        cvData = sampleForLanguage(savedSampleType, UI_LANGUAGE);
         cvData.demoType = savedSampleType;
         cvData.template = savedDesign.template;
         cvData.fontFamily = savedDesign.fontFamily;
@@ -860,10 +861,7 @@
   }
 
   function loadSample(which) {
-    var samples = UI_LANGUAGE === 'en'
-      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
-      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
-    cvData = clone(samples[which] || samples.graduate);
+    cvData = sampleForLanguage(which, UI_LANGUAGE);
     cvData.demoType = which === 'professional' ? 'professional' : 'graduate';
     saveData();
     renderAll();
