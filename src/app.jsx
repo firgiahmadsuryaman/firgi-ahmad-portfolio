@@ -70,16 +70,16 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['cv-tool', 'CV Gratis'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
-    <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
+    <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions">
       <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Pause animations' : 'Enable animations'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
       <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
       <button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     </div>
-    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ...links].map(([id, label], i) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
+    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ...links].map(([id, label], i) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : `#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
   </header>;
 }
 
@@ -101,6 +101,7 @@ function Hero() {
         <p className="hero-role">INFORMATICS STUDENT<br/>SOFTWARE ENGINEERING · TECH BUILDER</p>
         <p className="hero-description">I’m an Informatics student at Universitas Teknokrat Indonesia with a strong interest in software engineering, backend and full-stack development, API and database design, and product development. I enjoy translating real-world needs into practical digital solutions — from understanding the problem and planning the system to building, testing, and improving the product.</p>
         <Magnetic href="#portfolio" className="primary-link">Explore my work <ArrowDown size={17}/></Magnetic>
+        <a className="hero-tool-link" href="/buat-cv-gratis/">BUAT CV GRATIS <ArrowUpRight size={13}/></a>
         <span className="hero-location"><Globe2 size={12} /> UNIVERSITAS TEKNOKRAT INDONESIA · INFORMATICS</span>
       </motion.div>
       <motion.div className="hero-portrait" style={enabled ? { y: portraitY } : {}} initial={enabled ? { opacity: 0, scale: 0.965 } : false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.05, delay: 0.12, ease: EASE }}>
@@ -322,6 +323,20 @@ function App() {
       <main>
         <Hero/>
         <Portfolio onProject={setProject}/>
+        <section className="cv-promo section-wrap" aria-labelledby="cv-promo-title">
+          <div className="cv-promo-copy">
+            <span className="eyebrow">FREE COMMUNITY TOOL / OPEN TO EVERYONE</span>
+            <h2 id="cv-promo-title">YOUR NEXT OPPORTUNITY<br/>STARTS WITH A CV<span className="accent">.</span></h2>
+            <p>Build a clear, professional CV for your next job, internship, scholarship, or project opportunity. Four templates, live A4 preview, and free PDF export — no account required.</p>
+            <a className="cv-promo-link" href="/buat-cv-gratis/">BUAT CV GRATIS <ArrowUpRight size={17}/></a>
+          </div>
+          <div className="cv-promo-features">
+            <span><b>01</b> FOUR PROFESSIONAL TEMPLATES</span>
+            <span><b>02</b> LIVE A4 DOCUMENT PREVIEW</span>
+            <span><b>03</b> FREE PDF EXPORT · NO LOGIN</span>
+            <span><b>04</b> DATA STAYS IN YOUR BROWSER</span>
+          </div>
+        </section>
         <Recognition/>
         <Breakdown/>
         <About/>

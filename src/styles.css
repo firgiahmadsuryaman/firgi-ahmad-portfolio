@@ -283,3 +283,19 @@ html[data-motion=off] .idea-board,html[data-motion=off] .product-showcase{transi
 .footer-wordmark .brand-symbol{width:40px;height:31px}
 .footer-wordmark .brand-name{font-size:11px}
 @media(max-width:600px){.wordmark{gap:8px}.wordmark .brand-symbol{width:32px;height:27px}.wordmark .brand-name{font-size:10px;letter-spacing:.13em}}
+
+
+/* Free CV Builder promotion */
+.hero-tool-link{display:inline-flex;align-items:center;gap:8px;margin:13px 0 0 2px;color:#9fc7ff;font-size:9px;font-weight:800;letter-spacing:.13em;transition:color .2s}
+.hero-tool-link:hover{color:#fff}
+.cv-promo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.65fr);align-items:center;gap:52px;background:radial-gradient(ellipse at 90% 50%,#16345a55,transparent 50%),#0b111c}
+.cv-promo-copy h2{font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.04em;margin:18px 0}
+.cv-promo-copy>p{max-width:690px;color:#aebbd0;font-size:12px;line-height:1.85;margin:0 0 22px}
+.cv-promo-link{display:inline-flex;align-items:center;gap:22px;min-height:45px;padding:0 17px;background:var(--blue);color:white;font-size:10px;font-weight:800;letter-spacing:.1em;transition:background .2s}
+.cv-promo-link:hover{background:#2563eb}
+.cv-promo-features{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.cv-promo-features span{display:flex;gap:17px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:9px;font-weight:700;letter-spacing:.1em;color:#c1ccdb}
+.cv-promo-features b{color:var(--blue-light);font-family:var(--display);font-size:22px;font-weight:400}
+@media(max-width:1100px){.desktop-nav{gap:19px;margin-left:2%}}
+@media(max-width:800px){.cv-promo{grid-template-columns:1fr;gap:26px}.cv-promo-features{max-width:560px}.hero-tool-link{display:flex;width:fit-content}}
+@media(max-width:600px){.cv-promo{padding-top:44px;padding-bottom:44px}.cv-promo-copy h2{font-size:31px}.cv-promo-copy>p{font-size:11px}.cv-promo-features span{font-size:8px}}
