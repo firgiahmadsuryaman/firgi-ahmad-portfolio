@@ -6,11 +6,11 @@ The CV builder works without translation credentials. Indonesian and English inp
 
 1. Open the [Google Cloud Console](https://console.cloud.google.com/).
 2. Create or select a project dedicated to this CV builder.
-3. Enable billing for the project. Google Cloud Translation Basic currently includes the first 500,000 characters per month at no charge; usage above that amount is billed according to Google's current pricing. Check the live pricing page before enabling public translation.
+3. Enable billing for the project. Google's current Cloud Translation Basic NMT pricing applies a monthly $10 credit to the first 500,000 text characters. Usage beyond the included credit is currently priced at $20 per 1,000,000 characters. The credit is non-transferable and does not roll over; check the live pricing page and your account's eligibility before enabling public translation.
 4. Open **APIs & Services → Library** and enable **Cloud Translation API**.
 
 Official documentation:
-- [Cloud Translation Basic pricing](https://cloud.google.com/translate/pricing)
+- [Cloud Translation pricing and included monthly credit](https://cloud.google.com/products/translate/pricing)
 - [Supported languages](https://cloud.google.com/translate/docs/languages)
 
 ## 2. Create and restrict an API key
