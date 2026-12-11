@@ -7,6 +7,43 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:8000"
 ]);
 
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+
+  const extraOrigins = String(process.env.CV_TRANSLATE_ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (extraOrigins.includes(origin)) return true;
+
+  const vercelUrl = String(process.env.VERCEL_URL || "").trim();
+  return Boolean(vercelUrl && origin === "https://" + vercelUrl);
+}
+
+function message(req, key) {
+  const english = String(req.headers["x-cv-ui-language"] || "").toLowerCase() === "en";
+  const messages = {
+    method: ["Method tidak didukung.", "Method not allowed."],
+    origin: ["Permintaan berasal dari domain yang tidak diizinkan.", "This request came from an unapproved website origin."],
+    requestSize: ["Data terjemahan terlalu besar. Coba kurangi panjang CV.", "The translation request is too large. Please shorten your CV."],
+    rateLimit: ["Terlalu banyak permintaan. Silakan tunggu sebentar sebelum mencoba lagi.", "Too many requests. Please wait a moment before trying again."],
+    payload: ["Format data terjemahan tidak valid.", "The translation request format is invalid."],
+    segment: ["Bagian CV yang dikirim tidak valid.", "A CV text segment is invalid."],
+    segmentSize: ["Ada bagian CV yang terlalu panjang. Maksimal 1.800 karakter per bagian.", "A CV section is too long. Each section can contain up to 1,800 characters."],
+    totalSize: ["Total teks terlalu panjang. Maksimal 12.000 karakter per proses terjemahan.", "The total text is too long. Each translation request can contain up to 12,000 characters."],
+    noText: ["Belum ada teks yang perlu diterjemahkan.", "There is no text to translate yet."],
+    missingKey: ["Fitur terjemahan belum diaktifkan. Pemilik website perlu mengatur GOOGLE_TRANSLATE_API_KEY di Vercel.", "Automatic translation is not configured yet. The website owner needs to add GOOGLE_TRANSLATE_API_KEY in Vercel."],
+    quota: ["Kuota atau akses layanan terjemahan sedang tidak tersedia. Coba lagi nanti.", "The translation service quota or access is currently unavailable. Please try again later."],
+    provider: ["Layanan penerjemah belum dapat memproses CV. Silakan coba lagi.", "The translation provider could not process your CV. Please try again."],
+    incomplete: ["Hasil terjemahan tidak lengkap. Silakan coba lagi.", "The translation result is incomplete. Please try again."],
+    timeout: ["Proses terjemahan terlalu lama. Periksa koneksi dan coba kembali.", "The translation request took too long. Check your connection and try again."],
+    connection: ["Tidak dapat terhubung ke layanan terjemahan.", "Could not connect to the translation service."]
+  };
+  const pair = messages[key] || messages.provider;
+  return english ? pair[1] : pair[0];
+}
+
 const rateBuckets = new Map();
 const MAX_SEGMENTS = 100;
 const MAX_SEGMENT_LENGTH = 1800;
@@ -39,22 +76,22 @@ function allowRate(ip) {
 module.exports = async function translateCV(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return json(res, 405, { error: "Method tidak didukung." });
+    return json(res, 405, { error: message(req, "method") });
   }
 
   const origin = req.headers.origin;
-  if (!origin || !ALLOWED_ORIGINS.has(origin)) {
-    return json(res, 403, { error: "Permintaan berasal dari domain yang tidak diizinkan." });
+  if (!isAllowedOrigin(origin)) {
+    return json(res, 403, { error: message(req, "origin") });
   }
 
   const contentLength = Number(req.headers["content-length"] || 0);
   if (contentLength > 24_000) {
-    return json(res, 413, { error: "Data terjemahan terlalu besar. Coba kurangi panjang CV." });
+    return json(res, 413, { error: message(req, "requestSize") });
   }
 
   const clientKey = getClientKey(req);
   if (!allowRate(clientKey)) {
-    return json(res, 429, { error: "Terlalu banyak permintaan. Silakan tunggu sebentar sebelum mencoba lagi." });
+    return json(res, 429, { error: message(req, "rateLimit") });
   }
 
   const body = typeof req.body === "string" ? (() => {
@@ -67,7 +104,7 @@ module.exports = async function translateCV(req, res) {
       !Array.isArray(body.segments) ||
       body.segments.length < 1 ||
       body.segments.length > MAX_SEGMENTS) {
-    return json(res, 400, { error: "Format data terjemahan tidak valid." });
+    return json(res, 400, { error: message(req, "payload") });
   }
 
   let totalCharacters = 0;
@@ -79,29 +116,29 @@ module.exports = async function translateCV(req, res) {
         !/^[a-zA-Z0-9._-]{1,100}$/.test(segment.id) ||
         seenIds.has(segment.id) ||
         typeof segment.text !== "string") {
-      return json(res, 400, { error: "Bagian CV yang dikirim tidak valid." });
+      return json(res, 400, { error: message(req, "segment") });
     }
     const text = segment.text.trim();
     if (!text) continue;
     if (text.length > MAX_SEGMENT_LENGTH) {
-      return json(res, 413, { error: "Ada bagian CV yang terlalu panjang. Maksimal 1.800 karakter per bagian." });
+      return json(res, 413, { error: message(req, "segmentSize") });
     }
     totalCharacters += text.length;
     if (totalCharacters > MAX_TOTAL_CHARACTERS) {
-      return json(res, 413, { error: "Total teks terlalu panjang. Maksimal 12.000 karakter per proses terjemahan." });
+      return json(res, 413, { error: message(req, "totalSize") });
     }
     seenIds.add(segment.id);
     segments.push({ id: segment.id, text });
   }
 
   if (!segments.length) {
-    return json(res, 400, { error: "Belum ada teks yang perlu diterjemahkan." });
+    return json(res, 400, { error: message(req, "noText") });
   }
 
   const apiKey = process.env.GOOGLE_TRANSLATE_API_KEY;
   if (!apiKey) {
     return json(res, 503, {
-      error: "Fitur terjemahan belum diaktifkan. Pemilik website perlu mengatur GOOGLE_TRANSLATE_API_KEY di Vercel."
+      error: message(req, "missingKey")
     });
   }
 
@@ -129,15 +166,15 @@ module.exports = async function translateCV(req, res) {
       const googleCode = result && result.error && result.error.code;
       if (googleCode === 403 || googleCode === 429) {
         return json(res, 429, {
-          error: "Kuota atau akses layanan terjemahan sedang tidak tersedia. Coba lagi nanti."
+          error: message(req, "quota")
         });
       }
-      return json(res, 502, { error: "Layanan penerjemah belum dapat memproses CV. Silakan coba lagi." });
+      return json(res, 502, { error: message(req, "provider") });
     }
 
     const translations = result && result.data && result.data.translations;
     if (!Array.isArray(translations) || translations.length !== segments.length) {
-      return json(res, 502, { error: "Hasil terjemahan tidak lengkap. Silakan coba lagi." });
+      return json(res, 502, { error: message(req, "incomplete") });
     }
 
     return json(res, 200, {
@@ -150,8 +187,8 @@ module.exports = async function translateCV(req, res) {
     const timeoutError = error && error.name === "AbortError";
     return json(res, timeoutError ? 504 : 502, {
       error: timeoutError
-        ? "Proses terjemahan terlalu lama. Periksa koneksi dan coba kembali."
-        : "Tidak dapat terhubung ke layanan terjemahan."
+        ? message(req, "timeout")
+        : message(req, "connection")
     });
   } finally {
     clearTimeout(timeout);
