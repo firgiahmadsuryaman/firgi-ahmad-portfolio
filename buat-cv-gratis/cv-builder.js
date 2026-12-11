@@ -148,6 +148,7 @@
       translating: 'Sedang menerjemahkan…', noText: 'Belum ada teks yang perlu diterjemahkan.',
       translationSuccess: 'Terjemahan siap. Silakan periksa pratinjau CV.',
       languageSame: 'Bahasa CV sudah sesuai. Tidak perlu diterjemahkan.',
+      selectTranslateTarget: 'Klik tombol terjemahkan untuk menyiapkan bahasa dokumen.',
       previewPending: 'Pratinjau masih menggunakan bahasa input. Terjemahkan dahulu untuk melihat hasil ',
       document: 'Dokumen: ',
       photoAdded: 'Foto profil berhasil ditambahkan.',
@@ -187,6 +188,7 @@
       translating: 'Translating…', noText: 'There is no text to translate yet.',
       translationSuccess: 'Translation is ready. Please review your CV preview.',
       languageSame: 'The CV is already in the selected language.',
+      selectTranslateTarget: 'Click Translate & preview to prepare the document language.',
       previewPending: 'The preview still uses the input language. Translate it to see the ',
       document: 'Document: ',
       photoAdded: 'Profile photo added.',
@@ -383,6 +385,21 @@
       var selected = button.getAttribute('data-ui-language') === UI_LANGUAGE;
       button.classList.toggle('is-active', selected);
       button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+    var isEnglish = UI_LANGUAGE === 'en';
+    var ariaLabels = [
+      ['.site-header nav', 'Navigasi utama', 'Main navigation'],
+      ['.language-switch', 'Pilih bahasa halaman', 'Choose page language'],
+      ['#cv-builder', 'CV builder', 'CV builder'],
+      ['#editor-pane', 'Formulir CV', 'CV editor form'],
+      ['.editor-tabs', 'Bagian formulir CV', 'CV editor sections'],
+      ['#preview-pane', 'Pratinjau CV', 'CV preview'],
+      ['#cv-paper', 'Dokumen CV', 'CV document'],
+      ['.mobile-preview-switch', 'Pilih tampilan', 'Choose a view']
+    ];
+    ariaLabels.forEach(function (item) {
+      var element = document.querySelector(item[0]);
+      if (element) element.setAttribute('aria-label', isEnglish ? item[2] : item[1]);
     });
 
     var isEnglish = UI_LANGUAGE === 'en';
@@ -1221,7 +1238,7 @@
       saveData();
       renderPreview();
       if (cvData.documentLanguage !== cvData.inputLanguage) {
-        showToast('Klik tombol terjemahkan untuk menyiapkan bahasa dokumen.');
+        showToast(uiText('selectTranslateTarget'));
       }
     });
     document.getElementById('translate-button').addEventListener('click', translateCV);
