@@ -181,7 +181,13 @@ for (const [label, html] of [['Indonesian', cvHtml], ['English', englishCvHtml]]
   }
 }
 
-for (const token of ['function renderTranslationReview()', 'data-translation-id', 'requestedSignature !== translationSignature()']) {
+for (const token of [
+  'function renderTranslationReview()',
+  'data-translation-id',
+  'requestedSignature !== translationSignature()',
+  'download.disabled = needed && !ready',
+  'translateBeforeDownload',
+]) {
   if (!cvScript.includes(token)) {
     console.error('Missing translated CV review or stale-response protection: ' + token);
     process.exitCode = 1;
