@@ -534,6 +534,26 @@
       if (cvData.demoMode && !cvData.demoType) {
         cvData.demoType = /^ANDIKA/i.test(String(cvData.name || '')) ? 'professional' : 'graduate';
       }
+      if (cvData.demoMode && (cvData.inputLanguage !== UI_LANGUAGE || cvData.documentLanguage !== UI_LANGUAGE)) {
+        var savedSampleType = cvData.demoType;
+        var savedDesign = {
+          template: cvData.template,
+          fontFamily: cvData.fontFamily,
+          fontScale: cvData.fontScale,
+          accentColor: cvData.accentColor,
+          photo: cvData.photo
+        };
+        var languageSamples = UI_LANGUAGE === 'en'
+          ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
+          : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
+        cvData = clone(languageSamples[savedSampleType] || languageSamples.graduate);
+        cvData.demoType = savedSampleType;
+        cvData.template = savedDesign.template;
+        cvData.fontFamily = savedDesign.fontFamily;
+        cvData.fontScale = savedDesign.fontScale;
+        cvData.accentColor = savedDesign.accentColor;
+        cvData.photo = savedDesign.photo;
+      }
     } catch (error) {
       console.warn('CV data could not be loaded:', error);
       cvData = clone(DEFAULT_DATA);
@@ -1229,6 +1249,8 @@
       });
     });
     document.getElementById('input-language').addEventListener('change', function (event) {
+      cvData.demoMode = false;
+      updateDemoNotice();
       cvData.inputLanguage = event.target.value === 'en' ? 'en' : 'id';
       if (cvData.inputLanguage === cvData.documentLanguage) clearTranslationCache();
       else clearTranslationCache();
@@ -1236,6 +1258,8 @@
       renderPreview();
     });
     document.getElementById('document-language').addEventListener('change', function (event) {
+      cvData.demoMode = false;
+      updateDemoNotice();
       cvData.documentLanguage = event.target.value === 'en' ? 'en' : 'id';
       clearTranslationCache();
       saveData();
