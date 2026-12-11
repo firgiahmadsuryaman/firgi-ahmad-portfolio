@@ -513,7 +513,7 @@
   }
   function headerHtml(showPhoto, centered) {
     var photo = showPhoto && renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="Foto profil">' : '';
-    var info = '<div class="cv-identity"><h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
+    var info = '<div class="cv-identity"><h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       '<div class="cv-contact">' + contactLine() + '</div></div>';
     if (centered) return '<header class="cv-header">' + info + '</header>';
@@ -522,7 +522,7 @@
   function renderATS() {
     var experience = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var education = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
-    return '<div class="cv-doc template-ats"><header class="cv-header"><h1>' + escapeHtml(renderData.name || 'NAMA LENGKAP ANDA') + '</h1>' +
+    return '<div class="cv-doc template-ats"><header class="cv-header"><h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       '<div class="cv-contact">' + contactLine() + '</div></header>' +
       section(docText('summary'), summaryHtml()) +
@@ -533,31 +533,31 @@
       section(docText('languages'), languagesHtml()) + '</div>';
   }
   function renderModern() {
-    var contact = renderData.email || renderData.phone || renderData.location || renderData.linkedin || renderData.website ? '<section class="cv-section"><h2 class="cv-section-title">Kontak</h2><div class="cv-section-content"><div class="cv-contact">' + contactLine() + '</div></div></section>' : '';
+    var contact = renderData.email || renderData.phone || renderData.location || renderData.linkedin || renderData.website ? '<section class="cv-section"><h2 class="cv-section-title">' + docText('contact') + '</h2><div class="cv-section-content"><div class="cv-contact">' + contactLine() + '</div></div></section>' : '';
     var exp = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-modern"><aside class="cv-sidebar">' +
       (renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="Foto profil">' : '') +
-      '<h1>' + escapeHtml(renderData.name || 'NAMA LENGKAP ANDA') + '</h1>' +
+      '<h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
-      contact + section('Keahlian', skillHtml(true)) + section('Bahasa', languagesHtml()) +
-      '</aside><div class="cv-main">' + section('Profil', summaryHtml()) + section('Pengalaman & Proyek', exp) +
-      section('Pendidikan', edu) + section('Sertifikasi', certHtml()) + '</div></div>';
+      contact + section(docText('skills'), skillHtml(true)) + section(docText('languages'), languagesHtml()) +
+      '</aside><div class="cv-main">' + section(docText('profile'), summaryHtml()) + section(docText('experience'), exp) +
+      section(docText('education'), edu) + section('Sertifikasi', certHtml()) + '</div></div>';
   }
   function renderExecutive() {
     var exp = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-executive">' + headerHtml(true, false) +
       '<div class="cv-body">' + section(docText('profile'), summaryHtml()) +
-      '<div class="cv-two-col"><div>' + section('Pengalaman & Proyek', exp) + section('Pendidikan', edu) + '</div>' +
-      '<div>' + section('Keahlian', skillHtml(true)) + section('Sertifikasi', certHtml()) + section('Bahasa', languagesHtml()) + '</div></div></div></div>';
+      '<div class="cv-two-col"><div>' + section(docText('experience'), exp) + section(docText('education'), edu) + '</div>' +
+      '<div>' + section(docText('skills'), skillHtml(true)) + section('Sertifikasi', certHtml()) + section(docText('languages'), languagesHtml()) + '</div></div></div></div>';
   }
   function renderSwiss() {
     var exp = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-swiss">' + headerHtml(false, false) +
-      section('Profil', summaryHtml()) + section('Pengalaman', exp) + section('Pendidikan', edu) +
-      section('Kompetensi', skillHtml(false)) + section('Sertifikasi', certHtml()) + section('Bahasa', languagesHtml()) + '</div>';
+      section(docText('profile'), summaryHtml()) + section(docText('experience'), exp) + section(docText('education'), edu) +
+      section(docText('skills'), skillHtml(false)) + section('Sertifikasi', certHtml()) + section(docText('languages'), languagesHtml()) + '</div>';
   }
   function renderPreview() {
     var target = document.getElementById('cv-render-target');
@@ -845,6 +845,19 @@
     });
     document.getElementById('download-button').addEventListener('click', downloadPDF);
     document.getElementById('reset-button').addEventListener('click', resetAll);
+    document.getElementById('blank-cv-button').addEventListener('click', function () {
+      if (!window.confirm('Mulai dari CV kosong? Data saat ini akan diganti.')) return;
+      var language = document.documentElement.lang === 'en' ? 'en' : 'id';
+      cvData = clone(DEFAULT_DATA);
+      cvData.inputLanguage = language;
+      cvData.documentLanguage = language;
+      saveData();
+      renderAll();
+      switchTab('profile');
+      switchMobilePreview(false);
+      fitZoom();
+      showToast('CV kosong siap diisi.');
+    });
     document.getElementById('zoom-out').addEventListener('click', function () { setZoom(zoom - 0.06); });
     document.getElementById('zoom-in').addEventListener('click', function () { setZoom(zoom + 0.06); });
     document.getElementById('fit-preview').addEventListener('click', fitZoom);
