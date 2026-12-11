@@ -151,7 +151,9 @@
       demoDownloadConfirm: 'Anda masih menggunakan data contoh. Ganti data dengan informasi Anda sendiri sebelum mengunduh? Pilih OK untuk kembali mengedit, atau Cancel untuk tetap mencetak contoh.',
       resetConfirm: 'Kosongkan seluruh data CV yang tersimpan di browser ini? Tindakan ini tidak dapat dibatalkan.',
       blankConfirm: 'Mulai dari CV kosong? Data saat ini akan diganti.',
-      photoError: 'Foto tidak dapat diproses.'
+      photoError: 'Foto tidak dapat diproses.',
+      translationRequestError: 'Terjemahan belum dapat diproses.',
+      translationIncomplete: 'Hasil terjemahan tidak lengkap. Silakan coba lagi.'
     },
     en: {
       emptyExperience: 'No experience added yet. Add academic projects, student organizations, internships, freelance work, or employment.',
@@ -187,7 +189,9 @@
       demoDownloadConfirm: 'You are still using sample information. Replace it with your own details before downloading? Choose OK to keep editing, or Cancel to print this sample.',
       resetConfirm: 'Clear all CV information saved in this browser? This action cannot be undone.',
       blankConfirm: 'Start with a blank CV? Your current content will be replaced.',
-      photoError: 'The photo could not be processed.'
+      photoError: 'The photo could not be processed.',
+      translationRequestError: 'The translation could not be processed.',
+      translationIncomplete: 'The translation result is incomplete. Please try again.'
     }
   };
   function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
@@ -438,12 +442,12 @@
       })
     }).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (payload) {
-        if (!response.ok) throw new Error(payload.error || 'Terjemahan belum dapat diproses.');
+        if (!response.ok) throw new Error(payload.error || uiText('translationRequestError'));
         return payload;
       });
     }).then(function (payload) {
       if (!Array.isArray(payload.translations) || payload.translations.length !== collected.segments.length) {
-        throw new Error('Hasil terjemahan tidak lengkap. Silakan coba lagi.');
+        throw new Error(uiText('translationIncomplete'));
       }
       var fields = {};
       payload.translations.forEach(function (item) {
@@ -486,7 +490,7 @@
       preview.innerHTML = '<img src="' + cvData.photo + '" alt="' + (UI_LANGUAGE === 'en' ? 'CV profile photo' : 'Foto profil CV') + '">';
       remove.hidden = false;
     } else {
-      preview.textContent = 'FOTO';
+      preview.textContent = UI_LANGUAGE === 'en' ? 'PHOTO' : 'FOTO';
       remove.hidden = true;
     }
   }
@@ -589,8 +593,8 @@
     }).join('');
   }
   function headerHtml(showPhoto, centered) {
-    var photo = showPhoto && renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="Foto profil">' : '';
-    var info = '<div class="cv-identity"><h1>' + escapeHtml(renderData.name || renderLanguage === 'en' ? 'YOUR FULL NAME' : renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA') + '</h1>' +
+    var photo = showPhoto && renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="' + (renderLanguage === 'en' ? 'Profile photo' : 'Foto profil') + '">' : '';
+    var info = '<div class="cv-identity"><h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       '<div class="cv-contact">' + contactLine() + '</div></div>';
     if (centered) return '<header class="cv-header">' + info + '</header>';
@@ -614,7 +618,7 @@
     var exp = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-modern"><aside class="cv-sidebar">' +
-      (renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="Foto profil">' : '') +
+      (renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="' + (renderLanguage === 'en' ? 'Profile photo' : 'Foto profil') + '">' : '') +
       '<h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       contact + section(docText('skills'), skillHtml(true)) + section(docText('languages'), languagesHtml()) +
