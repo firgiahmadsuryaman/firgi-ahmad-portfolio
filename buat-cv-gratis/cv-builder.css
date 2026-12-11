@@ -290,3 +290,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .button-primary:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55)}
 .button-primary:disabled:hover{background:#172b45;border-color:#172b45}
+
+
+/* One-page bilingual interface switch */
+.header-tools{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.language-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid #2a3b52;border-radius:7px;background:#0c1421}
+.language-switch button{min-width:33px;height:27px;padding:0 8px;border:0;border-radius:4px;background:transparent;color:#91a1b6;font-size:9px;font-weight:800;letter-spacing:.08em;transition:background .2s,color .2s}
+.language-switch button:hover{color:#fff}
+.language-switch button.is-active{background:#1d3e67;color:#fff;box-shadow:0 0 0 1px #60a5fa50 inset}
+.site-header .header-link{white-space:nowrap}
+@media(max-width:760px){
+  .site-header{gap:12px}
+  .site-header nav{gap:13px}
+  .header-tools{gap:8px}
+  .site-header nav a,.header-link{font-size:10px}
+  .site-header .header-link{padding:0}
+}
+@media(max-width:560px){
+  .site-header{height:62px;padding:0 12px;gap:8px}
+  .site-header nav{display:none}
+  .header-tools{margin-left:auto;gap:9px}
+  .language-switch{padding:2px}
+  .language-switch button{min-width:30px;height:26px}
+  .site-header .header-link{font-size:9px}
+}
