@@ -119,7 +119,7 @@ for (const token of [
   'https://www.firgiahmad.web.id/buat-cv-gratis/',
   'FAQPage',
   'Tidak perlu akun',
-  'Tidak ada proses unggah CV ke server',
+  'tidak ada proses unggah CV ke server',
 ]) {
   if (!cvHtml.includes(token)) {
     console.error('Missing free CV builder page content: ' + token);
