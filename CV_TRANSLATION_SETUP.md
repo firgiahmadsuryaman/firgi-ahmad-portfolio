@@ -44,7 +44,7 @@ Before sharing the tool publicly:
 3. Create a billing budget and email alerts in **Billing → Budgets & alerts**.
 4. Monitor API usage regularly. A billing budget alert is a notification, not a guaranteed hard spending cap; use API quotas and key restrictions as well.
 
-The endpoint validates the language pair, limits the request to 100 text segments and 12,000 characters per translation, rejects unsupported origins, and applies a best-effort per-instance request limit. The Google Cloud quotas are the authoritative provider-side usage control.
+The endpoint validates the language pair, limits the request to 100 text segments and 12,000 characters per translation, limits each segment to 1,800 characters, rejects unsupported origins, and applies a best-effort per-instance limit of 8 requests per minute per client IP. The in-memory rate limit is best-effort because serverless instances can scale independently. Google Cloud quotas and API-key restrictions are the authoritative provider-side usage controls.
 
 ## 5. Privacy and user experience
 
