@@ -24,6 +24,7 @@
     inputLanguage: 'id',
     documentLanguage: 'id',
     demoMode: false,
+    demoType: '',
     translatedFields: {},
     translatedSignature: ''
   };
@@ -36,7 +37,8 @@
     summary: 'Mahasiswa Informatika tingkat akhir yang memiliki minat dalam pengembangan aplikasi web, backend, dan pengelolaan basis data. Terbiasa bekerja dalam tim proyek perkuliahan, menyusun kebutuhan aplikasi, membangun fitur, serta melakukan pengujian dasar. Ingin mengembangkan kemampuan sebagai Junior Software Developer.',
     experiences: [
       { role: 'Anggota Tim Pengembang', company: 'Proyek Kuliah — Aplikasi Inventaris Kampus (Contoh)', period: '2025', location: 'Bandar Lampung', bullets: ['Membangun halaman pengelolaan data barang menggunakan HTML, CSS, dan JavaScript.', 'Membantu merancang tabel basis data dan menghubungkan formulir dengan proses penyimpanan.', 'Melakukan pengujian alur tambah, ubah, dan hapus data bersama anggota tim.'] },
-      { role: 'Staf Divisi Acara', company: 'Organisasi Mahasiswa Informatika (Contoh)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Membantu menyusun agenda kegiatan dan koordinasi kebutuhan acara.', 'Berkolaborasi dengan anggota divisi lain untuk memastikan kegiatan berjalan sesuai jadwal.'] }
+      { role: 'Staf Divisi Acara', company: 'Organisasi Mahasiswa Informatika (Contoh)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Membantu menyusun agenda kegiatan dan koordinasi kebutuhan acara.', 'Berkolaborasi dengan anggota divisi lain untuk memastikan kegiatan berjalan sesuai jadwal.'] },
+      { role: 'Relawan Koordinator Publikasi', company: 'Seminar Teknologi Kampus (Contoh)', period: '2024', location: 'Bandar Lampung', bullets: ['Menyiapkan informasi kegiatan untuk kanal media sosial organisasi.', 'Membantu dokumentasi dan distribusi materi publikasi kepada peserta.'] }
     ],
     educations: [
       { school: 'Universitas Contoh Lampung', degree: 'S1 Informatika | IPK 3,75/4,00 (Contoh)', period: '2022 – 2026', location: 'Bandar Lampung', note: 'Proyek akhir: Pengembangan aplikasi inventaris berbasis web (Contoh).' }
@@ -46,7 +48,7 @@
     ],
     skills: 'HTML, CSS, JavaScript, Python, SQL, Git, Komunikasi, Kerja tim, Pemecahan masalah',
     languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Intermediate',
-    inputLanguage: 'id', documentLanguage: 'id', demoMode: true
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'graduate'
   };
 
   var SAMPLE_PROFESSIONAL_ID = {
@@ -57,7 +59,8 @@
     summary: 'Profesional pemasaran digital dengan pengalaman simulasi dalam pengelolaan kampanye media sosial, penyusunan kalender konten, dan analisis performa. Terbiasa bekerja dengan target, membuat laporan berkala, dan berkolaborasi dengan tim kreatif untuk meningkatkan kualitas komunikasi digital.',
     experiences: [
       { role: 'Digital Marketing Specialist', company: 'Perusahaan Simulasi Nusantara (Contoh)', period: '2023 – 2025', location: 'Jakarta', bullets: ['Menyusun kalender konten bulanan untuk beberapa kanal media sosial.', 'Memantau jangkauan, interaksi, dan performa kampanye menggunakan dashboard analitik.', 'Berkolaborasi dengan tim desain untuk menyiapkan materi promosi sesuai brief.'] },
-      { role: 'Social Media Intern', company: 'Studio Kreatif Contoh', period: '2022 – 2023', location: 'Jakarta', bullets: ['Membantu penjadwalan konten dan riset tren industri.', 'Menyusun rekap mingguan performa konten untuk evaluasi tim.'] }
+      { role: 'Social Media Intern', company: 'Studio Kreatif Contoh', period: '2022 – 2023', location: 'Jakarta', bullets: ['Membantu penjadwalan konten dan riset tren industri.', 'Menyusun rekap mingguan performa konten untuk evaluasi tim.'] },
+      { role: 'Content Marketing Associate', company: 'Mitra Digital Contoh', period: '2021 – 2022', location: 'Jakarta', bullets: ['Menulis dan mengoptimalkan deskripsi produk untuk kanal digital.', 'Membantu menyiapkan laporan performa konten dan rekomendasi editorial.'] }
     ],
     educations: [
       { school: 'Universitas Contoh Indonesia', degree: 'S1 Ilmu Komunikasi | IPK 3,70/4,00 (Contoh)', period: '2018 – 2022', location: 'Jakarta', note: 'Fokus pembelajaran: komunikasi digital dan strategi media.' }
@@ -67,7 +70,7 @@
     ],
     skills: 'Content Strategy, Social Media, SEO Dasar, Google Analytics, Copywriting, Presentasi, Kolaborasi',
     languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Professional Working Proficiency',
-    inputLanguage: 'id', documentLanguage: 'id', demoMode: true
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'professional'
   };
 
   var SAMPLE_GRADUATE_EN = {
@@ -78,7 +81,8 @@
     summary: 'Final-year Informatics student interested in web application development, backend engineering, and database management. Experienced in academic team projects, translating requirements into application features, and performing basic software testing. Seeking an opportunity to grow as a Junior Software Developer.',
     experiences: [
       { role: 'Development Team Member', company: 'Campus Inventory Web App — Academic Project (Sample)', period: '2025', location: 'Bandar Lampung', bullets: ['Built inventory management pages using HTML, CSS, and JavaScript.', 'Helped design database tables and connect forms to data persistence workflows.', 'Tested create, update, and delete workflows with the project team.'] },
-      { role: 'Event Division Staff', company: 'Informatics Student Organization (Sample)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Helped prepare event schedules and coordinate event requirements.', 'Collaborated with other divisions to keep activities on schedule.'] }
+      { role: 'Event Division Staff', company: 'Informatics Student Organization (Sample)', period: '2024 – 2025', location: 'Bandar Lampung', bullets: ['Helped prepare event schedules and coordinate event requirements.', 'Collaborated with other divisions to keep activities on schedule.'] },
+      { role: 'Volunteer Communications Coordinator', company: 'Campus Technology Seminar (Sample)', period: '2024', location: 'Bandar Lampung', bullets: ['Prepared event announcements for the student organization’s social channels.', 'Assisted with event documentation and distribution of information to attendees.'] }
     ],
     educations: [
       { school: 'Example University of Lampung', degree: 'B.Sc. in Informatics | GPA 3.75/4.00 (Sample)', period: '2022 – 2026', location: 'Bandar Lampung', note: 'Final project: Development of a web-based inventory application (Sample).' }
@@ -88,7 +92,7 @@
     ],
     skills: 'HTML, CSS, JavaScript, Python, SQL, Git, Communication, Teamwork, Problem Solving',
     languages: 'Indonesian — Native\nEnglish — Intermediate',
-    inputLanguage: 'en', documentLanguage: 'en', demoMode: true
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'graduate'
   };
 
   var SAMPLE_PROFESSIONAL_EN = {
@@ -99,7 +103,8 @@
     summary: 'Digital marketing professional with sample experience in social media campaign management, content calendar planning, and performance analysis. Comfortable working with targets, preparing periodic reports, and collaborating with creative teams to improve digital communications.',
     experiences: [
       { role: 'Digital Marketing Specialist', company: 'Nusantara Sample Company', period: '2023 – 2025', location: 'Jakarta', bullets: ['Prepared monthly content calendars for multiple social media channels.', 'Monitored reach, engagement, and campaign performance using analytics dashboards.', 'Worked with designers to prepare promotional materials based on project briefs.'] },
-      { role: 'Social Media Intern', company: 'Example Creative Studio', period: '2022 – 2023', location: 'Jakarta', bullets: ['Assisted with content scheduling and industry trend research.', 'Prepared weekly content performance summaries for team reviews.'] }
+      { role: 'Social Media Intern', company: 'Example Creative Studio', period: '2022 – 2023', location: 'Jakarta', bullets: ['Assisted with content scheduling and industry trend research.', 'Prepared weekly content performance summaries for team reviews.'] },
+      { role: 'Content Marketing Associate', company: 'Example Digital Partner', period: '2021 – 2022', location: 'Jakarta', bullets: ['Wrote and optimized product descriptions for digital channels.', 'Helped prepare content performance reports and editorial recommendations.'] }
     ],
     educations: [
       { school: 'Example University of Indonesia', degree: 'B.A. in Communication Studies | GPA 3.70/4.00 (Sample)', period: '2018 – 2022', location: 'Jakarta', note: 'Academic focus: digital communication and media strategy.' }
@@ -109,13 +114,25 @@
     ],
     skills: 'Content Strategy, Social Media, Basic SEO, Google Analytics, Copywriting, Presentations, Collaboration',
     languages: 'Indonesian — Native\nEnglish — Professional Working Proficiency',
-    inputLanguage: 'en', documentLanguage: 'en', demoMode: true
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'professional'
   };
 
-  var cvData = clone(SAMPLE_GRADUATE_ID);
+  function sampleForLanguage(which, language) {
+    var samples = language === 'en'
+      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
+      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
+    return clone(samples[which] || samples.graduate);
+  }
+
+  var UI_LANGUAGE_STORAGE_KEY = 'firgi_cv_ui_language_v1';
+  function storedInterfaceLanguage() {
+    try { return localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'id'; }
+    catch (error) { return 'id'; }
+  }
+  var UI_LANGUAGE = storedInterfaceLanguage();
+  var cvData = sampleForLanguage('graduate', UI_LANGUAGE);
   var renderData = cvData;
-  var renderLanguage = 'id';
-  var UI_LANGUAGE = document.documentElement.lang === 'en' ? 'en' : 'id';
+  var renderLanguage = cvData.documentLanguage;
   var UI_TEXT = {
     id: {
       emptyExperience: 'Belum ada pengalaman. Tambahkan proyek kuliah, organisasi, magang, freelance, atau pekerjaan.',
@@ -138,6 +155,7 @@
       translating: 'Sedang menerjemahkan…', noText: 'Belum ada teks yang perlu diterjemahkan.',
       translationSuccess: 'Terjemahan siap. Silakan periksa pratinjau CV.',
       languageSame: 'Bahasa CV sudah sesuai. Tidak perlu diterjemahkan.',
+      selectTranslateTarget: 'Klik tombol terjemahkan untuk menyiapkan bahasa dokumen.',
       previewPending: 'Pratinjau masih menggunakan bahasa input. Terjemahkan dahulu untuk melihat hasil ',
       document: 'Dokumen: ',
       photoAdded: 'Foto profil berhasil ditambahkan.',
@@ -177,6 +195,7 @@
       translating: 'Translating…', noText: 'There is no text to translate yet.',
       translationSuccess: 'Translation is ready. Please review your CV preview.',
       languageSame: 'The CV is already in the selected language.',
+      selectTranslateTarget: 'Click Translate & preview to prepare the document language.',
       previewPending: 'The preview still uses the input language. Translate it to see the ',
       document: 'Document: ',
       photoAdded: 'Profile photo added.',
@@ -196,6 +215,269 @@
       translateBeforeDownload: 'Translate and review your CV before downloading the PDF.'
     }
   };
+
+  var STATIC_COPY = [
+    { selector: '.site-header nav a[href="/"]', id: 'Portofolio', en: 'Portfolio' },
+    { selector: '.site-header nav a[href="#cara-pakai"]', id: 'Cara Pakai', en: 'How It Works' },
+    { selector: '.header-link', id: 'Mulai Buat CV <span aria-hidden="true">↗</span>', en: 'Start Building <span aria-hidden="true">↗</span>', html: true },
+    { selector: '.intro-copy > .eyebrow', id: 'ALAT GRATIS UNTUK UMUM · TANPA LOGIN', en: 'FREE COMMUNITY TOOL · NO SIGN-UP REQUIRED' },
+    { selector: '.intro h1', id: 'Buat CV profesional.<br><span>Tanpa biaya.</span>', en: 'Build a professional CV.<br><span>Completely free.</span>', html: true },
+    { selector: '.intro-lead', id: 'Buat CV yang rapi untuk melamar kerja, magang, beasiswa, atau peluang profesional berikutnya. Isi data, pilih desain, periksa pratinjau A4, lalu simpan sebagai PDF.', en: 'Create a clear CV for job applications, internships, scholarships, or your next professional opportunity. Enter your details, choose a design, review the A4 preview, and save your document as a PDF.' },
+    { selector: '.intro-aside > p', id: 'LANGKAH BARU<br>DIMULAI DARI CV.', en: 'YOUR NEXT CHAPTER<br>STARTS ON PAPER.', html: true },
+    { selector: '.intro-aside .aside-caption', id: 'DIRANCANG UNTUK MAHASISWA<br>LULUSAN BARU & PROFESIONAL', en: 'DESIGNED FOR STUDENTS<br>FRESH GRADUATES & PROFESSIONALS', html: true },
+    { selector: '.intro-points span:nth-child(1)', id: '<i>✓</i> Gratis tanpa registrasi', en: '<i>✓</i> Free to use — no sign-up', html: true },
+    { selector: '.intro-points span:nth-child(2)', id: '<i>✓</i> Contoh CV siap edit', en: '<i>✓</i> Ready-to-edit CV examples', html: true },
+    { selector: '.intro-points span:nth-child(3)', id: '<i>✓</i> 4 template CV profesional', en: '<i>✓</i> 4 professional CV templates', html: true },
+    { selector: '.intro-points span:nth-child(4)', id: '<i>✓</i> Bahasa Indonesia & English', en: '<i>✓</i> Indonesian & English', html: true },
+    { selector: '.intro-points span:nth-child(5)', id: '<i>✓</i> Download PDF ukuran A4', en: '<i>✓</i> A4 PDF download', html: true },
+    { selector: '.builder-subtitle', id: 'Perubahan akan langsung terlihat pada pratinjau dokumen.', en: 'Your changes appear instantly in the document preview.' },
+    { selector: '#reset-button', id: 'Reset', en: 'Reset' },
+    { selector: '#download-button', id: '<span aria-hidden="true">↓</span> Download PDF', en: '<span aria-hidden="true">↓</span> Download PDF', html: true },
+    { selector: '.privacy-note p', id: '<strong>Privasi data:</strong> CV dan foto disimpan di browser perangkat Anda. Website tidak menyimpan CV di server. Saat Anda meminta terjemahan, hanya teks CV yang diperlukan dikirim melalui endpoint aman ke Google Cloud Translation untuk diproses sesuai ketentuan layanan Google. Anda tetap dapat membuat CV tanpa menerjemahkan. Hindari memakai perangkat publik.', en: '<strong>Privacy:</strong> Your CV and photo are stored in this browser. This website does not store CVs on its server. When you request a translation, only the required CV text is sent through a secure endpoint to Google Cloud Translation. You can use the builder without translating. Avoid saving personal data on public devices.', html: true },
+    { selector: '.sample-copy .panel-kicker', id: 'BELUM PERNAH MEMBUAT CV?', en: 'NEW TO CV WRITING?' },
+    { selector: '.sample-copy strong', id: 'Mulai dari contoh yang sudah terisi.', en: 'Start with a completed example.' },
+    { selector: '.sample-copy small', id: 'Pelajari susunan CV, lalu ganti teksnya dengan informasi Anda sendiri.', en: 'Learn the structure, then replace the sample details with your own information.' },
+    { selector: '[data-sample="graduate"]', id: 'Contoh Fresh Graduate', en: 'Fresh Graduate Example' },
+    { selector: '[data-sample="professional"]', id: 'Contoh Profesional', en: 'Professional Example' },
+    { selector: '#blank-cv-button', id: 'Mulai CV kosong', en: 'Start with a Blank CV' },
+    { selector: '#demo-notice', id: '<strong>Anda sedang melihat data contoh.</strong> Ganti nama, kontak, pengalaman, dan seluruh detail dengan informasi yang benar sebelum menggunakan CV ini.', en: '<strong>You are viewing sample information.</strong> Replace the name, contact details, experience, and all sample content with your own accurate information before using this CV.', html: true },
+    { selector: '.template-panel .panel-kicker', id: '01 / PILIH DESAIN', en: '01 / CHOOSE A DESIGN' },
+    { selector: '.template-panel h3', id: 'Template CV', en: 'CV Templates' },
+    { selector: '[data-template="ats"] small', id: 'Satu kolom, sederhana', en: 'Simple single-column' },
+    { selector: '[data-template="modern"] small', id: 'Sidebar dan foto', en: 'Sidebar and photo' },
+    { selector: '[data-template="executive"] small', id: 'Header beraksen', en: 'Accent header' },
+    { selector: '[data-template="swiss"] small', id: 'Editorial minimalis', en: 'Minimal editorial' },
+    { selector: '.editor-tabs [data-tab="profile"]', id: 'Profil', en: 'Profile' },
+    { selector: '.editor-tabs [data-tab="experience"]', id: 'Pengalaman', en: 'Experience' },
+    { selector: '.editor-tabs [data-tab="education"]', id: 'Pendidikan', en: 'Education' },
+    { selector: '.editor-tabs [data-tab="skills"]', id: 'Keahlian', en: 'Skills' },
+    { selector: '.editor-tabs [data-tab="design"]', id: 'Desain', en: 'Design' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(1) .section-title-row .panel-kicker', id: 'INFORMASI PRIBADI', en: 'PERSONAL INFORMATION' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(1) h3', id: 'Identitas & Kontak', en: 'Personal Details & Contact' },
+    { selector: '.form-panel[data-panel="profile"] .optional-label', id: 'Foto opsional', en: 'Photo optional' },
+    { selector: '.photo-controls strong', id: 'Foto profil', en: 'Profile photo' },
+    { selector: '.photo-controls small', id: 'Digunakan pada template Modern Sidebar dan Executive.', en: 'Used in Modern Sidebar and Executive templates.' },
+    { selector: '#photo-pick-label', id: 'Pilih foto', en: 'Choose photo' },
+    { selector: '#remove-photo', id: 'Hapus foto', en: 'Remove photo' },
+    { selector: '.language-panel h3', id: 'Bahasa input & bahasa PDF', en: 'Input Language & PDF Language' },
+    { selector: '.language-panel .section-description', id: 'Anda dapat mengisi CV dalam Bahasa Indonesia lalu menyiapkan versi English, atau sebaliknya.', en: 'Write your CV in Indonesian or English, then prepare the document in either language.' },
+    { selector: '#input-language-label', id: 'Bahasa yang digunakan untuk mengisi CV', en: 'Language used to fill in the CV' },
+    { selector: '#document-language-label', id: 'Bahasa dokumen yang akan diunduh', en: 'Language of the PDF document' },
+    { selector: '.translation-disclaimer', id: 'Nama orang, email, nomor telepon, kota/lokasi, nama perusahaan atau institusi, serta tautan dipertahankan. Periksa kembali hasil terjemahan karena istilah pekerjaan dan konteks profesional mungkin perlu disunting.', en: 'Personal names, email addresses, phone numbers, locations, company or institution names, and links are preserved. Review every translation because job titles and professional context may need editing.' },
+    { selector: '#translation-review summary', id: 'Periksa dan edit hasil terjemahan sebelum mengunduh', en: 'Review and edit translated content before downloading' },
+    { selector: '#translation-review > p.translation-disclaimer', id: 'Perubahan di bagian ini hanya mengubah versi dokumen terjemahan. Teks asli yang Anda isi tetap tersimpan terpisah.', en: 'Edits here apply only to the translated document. Your original input text remains stored separately.' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(2) .panel-kicker', id: 'RINGKASAN PROFIL', en: 'PROFILE SUMMARY' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(2) h3', id: 'Ringkasan Profesional', en: 'Professional Summary' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(2) .optional-label', id: 'Disarankan 2–4 kalimat', en: 'Recommended: 2–4 sentences' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(2) label span', id: 'Ceritakan keahlian, fokus, dan nilai yang Anda tawarkan', en: 'Describe your skills, focus, and professional value' },
+    { selector: '.form-panel[data-panel="profile"] .form-section:nth-child(2) .field-help', id: 'Tulis informasi yang benar dan relevan dengan posisi yang dilamar. Hindari klaim atau angka yang tidak dapat dibuktikan.', en: 'Use accurate information that is relevant to the role. Avoid claims or metrics you cannot support.' },
+    { selector: '.form-panel[data-panel="experience"] .panel-kicker', id: 'PEKERJAAN & PROYEK', en: 'WORK & PROJECTS' },
+    { selector: '.form-panel[data-panel="experience"] h3', id: 'Pengalaman & Proyek', en: 'Experience & Projects' },
+    { selector: '.form-panel[data-panel="experience"] .section-description', id: 'Belum pernah bekerja? Masukkan magang, organisasi, kepanitiaan, freelance, atau proyek kuliah.', en: 'No formal work experience yet? Add internships, organizations, volunteering, freelance work, or academic projects.' },
+    { selector: '.form-panel[data-panel="experience"] [data-add]', id: '+ Tambah', en: '+ Add' },
+    { selector: '.form-panel[data-panel="education"] .form-section:nth-child(1) .panel-kicker', id: 'PENDIDIKAN', en: 'EDUCATION' },
+    { selector: '.form-panel[data-panel="education"] .form-section:nth-child(1) h3', id: 'Riwayat Pendidikan', en: 'Education' },
+    { selector: '.form-panel[data-panel="education"] .form-section:nth-child(1) [data-add]', id: '+ Tambah', en: '+ Add' },
+    { selector: '.form-panel[data-panel="education"] .form-section:nth-child(2) .panel-kicker', id: 'SERTIFIKASI', en: 'CERTIFICATIONS' },
+    { selector: '.form-panel[data-panel="education"] .form-section:nth-child(2) h3', id: 'Sertifikasi & Pelatihan', en: 'Certifications & Training' },
+    { selector: '.form-panel[data-panel="education"] .form-section:nth-child(2) [data-add]', id: '+ Tambah', en: '+ Add' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(1) .panel-kicker', id: 'KOMPETENSI UTAMA', en: 'CORE COMPETENCIES' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(1) h3', id: 'Keahlian', en: 'Skills' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(1) label span', id: 'Keahlian utama (pisahkan dengan koma)', en: 'Key skills (separate each skill with a comma)' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(1) .field-help', id: 'Cantumkan hard skills dan soft skills yang relevan dengan posisi yang dilamar.', en: 'Include hard and soft skills relevant to the role you are applying for.' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(2) .panel-kicker', id: 'BAHASA', en: 'LANGUAGES' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(2) h3', id: 'Kemampuan Bahasa', en: 'Languages' },
+    { selector: '.form-panel[data-panel="skills"] .form-section:nth-child(2) label span', id: 'Satu bahasa per baris', en: 'One language per line' },
+    { selector: '.form-panel[data-panel="design"] .panel-kicker', id: 'GAYA DOKUMEN', en: 'DOCUMENT STYLE' },
+    { selector: '.form-panel[data-panel="design"] h3', id: 'Tipografi & Tampilan', en: 'Typography & Appearance' },
+    { selector: '.form-panel[data-panel="design"] label:nth-of-type(1) span', id: 'Jenis font', en: 'Font family' },
+    { selector: '.form-panel[data-panel="design"] label:nth-of-type(2) span', id: 'Kerapatan teks', en: 'Text density' },
+    { selector: '.form-panel[data-panel="design"] label:nth-of-type(1) option[value="inter"]', id: 'Inter — Modern', en: 'Inter — Modern' },
+    { selector: '.form-panel[data-panel="design"] label:nth-of-type(1) option[value="georgia"]', id: 'Georgia — Serif', en: 'Georgia — Serif' },
+    { selector: '.form-panel[data-panel="design"] label:nth-of-type(1) option[value="manrope"]', id: 'Manrope — Geometric', en: 'Manrope — Geometric' },
+    { selector: '.form-panel[data-panel="design"] option[value="compact"]', id: 'Padat — 92%', en: 'Compact — 92%' },
+    { selector: '.form-panel[data-panel="design"] option[value="standard"]', id: 'Standar — 100%', en: 'Standard — 100%' },
+    { selector: '.form-panel[data-panel="design"] option[value="comfortable"]', id: 'Lega — 106%', en: 'Comfortable — 106%' },
+    { selector: '.form-panel[data-panel="design"] div.field > span', id: 'Warna aksen', en: 'Accent color' },
+    { selector: '.form-panel[data-panel="design"] .form-section:nth-child(2) h3', id: 'Tips singkat', en: 'Quick Tips' },
+    { selector: '.tip-list li:nth-child(1)', id: 'Gunakan template ATS Classic untuk struktur yang lebih sederhana.', en: 'Use the ATS Classic template for a simpler document structure.' },
+    { selector: '.tip-list li:nth-child(2)', id: 'Sesuaikan isi CV dengan posisi dan kata kunci lowongan.', en: 'Tailor your CV to the role and keywords in the job description.' },
+    { selector: '.tip-list li:nth-child(3)', id: 'Utamakan hasil atau kontribusi yang benar-benar pernah dilakukan.', en: 'Prioritize results and contributions you can honestly describe.' },
+    { selector: '.tip-list li:nth-child(4)', id: 'Periksa ejaan, nomor telepon, dan alamat email sebelum mengirim.', en: 'Check spelling, phone numbers, and email addresses before submitting.' },
+    { selector: '.preview-toolbar .panel-kicker', id: 'PRATINJAU DOKUMEN', en: 'LIVE DOCUMENT' },
+    { selector: '.preview-toolbar strong', id: 'Pratinjau A4', en: 'A4 Preview' },
+    { selector: '.preview-toolbar small:last-child', id: '210 × 297 mm · Tampilan estimasi', en: '210 × 297 mm · Estimated preview' },
+    { selector: '.preview-footer span:first-child', id: '<i></i> Pratinjau diperbarui otomatis', en: '<i></i> Preview updates automatically', html: true },
+    { selector: '.preview-footer span:last-child', id: 'PDF dibuat melalui browser Anda', en: 'PDF is generated in your browser' },
+    { selector: '#mobile-preview-button', id: 'Pratinjau A4', en: 'A4 Preview' },
+    { selector: '#cara-pakai .guide-heading .eyebrow', id: 'ALUR SEDERHANA / 02', en: 'A SIMPLE WORKFLOW / 02' },
+    { selector: '#cara-pakai .guide-heading h2', id: 'Cara membuat CV<br><span>yang lebih terarah.</span>', en: 'How to create a CV<br><span>that tells your story.</span>', html: true },
+    { selector: '#cara-pakai .guide-heading p:last-child', id: 'CV yang baik bukan sekadar desain yang menarik. Isi yang jelas, relevan, dan jujur membantu recruiter memahami kualifikasi Anda.', en: 'A strong CV is more than an attractive design. Clear, relevant, and honest information helps recruiters understand your qualifications.' },
+    { selector: '.guide-steps article:nth-child(1) h3', id: 'Pilih contoh atau lengkapi profil', en: 'Start with an example' },
+    { selector: '.guide-steps article:nth-child(1) p', id: 'Mulai dari contoh CV fresh graduate atau profesional agar Anda memahami susunan dan informasi yang perlu dicantumkan.', en: 'Choose a fresh graduate or professional CV example to understand the structure and information you may want to include.' },
+    { selector: '.guide-steps article:nth-child(2) h3', id: 'Tunjukkan bukti', en: 'Show your evidence' },
+    { selector: '.guide-steps article:nth-child(2) p', id: 'Masukkan pengalaman kerja, magang, organisasi, proyek, pendidikan, dan sertifikasi yang relevan.', en: 'Add relevant work experience, internships, organizations, projects, education, and certifications.' },
+    { selector: '.guide-steps article:nth-child(3) h3', id: 'Sesuaikan desain', en: 'Choose a layout' },
+    { selector: '.guide-steps article:nth-child(3) p', id: 'Pilih template yang sesuai. Untuk sistem ATS, mulai dari tata letak satu kolom yang lebih sederhana.', en: 'Select a template that fits your needs. For ATS use, start with a simpler single-column layout.' },
+    { selector: '.guide-steps article:nth-child(4) h3', id: 'Periksa & simpan', en: 'Review & save' },
+    { selector: '.guide-steps article:nth-child(4) p', id: 'Periksa ulang konten, lalu pilih Download PDF dan simpan hasilnya di perangkat Anda.', en: 'Review your content, select Download PDF, and save the file to your device.' },
+    { selector: '.sample-seo-content article:nth-child(1) h3', id: 'Contoh CV fresh graduate tanpa pengalaman kerja', en: 'Fresh graduate CV example with no formal work experience' },
+    { selector: '.sample-seo-content article:nth-child(1) p', id: 'Mahasiswa dan lulusan baru tidak harus mengosongkan bagian pengalaman. Gunakan proyek kuliah, tugas akhir, magang, organisasi, kepanitiaan, kegiatan sukarela, atau freelance yang benar-benar pernah dilakukan. Tuliskan peran, periode, alat yang digunakan, kontribusi, dan hasilnya dengan jelas.', en: 'Students and recent graduates do not need to leave the experience section empty. Include academic projects, a final-year project, internships, student organizations, volunteering, or freelance work you have actually done. Explain your role, dates, tools, contribution, and results clearly.' },
+    { selector: '.sample-seo-content article:nth-child(2) h3', id: 'Contoh CV profesional berpengalaman', en: 'Experienced professional CV example' },
+    { selector: '.sample-seo-content article:nth-child(2) p', id: 'Untuk kandidat berpengalaman, utamakan pengalaman kerja terbaru, tanggung jawab utama, pencapaian yang dapat dibuktikan, sertifikasi, dan keahlian yang sesuai dengan lowongan. Gunakan angka hanya ketika datanya benar dan dapat dijelaskan saat wawancara.', en: 'For experienced candidates, prioritize recent roles, key responsibilities, verifiable achievements, certifications, and skills related to the vacancy. Include metrics only when the figures are accurate and can be explained in an interview.' },
+    { selector: '.sample-seo-content article:nth-child(3) h3', id: 'Contoh CV ATS dan template CV sederhana', en: 'ATS resume example and simple CV template' },
+    { selector: '.sample-seo-content article:nth-child(3) p', id: 'Template ATS Classic menggunakan satu kolom dan struktur bagian yang jelas. Tata letak sederhana dapat membantu sistem rekrutmen membaca informasi, tetapi tidak ada desain CV yang menjamin lolos semua ATS. Ikuti format yang diminta perusahaan.', en: 'The ATS Classic template uses one column and clearly labeled sections. A simple layout can help recruitment systems parse information, but no CV design guarantees success in every ATS. Follow the file-format instructions in the job posting.' },
+    { selector: '.sample-seo-content article:nth-child(4) h3', id: 'CV Bahasa Indonesia dan English dalam satu proses', en: 'Build a CV in Indonesian and export it in English' },
+    { selector: '.sample-seo-content article:nth-child(4) p', id: 'Isi data menggunakan bahasa yang paling nyaman. Pilih bahasa dokumen yang diinginkan, jalankan penerjemahan, periksa setiap kalimat, lalu unduh versi PDF. Nama, alamat email, nomor telepon, nama lembaga, dan URL tidak diterjemahkan secara otomatis.', en: 'Fill in your details in the language you are most comfortable with. Choose the output language, run translation, review each sentence, and download the PDF. Personal names, email addresses, phone numbers, organization names, and URLs are not automatically translated.' },
+    { selector: '.ats-note', id: '<strong>Catatan tentang ATS:</strong> ATS adalah sistem yang digunakan perusahaan untuk membantu mengelola lamaran. Tidak ada desain yang menjamin CV pasti lolos semua sistem ATS. Template ATS Classic dibuat dengan tata letak satu kolom dan struktur teks sederhana, tetapi selalu ikuti instruksi dokumen dari perusahaan yang Anda lamar.', en: '<strong>ATS note:</strong> Applicant Tracking Systems help employers manage job applications. No design guarantees that a CV will pass every ATS. ATS Classic uses a single-column layout and clear text structure, but always follow the document instructions in the employer’s job posting.', html: true },
+    { selector: '#faq .faq-heading .eyebrow', id: 'PUSAT BANTUAN / 03', en: 'HELP CENTER / 03' },
+    { selector: '#faq .faq-heading h2', id: 'Pertanyaan yang<br><span>sering diajukan.</span>', en: 'Frequently asked<br><span>questions.</span>', html: true },
+    { selector: '.faq-list details:nth-child(1) summary', id: 'Apakah pembuat CV ini benar-benar gratis?', en: 'Is this CV builder really free?' },
+    { selector: '.faq-list details:nth-child(1) p', id: 'Ya. Fitur ini dapat digunakan tanpa biaya dan tanpa membuat akun. Anda dapat mengisi data, mengganti template, melihat pratinjau, dan menyimpan dokumen sebagai PDF.', en: 'Yes. You can use the builder without paying or creating an account. Fill in your details, choose a template, preview the document, and save it as a PDF.' },
+    { selector: '.faq-list details:nth-child(2) summary', id: 'Apakah data CV saya disimpan di server?', en: 'Is my CV data stored on a server?' },
+    { selector: '.faq-list details:nth-child(2) p', id: 'CV disimpan di browser pada perangkat Anda dan tidak disimpan oleh website. Ketika meminta konversi bahasa, teks yang perlu diterjemahkan dikirim melalui endpoint website ke Google Cloud Translation. Periksa ketentuan privasi Google dan jangan kirim informasi sensitif yang tidak diperlukan.', en: 'Your CV is saved in your browser and is not stored by this website. When you request a language conversion, the text that needs translation is sent through the website endpoint to Google Cloud Translation. Review Google’s privacy terms and avoid submitting sensitive information that is not needed.' },
+    { selector: '.faq-list details:nth-child(3) summary', id: 'Apakah tersedia contoh CV untuk fresh graduate dan mahasiswa?', en: 'Are there CV examples for students and fresh graduates?' },
+    { selector: '.faq-list details:nth-child(3) p', id: 'Ya. Anda dapat memuat contoh CV fresh graduate atau contoh CV profesional yang sudah terisi. Gunakan contoh untuk memahami struktur CV, lalu ganti data demonstrasi dengan informasi milik Anda. Anda juga dapat mulai dari CV kosong.', en: 'Yes. Load a completed fresh graduate or professional CV example to understand the structure, then replace the demonstration details with your own information. You can also start with a blank CV.' },
+    { selector: '.faq-list details:nth-child(4) summary', id: 'Bisakah saya mengisi CV Bahasa Indonesia lalu mengunduhnya dalam English?', en: 'Can I fill in my CV in Indonesian and download it in English?' },
+    { selector: '.faq-list details:nth-child(4) p', id: 'Bisa. Pilih Bahasa Indonesia pada Bahasa Input dan English pada Bahasa Dokumen. Klik Terjemahkan & lihat pratinjau, periksa isi yang sudah diterjemahkan, lalu unduh PDF. Terjemahan mesin tetap perlu diperiksa sebelum CV dikirim.', en: 'Yes. Select Indonesian as the input language and English as the document language. Click Translate & preview, review the translated content, then download the PDF. Machine translations should always be checked before submitting your CV.' },
+    { selector: '.faq-list details:nth-child(5) summary', id: 'Apakah bisa membuat CV untuk fresh graduate tanpa pengalaman kerja?', en: 'Can I create a CV as a fresh graduate with no work experience?' },
+    { selector: '.faq-list details:nth-child(5) p', id: 'Bisa. Pada bagian Pengalaman, Anda dapat mengisi proyek kuliah, organisasi, kepanitiaan, magang, kegiatan sukarela, freelance, atau pengalaman relevan lainnya. Jangan mencantumkan pekerjaan atau pencapaian yang tidak pernah dilakukan.', en: 'Yes. Use the Experience section for academic projects, student organizations, event committees, internships, volunteering, freelance work, or other relevant activities. Do not list work or achievements you have not actually completed.' },
+    { selector: '.faq-list details:nth-child(6) summary', id: 'Bagaimana cara download CV dalam format PDF?', en: 'How do I download my CV as a PDF?' },
+    { selector: '.faq-list details:nth-child(6) p', id: 'Klik Download PDF, tunggu dialog cetak browser terbuka, pilih Save as PDF, pilih ukuran kertas A4 bila tersedia, lalu simpan file. Pada beberapa browser, aktifkan Background graphics agar warna desain ikut tercetak.', en: 'Click Download PDF, wait for the browser print dialog, choose Save as PDF, select A4 paper if available, then save the file. In some browsers, enable Background graphics to include the template colors.' },
+    { selector: '.faq-list details:nth-child(7) summary', id: 'Apakah CV ini pasti lolos ATS?', en: 'Will this CV definitely pass ATS?' },
+    { selector: '.faq-list details:nth-child(7) p', id: 'Tidak ada template yang bisa menjamin lolos semua ATS. ATS Classic menggunakan satu kolom dan struktur sederhana yang umumnya lebih mudah dibaca mesin dibanding tata letak kompleks, tetapi kompatibilitas akhir bergantung pada sistem rekrutmen dan file yang dihasilkan.', en: 'No template can guarantee that a CV will pass every ATS. ATS Classic uses one column and a simple structure that is generally easier for parsing systems to read than complex layouts, but compatibility depends on the employer’s system and the exported file.' },
+    { selector: '.faq-list details:nth-child(8) summary', id: 'Apakah saya harus mengisi semua bagian?', en: 'Do I need to fill in every section?' },
+    { selector: '.faq-list details:nth-child(8) p', id: 'Tidak. Isi bagian yang relevan dengan pengalaman dan tujuan Anda. Bagian yang tidak digunakan dapat dibiarkan kosong dan tidak akan ditampilkan pada CV.', en: 'No. Complete the sections relevant to your experience and goals. Unused sections can be left blank and will not appear in the CV.' },
+    { selector: '.faq-list details:nth-child(9) summary', id: 'Apakah hasil terjemahan bisa langsung dikirim ke perusahaan?', en: 'Can I send the translated CV to an employer right away?' },
+    { selector: '.faq-list details:nth-child(9) p', id: 'Periksa dahulu ejaan, istilah profesi, nama sertifikasi, dan konteks pencapaian. Terjemahan otomatis membantu membuat draf bilingual, tetapi Anda tetap bertanggung jawab memastikan isi CV akurat dan profesional.', en: 'Review spelling, job titles, certification names, and achievement context first. Automatic translation helps create a bilingual draft, but you are responsible for ensuring the CV is accurate and professional.' },
+    { selector: '.site-footer > p', id: 'Pembuat CV Gratis · Membantu lebih banyak orang mempersiapkan peluang berikutnya.', en: 'Free CV Builder · Helping more people prepare for their next opportunity.' },
+    { selector: '.site-footer > div a[href="/"]', id: 'Portofolio', en: 'Portfolio' }
+  ];
+
+  function applyStaticCopy() {
+    STATIC_COPY.forEach(function (item) {
+      var element = document.querySelector(item.selector);
+      if (!element) return;
+      var value = item[UI_LANGUAGE];
+      if (item.html) element.innerHTML = value;
+      else element.textContent = value;
+    });
+
+    var labels = {
+      name: ['Nama lengkap', 'Full name', 'Contoh: Nama Lengkap Anda', 'Example: Your Full Name'],
+      title: ['Posisi yang dituju / profesi', 'Target role / profession', 'Contoh: Junior Software Engineer', 'Example: Junior Software Engineer'],
+      email: ['Email', 'Email', 'nama@email.com', 'name@email.com'],
+      phone: ['Nomor telepon / WhatsApp', 'Phone / WhatsApp number', '+62 812 3456 7890', '+62 812 3456 7890'],
+      location: ['Kota domisili', 'City / location', 'Bandar Lampung', 'City / location'],
+      linkedin: ['LinkedIn', 'LinkedIn', 'linkedin.com/in/username', 'linkedin.com/in/username'],
+      website: ['Portfolio / GitHub / Website', 'Portfolio / GitHub / Website', 'github.com/username atau website.com', 'github.com/username or website.com'],
+      summary: ['Ceritakan keahlian, fokus, dan nilai yang Anda tawarkan', 'Describe your skills, focus, and professional value', 'Saya adalah mahasiswa / profesional yang memiliki minat pada ... Memiliki pengalaman dalam ... dan terbiasa menggunakan ...', 'I am a student / professional interested in ... I have experience with ... and I am comfortable using ...'],
+      skills: ['Keahlian utama (pisahkan dengan koma)', 'Key skills (separate each skill with a comma)', 'Microsoft Excel, Komunikasi, Python, Project Management', 'Microsoft Excel, Communication, Python, Project Management'],
+      languages: ['Satu bahasa per baris', 'One language per line', 'Bahasa Indonesia — Native\\nBahasa Inggris — Intermediate', 'Indonesian — Native\\nEnglish — Intermediate']
+    };
+    Object.keys(labels).forEach(function (key) {
+      var field = document.querySelector('[data-field="' + key + '"]');
+      if (!field) return;
+      var label = field.closest('label');
+      var labelText = label && label.querySelector('span');
+      if (labelText) labelText.textContent = labels[key][UI_LANGUAGE === 'en' ? 1 : 0];
+      field.placeholder = labels[key][UI_LANGUAGE === 'en' ? 3 : 2];
+    });
+
+    ['input-language', 'document-language'].forEach(function (id) {
+      var select = document.getElementById(id);
+      if (!select || !select.options.length) return;
+      select.options[0].textContent = UI_LANGUAGE === 'en' ? 'Indonesian' : 'Bahasa Indonesia';
+      select.options[1].textContent = 'English';
+    });
+
+    document.querySelectorAll('[data-ui-language]').forEach(function (button) {
+      var selected = button.getAttribute('data-ui-language') === UI_LANGUAGE;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+    var isEnglish = UI_LANGUAGE === 'en';
+    var ariaLabels = [
+      ['.site-header nav', 'Navigasi utama', 'Main navigation'],
+      ['.language-switch', 'Pilih bahasa halaman', 'Choose page language'],
+      ['#cv-builder', 'CV builder', 'CV builder'],
+      ['#editor-pane', 'Formulir CV', 'CV editor form'],
+      ['.editor-tabs', 'Bagian formulir CV', 'CV editor sections'],
+      ['#preview-pane', 'Pratinjau CV', 'CV preview'],
+      ['#cv-paper', 'Dokumen CV', 'CV document'],
+      ['.mobile-preview-switch', 'Pilih tampilan', 'Choose a view']
+    ];
+    ariaLabels.forEach(function (item) {
+      var element = document.querySelector(item[0]);
+      if (element) element.setAttribute('aria-label', isEnglish ? item[2] : item[1]);
+    });
+
+    var isEnglish = UI_LANGUAGE === 'en';
+    document.documentElement.lang = UI_LANGUAGE;
+    document.title = isEnglish
+      ? 'Free Online CV Builder — ATS Resume Templates & A4 PDF | Firgi Ahmad'
+      : 'Buat CV Gratis Online — CV ATS & PDF A4 | Firgi Ahmad';
+    var metadata = {
+      'meta[name="description"]': isEnglish
+        ? 'Free online CV builder with fresh graduate and professional examples, four professional templates, bilingual CV options, A4 preview, and PDF download. No sign-up required.'
+        : 'Buat CV online gratis dengan contoh fresh graduate dan profesional, 4 template CV ATS, pilihan Bahasa Indonesia dan English, pratinjau A4, serta download PDF tanpa login.',
+      'meta[property="og:title"]': isEnglish
+        ? 'Free Online CV Builder — ATS Resume Templates & A4 PDF | Firgi Ahmad'
+        : 'Buat CV Gratis Online — Template ATS & PDF A4 | Firgi Ahmad',
+      'meta[property="og:description"]': isEnglish
+        ? 'Start with an editable graduate or professional CV example. Choose a template, select Indonesian or English, preview A4, and download your PDF for free.'
+        : 'Mulai dari contoh CV fresh graduate atau profesional. Pilih template, gunakan Bahasa Indonesia atau English, lihat pratinjau A4, dan download PDF gratis.',
+      'meta[name="twitter:title"]': isEnglish
+        ? 'Free Online CV Builder — ATS Resume & A4 PDF'
+        : 'Buat CV Gratis Online — CV ATS & PDF A4',
+      'meta[name="twitter:description"]': isEnglish
+        ? 'Editable CV examples, four professional templates, Indonesian and English options, A4 preview, and free PDF export.'
+        : 'Contoh CV siap edit, 4 template profesional, pilihan Bahasa Indonesia dan English, pratinjau A4, dan download PDF gratis.'
+    };
+    Object.keys(metadata).forEach(function (selector) {
+      var meta = document.querySelector(selector);
+      if (meta) meta.setAttribute('content', metadata[selector]);
+    });
+    var locale = document.querySelector('meta[property="og:locale"]');
+    if (locale) locale.setAttribute('content', isEnglish ? 'en_US' : 'id_ID');
+  }
+
+  function setInterfaceLanguage(language) {
+    var nextLanguage = language === 'en' ? 'en' : 'id';
+    if (nextLanguage === UI_LANGUAGE) {
+      applyStaticCopy();
+      return;
+    }
+
+    var preserveDesign = {
+      template: cvData.template,
+      fontFamily: cvData.fontFamily,
+      fontScale: cvData.fontScale,
+      accentColor: cvData.accentColor,
+      photo: cvData.photo
+    };
+    UI_LANGUAGE = nextLanguage;
+    try { localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE); } catch (error) {}
+
+    if (cvData.demoMode) {
+      var sampleType = cvData.demoType ||
+        (/^ANDIKA/i.test(String(cvData.name || '')) ? 'professional' : 'graduate');
+      cvData = sampleForLanguage(sampleType, UI_LANGUAGE);
+      cvData.demoType = sampleType;
+      cvData.template = preserveDesign.template;
+      cvData.fontFamily = preserveDesign.fontFamily;
+      cvData.fontScale = preserveDesign.fontScale;
+      cvData.accentColor = preserveDesign.accentColor;
+      cvData.photo = preserveDesign.photo;
+    }
+
+    applyStaticCopy();
+    saveData();
+    renderAll();
+    updateDemoNotice();
+    if (cvData.demoMode) fitZoom();
+  }
+
   function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
 
   var zoom = 0.78;
@@ -233,7 +515,8 @@
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        cvData = clone(document.documentElement.lang === 'en' ? SAMPLE_GRADUATE_EN : SAMPLE_GRADUATE_ID);
+        cvData = sampleForLanguage('graduate', UI_LANGUAGE);
+        cvData.demoType = 'graduate';
         return;
       }
       var parsed = JSON.parse(raw);
@@ -251,6 +534,26 @@
       if (!cvData.translatedFields || typeof cvData.translatedFields !== 'object') cvData.translatedFields = {};
       if (typeof cvData.translatedSignature !== 'string') cvData.translatedSignature = '';
       if (typeof cvData.demoMode !== 'boolean') cvData.demoMode = false;
+      if (cvData.demoMode && !cvData.demoType) {
+        cvData.demoType = /^ANDIKA/i.test(String(cvData.name || '')) ? 'professional' : 'graduate';
+      }
+      if (cvData.demoMode && (cvData.inputLanguage !== UI_LANGUAGE || cvData.documentLanguage !== UI_LANGUAGE)) {
+        var savedSampleType = cvData.demoType;
+        var savedDesign = {
+          template: cvData.template,
+          fontFamily: cvData.fontFamily,
+          fontScale: cvData.fontScale,
+          accentColor: cvData.accentColor,
+          photo: cvData.photo
+        };
+        cvData = sampleForLanguage(savedSampleType, UI_LANGUAGE);
+        cvData.demoType = savedSampleType;
+        cvData.template = savedDesign.template;
+        cvData.fontFamily = savedDesign.fontFamily;
+        cvData.fontScale = savedDesign.fontScale;
+        cvData.accentColor = savedDesign.accentColor;
+        cvData.photo = savedDesign.photo;
+      }
     } catch (error) {
       console.warn('CV data could not be loaded:', error);
       cvData = clone(DEFAULT_DATA);
@@ -557,11 +860,8 @@
   }
 
   function loadSample(which) {
-    var language = document.documentElement.lang === 'en' ? 'en' : 'id';
-    var samples = language === 'en'
-      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
-      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
-    cvData = clone(samples[which] || samples.graduate);
+    cvData = sampleForLanguage(which, UI_LANGUAGE);
+    cvData.demoType = which === 'professional' ? 'professional' : 'graduate';
     saveData();
     renderAll();
     fitZoom();
@@ -833,10 +1133,9 @@
   }
   function resetAll() {
     if (!window.confirm(uiText('resetConfirm'))) return;
-    var language = document.documentElement.lang === 'en' ? 'en' : 'id';
     cvData = clone(DEFAULT_DATA);
-    cvData.inputLanguage = language;
-    cvData.documentLanguage = language;
+    cvData.inputLanguage = UI_LANGUAGE;
+    cvData.documentLanguage = UI_LANGUAGE;
     saveData();
     renderAll();
     switchTab('profile');
@@ -893,8 +1192,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    applyStaticCopy();
     loadData();
     renderAll();
+    document.querySelectorAll('[data-ui-language]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        setInterfaceLanguage(button.getAttribute('data-ui-language'));
+      });
+    });
     document.querySelectorAll('[data-field]').forEach(function (field) {
       field.addEventListener('input', function () {
         cvData[field.getAttribute('data-field')] = field.value;
@@ -941,6 +1246,8 @@
       });
     });
     document.getElementById('input-language').addEventListener('change', function (event) {
+      cvData.demoMode = false;
+      updateDemoNotice();
       cvData.inputLanguage = event.target.value === 'en' ? 'en' : 'id';
       if (cvData.inputLanguage === cvData.documentLanguage) clearTranslationCache();
       else clearTranslationCache();
@@ -948,12 +1255,14 @@
       renderPreview();
     });
     document.getElementById('document-language').addEventListener('change', function (event) {
+      cvData.demoMode = false;
+      updateDemoNotice();
       cvData.documentLanguage = event.target.value === 'en' ? 'en' : 'id';
       clearTranslationCache();
       saveData();
       renderPreview();
       if (cvData.documentLanguage !== cvData.inputLanguage) {
-        showToast('Klik tombol terjemahkan untuk menyiapkan bahasa dokumen.');
+        showToast(uiText('selectTranslateTarget'));
       }
     });
     document.getElementById('translate-button').addEventListener('click', translateCV);

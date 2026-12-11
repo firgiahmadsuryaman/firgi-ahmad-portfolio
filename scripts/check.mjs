@@ -25,7 +25,6 @@ const requiredFiles = [
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
-  'free-cv-builder/index.html',
   'api/translate.js',
   'CV_TRANSLATION_SETUP.md',
 ];
@@ -56,8 +55,8 @@ const app = await readFile('src/app.jsx', 'utf8');
 for (const token of [
   'BUAT CV GRATIS ONLINE',
   'contoh CV fresh graduate',
+  'satu halaman yang sama',
   '/buat-cv-gratis/',
-  '/free-cv-builder/',
   'Firgi Ahmad Suryaman',
   'Universitas Teknokrat Indonesia',
   'https://www.instagram.com/_firgiahmad',
@@ -128,11 +127,19 @@ for (const token of [
   'Gratis tanpa registrasi',
   'Website tidak menyimpan CV di server',
   'Google Cloud Translation',
+  'data-ui-language="id"',
+  'data-ui-language="en"',
+  'id="translation-review"',
+  'id="translation-review-list"',
 ]) {
   if (!cvHtml.includes(token)) {
-    console.error('Missing free CV builder page content: ' + token);
+    console.error('Missing single-page CV builder content: ' + token);
     process.exitCode = 1;
   }
+}
+if (cvHtml.includes('hreflang="en"') || cvHtml.includes('free-cv-builder/')) {
+  console.error('The CV builder must use one canonical page, not a separate English URL.');
+  process.exitCode = 1;
 }
 
 const cvScript = await readFile('buat-cv-gratis/cv-builder.js', 'utf8');
@@ -142,47 +149,46 @@ try {
   console.error('CV builder JavaScript has a syntax error: ' + error.message);
   process.exitCode = 1;
 }
+for (const token of [
+  'function setInterfaceLanguage(language)',
+  'function sampleForLanguage(which, language)',
+  'SAMPLE_GRADUATE_EN',
+  'SAMPLE_PROFESSIONAL_EN',
+  'applyStaticCopy()',
+  'cvData.demoType',
+  'requestedSignature !== translationSignature()',
+  'function renderTranslationReview()',
+  'download.disabled = needed && !ready',
+]) {
+  if (!cvScript.includes(token)) {
+    console.error('Missing bilingual language-switch or CV-builder behaviour: ' + token);
+    process.exitCode = 1;
+  }
+}
 
 const sitemap = await readFile('sitemap.xml', 'utf8');
-for (const cvUrl of [
-  'https://www.firgiahmad.web.id/buat-cv-gratis/',
-  'https://www.firgiahmad.web.id/free-cv-builder/',
-]) {
-  if (!sitemap.includes(cvUrl)) {
-    console.error('Missing CV builder URL in sitemap.xml: ' + cvUrl);
-    process.exitCode = 1;
-  }
+if (!sitemap.includes('https://www.firgiahmad.web.id/buat-cv-gratis/')) {
+  console.error('The single CV builder URL is missing from sitemap.xml.');
+  process.exitCode = 1;
+}
+if (sitemap.includes('free-cv-builder/')) {
+  console.error('The retired English CV builder URL must not appear in sitemap.xml.');
+  process.exitCode = 1;
 }
 
-const englishCvHtml = await readFile('free-cv-builder/index.html', 'utf8');
-for (const token of [
-  '<html lang="en">',
-  'Free Online CV Builder',
-  'https://www.firgiahmad.web.id/free-cv-builder/',
-  'hreflang="id"',
-  'hreflang="en"',
-]) {
-  if (!englishCvHtml.includes(token)) {
-    console.error('Missing English CV builder SEO content: ' + token);
-    process.exitCode = 1;
-  }
+const vercelRedirectConfig = JSON.parse(await readFile('vercel.json', 'utf8'));
+if (!Array.isArray(vercelRedirectConfig.redirects) || !vercelRedirectConfig.redirects.some((rule) =>
+  rule.source === '/free-cv-builder/:path*' && rule.destination === '/buat-cv-gratis/' && rule.permanent === true
+)) {
+  console.error('The retired English CV builder URL must permanently redirect to the single CV builder page.');
+  process.exitCode = 1;
 }
-
 const translateApi = await readFile('api/translate.js', 'utf8');
 try {
   new Function('module', 'process', 'fetch', 'setTimeout', 'clearTimeout', translateApi);
 } catch (error) {
   console.error('Translation API JavaScript has a syntax error: ' + error.message);
   process.exitCode = 1;
-}
-
-for (const [label, html] of [['Indonesian', cvHtml], ['English', englishCvHtml]]) {
-  for (const token of ['id="translation-review"', 'id="translation-review-list"']) {
-    if (!html.includes(token)) {
-      console.error(label + ' CV page is missing its translated-text review editor: ' + token);
-      process.exitCode = 1;
-    }
-  }
 }
 
 for (const token of [
