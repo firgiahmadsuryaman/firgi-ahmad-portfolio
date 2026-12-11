@@ -54,6 +54,10 @@ for (const token of [
 
 const app = await readFile('src/app.jsx', 'utf8');
 for (const token of [
+  'BUAT CV GRATIS ONLINE',
+  'contoh CV fresh graduate',
+  '/buat-cv-gratis/',
+  '/free-cv-builder/',
   'Firgi Ahmad Suryaman',
   'Universitas Teknokrat Indonesia',
   'https://www.instagram.com/_firgiahmad',
