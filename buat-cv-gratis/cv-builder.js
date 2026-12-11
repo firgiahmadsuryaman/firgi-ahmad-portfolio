@@ -70,7 +70,7 @@
     ],
     skills: 'Content Strategy, Social Media, SEO Dasar, Google Analytics, Copywriting, Presentasi, Kolaborasi',
     languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Professional Working Proficiency',
-    inputLanguage: 'id', documentLanguage: 'id', demoMode: true
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'professional'
   };
 
   var SAMPLE_GRADUATE_EN = {
@@ -114,7 +114,7 @@
     ],
     skills: 'Content Strategy, Social Media, Basic SEO, Google Analytics, Copywriting, Presentations, Collaboration',
     languages: 'Indonesian — Native\nEnglish — Professional Working Proficiency',
-    inputLanguage: 'en', documentLanguage: 'en', demoMode: true
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'professional'
   };
 
   var UI_LANGUAGE_STORAGE_KEY = 'firgi_cv_ui_language_v1';
