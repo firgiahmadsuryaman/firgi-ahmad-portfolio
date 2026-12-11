@@ -96,7 +96,7 @@ function Hero() {
     <div className="hero-layout">
       <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -28 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.85, delay: 0.2, ease: EASE }}>
         <p className="handwriting">Hello, I’m</p>
-        <h1 className="display">FIRGI<span>.</span></h1>
+        <h1 className="display">FIRGI<span>.</span><span className="sr-only"> Ahmad Suryaman</span></h1>
         <p className="hero-fullname">FIRGI AHMAD SURYAMAN</p>
         <p className="hero-role">INFORMATICS STUDENT<br/>SOFTWARE ENGINEERING · TECH BUILDER</p>
         <p className="hero-description">I’m an Informatics student at Universitas Teknokrat Indonesia with a strong interest in software engineering, backend and full-stack development, API and database design, and product development. I enjoy translating real-world needs into practical digital solutions — from understanding the problem and planning the system to building, testing, and improving the product.</p>
