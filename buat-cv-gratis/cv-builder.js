@@ -153,7 +153,8 @@
       blankConfirm: 'Mulai dari CV kosong? Data saat ini akan diganti.',
       photoError: 'Foto tidak dapat diproses.',
       translationRequestError: 'Terjemahan belum dapat diproses.',
-      translationIncomplete: 'Hasil terjemahan tidak lengkap. Silakan coba lagi.'
+      translationIncomplete: 'Hasil terjemahan tidak lengkap. Silakan coba lagi.',
+      translateBeforeDownload: 'Terjemahkan dan periksa CV terlebih dahulu sebelum mengunduh PDF.'
     },
     en: {
       emptyExperience: 'No experience added yet. Add academic projects, student organizations, internships, freelance work, or employment.',
@@ -191,7 +192,8 @@
       blankConfirm: 'Start with a blank CV? Your current content will be replaced.',
       photoError: 'The photo could not be processed.',
       translationRequestError: 'The translation could not be processed.',
-      translationIncomplete: 'The translation result is incomplete. Please try again.'
+      translationIncomplete: 'The translation result is incomplete. Please try again.',
+      translateBeforeDownload: 'Translate and review your CV before downloading the PDF.'
     }
   };
   function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
@@ -457,9 +459,12 @@
       : (ready
         ? uiText('translateReady')
         : uiText('translateNeeded'));
-    if (download) download.title = needed && !ready
-      ? uiText('translateDownloadTitle') + cvData.documentLanguage.toUpperCase()
-      : uiText('downloadTitle');
+    if (download) {
+      download.disabled = needed && !ready;
+      download.title = needed && !ready
+        ? uiText('translateDownloadTitle') + cvData.documentLanguage.toUpperCase()
+        : uiText('downloadTitle');
+    }
     renderTranslationReview();
   }
 
@@ -872,11 +877,11 @@
       reader.readAsDataURL(file);
     });
   }
-  async function downloadPDF() {
+  function downloadPDF() {
     if (cvData.demoMode && !window.confirm(uiText('demoDownloadConfirm'))) return;
     if (cvData.documentLanguage !== cvData.inputLanguage && !translationReady()) {
-      var translated = await translateCV();
-      if (!translated) return;
+      showToast(uiText('translateBeforeDownload'));
+      return;
     }
     renderPreview();
     var originalTitle = document.title;
