@@ -1,5 +1,9 @@
 # CV Builder — Google Cloud Translation setup
 
+The CV builder is published as one page at `https://www.firgiahmad.web.id/buat-cv-gratis/`. The ID / EN switch in the page header changes the interface language and loads the matching-language sample CV while the visitor is still viewing untouched demo data. The document input and output language selectors remain separate so visitors can prepare an Indonesian or English PDF without changing the interface language.
+
+The former `/free-cv-builder/` URL permanently redirects to the same page. There is no separate English landing page.
+
 The CV builder works without translation credentials. Indonesian and English input are both supported. The server-side translation endpoint is used only when a visitor explicitly asks to translate the CV into the other language.
 
 ## 1. Create a Google Cloud project
