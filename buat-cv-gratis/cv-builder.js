@@ -387,7 +387,7 @@
     if (parts[0] === 'experiences') {
       var experienceLabel = uiText('experience') + ' #' + (Number(parts[1]) + 1);
       if (parts[2] === 'role') return experienceLabel + ' — ' + uiText('role');
-      return experienceLabel + ' — ' + (UI_LANGUAGE === 'en' ? 'Achievement / bullet #' : 'Pencapaian / poin #') + (Number(parts[4]) + 1);
+      return experienceLabel + ' — ' + (UI_LANGUAGE === 'en' ? 'Achievement / bullet #' : 'Pencapaian / poin #') + (Number(parts[3]) + 1);
     }
     if (parts[0] === 'educations') {
       var educationLabel = uiText('education') + ' #' + (Number(parts[1]) + 1);
