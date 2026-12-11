@@ -414,6 +414,7 @@
     }
 
     var collected = collectTranslationSegments(cvData);
+    var requestedSignature = translationSignature();
     if (!collected.segments.length) {
       cvData.translatedFields = {};
       cvData.translatedSignature = translationSignature();
@@ -452,6 +453,11 @@
       if (!Array.isArray(payload.translations) || payload.translations.length !== collected.segments.length) {
         throw new Error(uiText('translationIncomplete'));
       }
+      if (requestedSignature !== translationSignature()) {
+        throw new Error(UI_LANGUAGE === 'en'
+          ? 'Your CV changed while translation was running. Please translate it again.'
+          : 'CV berubah saat proses terjemahan berlangsung. Silakan terjemahkan kembali.');
+      }
       var fields = {};
       payload.translations.forEach(function (item) {
         if (item && typeof item.id === 'string' && typeof item.text === 'string' &&
@@ -460,7 +466,7 @@
         }
       });
       cvData.translatedFields = fields;
-      cvData.translatedSignature = translationSignature();
+      cvData.translatedSignature = requestedSignature;
       saveData();
       renderPreview();
       updateTranslationUI();
