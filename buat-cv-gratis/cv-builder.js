@@ -488,7 +488,8 @@
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        cvData = clone(document.documentElement.lang === 'en' ? SAMPLE_GRADUATE_EN : SAMPLE_GRADUATE_ID);
+        cvData = clone(UI_LANGUAGE === 'en' ? SAMPLE_GRADUATE_EN : SAMPLE_GRADUATE_ID);
+        cvData.demoType = 'graduate';
         return;
       }
       var parsed = JSON.parse(raw);
@@ -506,6 +507,9 @@
       if (!cvData.translatedFields || typeof cvData.translatedFields !== 'object') cvData.translatedFields = {};
       if (typeof cvData.translatedSignature !== 'string') cvData.translatedSignature = '';
       if (typeof cvData.demoMode !== 'boolean') cvData.demoMode = false;
+      if (cvData.demoMode && !cvData.demoType) {
+        cvData.demoType = /^ANDIKA/i.test(String(cvData.name || '')) ? 'professional' : 'graduate';
+      }
     } catch (error) {
       console.warn('CV data could not be loaded:', error);
       cvData = clone(DEFAULT_DATA);
@@ -812,11 +816,11 @@
   }
 
   function loadSample(which) {
-    var language = document.documentElement.lang === 'en' ? 'en' : 'id';
-    var samples = language === 'en'
+    var samples = UI_LANGUAGE === 'en'
       ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
       : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
     cvData = clone(samples[which] || samples.graduate);
+    cvData.demoType = which === 'professional' ? 'professional' : 'graduate';
     saveData();
     renderAll();
     fitZoom();
@@ -1088,10 +1092,9 @@
   }
   function resetAll() {
     if (!window.confirm(uiText('resetConfirm'))) return;
-    var language = document.documentElement.lang === 'en' ? 'en' : 'id';
     cvData = clone(DEFAULT_DATA);
-    cvData.inputLanguage = language;
-    cvData.documentLanguage = language;
+    cvData.inputLanguage = UI_LANGUAGE;
+    cvData.documentLanguage = UI_LANGUAGE;
     saveData();
     renderAll();
     switchTab('profile');
@@ -1148,8 +1151,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    applyStaticCopy();
     loadData();
     renderAll();
+    document.querySelectorAll('[data-ui-language]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        setInterfaceLanguage(button.getAttribute('data-ui-language'));
+      });
+    });
     document.querySelectorAll('[data-field]').forEach(function (field) {
       field.addEventListener('input', function () {
         cvData[field.getAttribute('data-field')] = field.value;
