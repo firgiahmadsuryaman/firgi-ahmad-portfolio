@@ -464,9 +464,18 @@
   }
 
   function decodeTranslation(value) {
-    var decoder = document.createElement('textarea');
-    decoder.innerHTML = String(value || '');
-    return decoder.value;
+    return String(value || '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, function (match, entity) {
+      var lower = entity.toLowerCase();
+      var named = {
+        amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0'
+      };
+      if (Object.prototype.hasOwnProperty.call(named, lower)) return named[lower];
+      var codePoint = lower.indexOf('#x') === 0
+        ? parseInt(lower.slice(2), 16)
+        : parseInt(lower.slice(1), 10);
+      if (!Number.isFinite(codePoint) || codePoint < 0 || codePoint > 0x10ffff) return match;
+      try { return String.fromCodePoint(codePoint); } catch (error) { return match; }
+    });
   }
 
   function translateCV() {
