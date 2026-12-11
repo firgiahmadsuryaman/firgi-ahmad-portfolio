@@ -322,7 +322,6 @@ function App() {
       <Header enabled={enabled} onToggle={toggle}/>
       <main>
         <Hero/>
-        <Portfolio onProject={setProject}/>
         <section className="cv-promo section-wrap" aria-labelledby="cv-promo-title">
           <div className="cv-promo-copy">
             <span className="eyebrow">FREE COMMUNITY TOOL / GRATIS UNTUK SEMUA</span>
@@ -339,6 +338,7 @@ function App() {
             <span><b>05</b> TANPA LOGIN · DATA DISIMPAN DI BROWSER</span>
           </div>
         </section>
+        <Portfolio onProject={setProject}/>
         <Recognition/>
         <Breakdown/>
         <About/>
