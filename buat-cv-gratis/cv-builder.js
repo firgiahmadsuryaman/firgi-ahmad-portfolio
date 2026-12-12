@@ -127,11 +127,7 @@
   var UI_LANGUAGE_STORAGE_KEY = 'firgi_cv_ui_language_v1';
   var SHARED_LANGUAGE_STORAGE_KEY = 'firgi-language';
   function storedInterfaceLanguage() {
-    try {
-      var sharedLanguage = localStorage.getItem(SHARED_LANGUAGE_STORAGE_KEY);
-      if (sharedLanguage === 'en' || sharedLanguage === 'id') return sharedLanguage;
-      return localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'id' ? 'id' : 'en';
-    } catch (error) { return 'en'; }
+    return window.location.pathname.startsWith('/en/') ? 'en' : 'id';
   }
   var UI_LANGUAGE = storedInterfaceLanguage();
   try {
@@ -226,8 +222,8 @@
 
   var STATIC_COPY = [
     { selector: '.site-header nav a[href="/"]', id: 'Portofolio', en: 'Portfolio' },
-    { selector: '.site-header nav a[href="/artikel/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' },
-    { selector: '.site-header nav a[href="/panduan/contoh-cv-mahasiswa-informatika/"]', id: 'Panduan CV', en: 'CV Guide' },
+    { selector: '.site-header nav a[href="/artikel/"], .site-header nav a[href="/en/articles/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' },
+    { selector: '.site-header nav a[href="/panduan/contoh-cv-mahasiswa-informatika/"], .site-header nav a[href="/en/guides/informatics-student-cv/"]', id: 'Panduan CV', en: 'CV Guide' },
     { selector: '.site-header nav a[href="#cara-pakai"]', id: 'Cara Pakai', en: 'How It Works' },
     { selector: '.header-link', id: 'Mulai Buat CV <span aria-hidden="true">↗</span>', en: 'Start Building <span aria-hidden="true">↗</span>', html: true },
     { selector: '.intro-copy > .eyebrow', id: 'ALAT GRATIS UNTUK UMUM · TANPA LOGIN', en: 'FREE COMMUNITY TOOL · NO SIGN-UP REQUIRED' },
@@ -361,8 +357,8 @@
     { selector: '.faq-list details:nth-child(9) summary', id: 'Apakah hasil terjemahan bisa langsung dikirim ke perusahaan?', en: 'Can I send the translated CV to an employer right away?' },
     { selector: '.faq-list details:nth-child(9) p', id: 'Periksa dahulu ejaan, istilah profesi, nama sertifikasi, dan konteks pencapaian. Terjemahan otomatis membantu membuat draf bilingual, tetapi Anda tetap bertanggung jawab memastikan isi CV akurat dan profesional.', en: 'Review spelling, job titles, certification names, and achievement context first. Automatic translation helps create a bilingual draft, but you are responsible for ensuring the CV is accurate and professional.' },
     { selector: '.site-footer > p', id: 'Pembuat CV Gratis · Membantu lebih banyak orang mempersiapkan peluang berikutnya.', en: 'Free CV Builder · Helping more people prepare for their next opportunity.' },
-    { selector: '.site-footer > div a[href="/"]', id: 'Portofolio', en: 'Portfolio' },
-    { selector: '.site-footer > div a[href="/artikel/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' }
+    { selector: '.site-footer > div a[href="/"], .site-footer > div a[href="/en/"]', id: 'Portofolio', en: 'Portfolio' },
+    { selector: '.site-footer > div a[href="/artikel/"], .site-footer > div a[href="/en/articles/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' }
   ];
 
   function applyStaticCopy() {
@@ -457,6 +453,15 @@
 
   function setInterfaceLanguage(language) {
     var nextLanguage = language === 'en' ? 'en' : 'id';
+    if (nextLanguage !== UI_LANGUAGE) {
+      try {
+        saveData();
+        localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, nextLanguage);
+        localStorage.setItem(SHARED_LANGUAGE_STORAGE_KEY, nextLanguage);
+      } catch (error) {}
+      window.location.assign(nextLanguage === 'en' ? '/en/free-cv-builder/' : '/buat-cv-gratis/');
+      return;
+    }
     if (nextLanguage === UI_LANGUAGE) {
       try {
         localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
@@ -500,13 +505,7 @@
 
   function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
 
-  window.addEventListener('storage', function (event) {
-    if (event.key === SHARED_LANGUAGE_STORAGE_KEY &&
-        (event.newValue === 'en' || event.newValue === 'id') &&
-        event.newValue !== UI_LANGUAGE) {
-      setInterfaceLanguage(event.newValue);
-    }
-  });
+  // The page URL is the source of truth for the interface language.
 
   var zoom = 0.78;
   var toastTimer = null;
