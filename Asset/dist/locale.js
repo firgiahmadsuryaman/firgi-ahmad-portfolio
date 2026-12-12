@@ -391,15 +391,9 @@
 
   const attrs = ['aria-label', 'placeholder', 'title', 'alt'];
   const reverse = Object.fromEntries(Object.entries(enToId).map(([en, id]) => [id, en]));
-  let language = 'en';
-  try {
-    const sharedLanguage = localStorage.getItem('firgi-language');
-    const legacyCvLanguage = localStorage.getItem('firgi_cv_ui_language_v1');
-    language = sharedLanguage === 'id' || sharedLanguage === 'en'
-      ? sharedLanguage
-      : (legacyCvLanguage === 'id' ? 'id' : 'en');
-    localStorage.setItem('firgi-language', language);
-  } catch {}
+  const isEnglishRoute = window.location.pathname.startsWith('/en/');
+  let language = isEnglishRoute ? 'en' : 'id';
+  try { localStorage.setItem('firgi-language', language); } catch {}
 
   const getMap = () => language === 'id' ? enToId : reverse;
   const preserve = (raw, key, replacement) => raw.replace(key, replacement);
@@ -451,9 +445,9 @@
       const anchor = actions.querySelector('.header-contact, .menu-toggle');
       actions.insertBefore(button, anchor || null);
       button.addEventListener('click', () => {
-        language = language === 'en' ? 'id' : 'en';
-        try { localStorage.setItem('firgi-language', language); } catch {}
-        applyLanguage();
+        const nextLanguage = language === 'en' ? 'id' : 'en';
+        try { localStorage.setItem('firgi-language', nextLanguage); } catch {}
+        window.location.assign(nextLanguage === 'en' ? '/en/' : '/');
       });
     }
     button.dataset.currentLang = language;
@@ -462,9 +456,20 @@
     if (button.title !== label) button.title = label;
   }
 
+  function updateLocalizedLinks() {
+    const links = language === 'en'
+      ? { '/artikel/': '/en/articles/', '/buat-cv-gratis/': '/en/free-cv-builder/' }
+      : { '/en/articles/': '/artikel/', '/en/free-cv-builder/': '/buat-cv-gratis/' };
+    root.querySelectorAll('a[href]').forEach(anchor => {
+      const href = anchor.getAttribute('href');
+      if (links[href]) anchor.setAttribute('href', links[href]);
+    });
+  }
+
   function applyLanguage() {
     updateMeta();
     translateTree();
+    updateLocalizedLinks();
     updateSwitcher();
   }
 
@@ -472,14 +477,11 @@
   const observer = new MutationObserver(() => {
     updateSwitcher();
     translateTree();
+    updateLocalizedLinks();
   });
   // Observe only DOM insertions/removals. Watching characterData or attributes here
   // would observe our own translations and create an endless EN/ID mutation loop.
   observer.observe(root, { childList: true, subtree: true });
-  window.addEventListener('storage', event => {
-    if (event.key === 'firgi-language') {
-      language = event.newValue === 'id' ? 'id' : 'en';
-      applyLanguage();
-    }
-  });
+  // The URL is the source of truth for the rendered language. A preference
+  // change in another tab must not mutate this page's canonical language.
 })();

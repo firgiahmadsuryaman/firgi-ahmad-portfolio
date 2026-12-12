@@ -137,8 +137,10 @@ for (const token of [
     process.exitCode = 1;
   }
 }
-if (cvHtml.includes('hreflang="en"') || cvHtml.includes('free-cv-builder/')) {
-  console.error('The CV builder must use one canonical page, not a separate English URL.');
+if (!cvHtml.includes('canonical" href="https://www.firgiahmad.web.id/buat-cv-gratis/"') ||
+    !cvHtml.includes('hreflang="en"') ||
+    !cvHtml.includes('https://www.firgiahmad.web.id/en/free-cv-builder/')) {
+  console.error('The Indonesian CV Builder must declare its English alternate and keep its own canonical URL.');
   process.exitCode = 1;
 }
 
@@ -171,7 +173,7 @@ if (!sitemap.includes('https://www.firgiahmad.web.id/buat-cv-gratis/')) {
   console.error('The single CV builder URL is missing from sitemap.xml.');
   process.exitCode = 1;
 }
-if (sitemap.includes('free-cv-builder/')) {
+if (sitemap.includes('<loc>https://www.firgiahmad.web.id/free-cv-builder/</loc>')) {
   console.error('The retired English CV builder URL must not appear in sitemap.xml.');
   process.exitCode = 1;
 }
@@ -210,6 +212,30 @@ if (!translationSetup.includes('GOOGLE_TRANSLATE_API_KEY') ||
     !translationSetup.includes('Vercel')) {
   console.error('Missing Google Translation deployment instructions.');
   process.exitCode = 1;
+}
+
+
+const bilingualUrlPairs = [
+  ['index.html', 'en/index.html', 'https://www.firgiahmad.web.id/', 'https://www.firgiahmad.web.id/en/'],
+  ['artikel/index.html', 'en/articles/index.html', 'https://www.firgiahmad.web.id/artikel/', 'https://www.firgiahmad.web.id/en/articles/'],
+  ['panduan/contoh-cv-mahasiswa-informatika/index.html', 'en/guides/informatics-student-cv/index.html', 'https://www.firgiahmad.web.id/panduan/contoh-cv-mahasiswa-informatika/', 'https://www.firgiahmad.web.id/en/guides/informatics-student-cv/'],
+  ['buat-cv-gratis/index.html', 'en/free-cv-builder/index.html', 'https://www.firgiahmad.web.id/buat-cv-gratis/', 'https://www.firgiahmad.web.id/en/free-cv-builder/']
+];
+for (const [idPath, enPath, idUrl, enUrl] of bilingualUrlPairs) {
+  const idHtml = await readFile(idPath, 'utf8');
+  const enHtml = await readFile(enPath, 'utf8');
+  if (!idHtml.includes('hreflang="en"') || !idHtml.includes(enUrl) || !idHtml.includes(idUrl)) {
+    console.error('Missing Indonesian hreflang/canonical pair: ' + idPath);
+    process.exitCode = 1;
+  }
+  if (!enHtml.includes('<html lang="en">') || !enHtml.includes('hreflang="id"') || !enHtml.includes(idUrl) || !enHtml.includes(enUrl)) {
+    console.error('Missing English hreflang/canonical pair: ' + enPath);
+    process.exitCode = 1;
+  }
+  if (!sitemap.includes('<loc>' + enUrl + '</loc>')) {
+    console.error('English route missing from sitemap: ' + enUrl);
+    process.exitCode = 1;
+  }
 }
 
 if (!process.exitCode) console.log('Portfolio checks passed.');
