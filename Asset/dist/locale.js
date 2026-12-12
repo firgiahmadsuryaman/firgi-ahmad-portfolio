@@ -371,7 +371,14 @@
   const attrs = ['aria-label', 'placeholder', 'title', 'alt'];
   const reverse = Object.fromEntries(Object.entries(enToId).map(([en, id]) => [id, en]));
   let language = 'en';
-  try { language = localStorage.getItem('firgi-language') === 'id' ? 'id' : 'en'; } catch {}
+  try {
+    const sharedLanguage = localStorage.getItem('firgi-language');
+    const legacyCvLanguage = localStorage.getItem('firgi_cv_ui_language_v1');
+    language = sharedLanguage === 'id' || sharedLanguage === 'en'
+      ? sharedLanguage
+      : (legacyCvLanguage === 'id' ? 'id' : 'en');
+    localStorage.setItem('firgi-language', language);
+  } catch {}
 
   const getMap = () => language === 'id' ? enToId : reverse;
   const preserve = (raw, key, replacement) => raw.replace(key, replacement);
