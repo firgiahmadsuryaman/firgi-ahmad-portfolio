@@ -422,6 +422,8 @@
       var element = document.querySelector(item[0]);
       if (element) element.setAttribute('aria-label', isEnglish ? item[2] : item[1]);
     });
+    var brandLink = document.querySelector('.site-header .brand');
+    if (brandLink) brandLink.setAttribute('aria-label', isEnglish ? 'Back to Firgi Ahmad’s portfolio' : 'Kembali ke portofolio Firgi Ahmad');
 
     var isEnglish = UI_LANGUAGE === 'en';
     document.documentElement.lang = UI_LANGUAGE;
