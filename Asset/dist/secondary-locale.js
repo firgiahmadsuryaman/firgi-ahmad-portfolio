@@ -164,6 +164,7 @@
   };
 
   const originalHtml = new Map();
+  const originalJsonLdText = (document.querySelector('script[type="application/ld+json"]') || {}).textContent || '';
   Object.keys(english).forEach(selector => {
     document.querySelectorAll(selector).forEach((element, index) => {
       originalHtml.set(selector + '::' + index, element.innerHTML);
@@ -209,7 +210,7 @@
     const jsonLd = document.querySelector('script[type="application/ld+json"]');
     if (jsonLd) {
       try {
-        const data = JSON.parse(jsonLd.textContent);
+        const data = JSON.parse(originalJsonLdText);
         const nodes = Array.isArray(data['@graph']) ? data['@graph'] : [data];
         nodes.forEach(node => {
           if (node['@type'] === 'Article' || node['@type'] === 'CollectionPage') {
