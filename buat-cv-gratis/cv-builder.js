@@ -125,11 +125,19 @@
   }
 
   var UI_LANGUAGE_STORAGE_KEY = 'firgi_cv_ui_language_v1';
+  var SHARED_LANGUAGE_STORAGE_KEY = 'firgi-language';
   function storedInterfaceLanguage() {
-    try { return localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'id'; }
-    catch (error) { return 'id'; }
+    try {
+      var sharedLanguage = localStorage.getItem(SHARED_LANGUAGE_STORAGE_KEY);
+      if (sharedLanguage === 'en' || sharedLanguage === 'id') return sharedLanguage;
+      return localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) === 'id' ? 'id' : 'en';
+    } catch (error) { return 'en'; }
   }
   var UI_LANGUAGE = storedInterfaceLanguage();
+  try {
+    localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
+    localStorage.setItem(SHARED_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
+  } catch (error) {}
   var cvData = sampleForLanguage('graduate', UI_LANGUAGE);
   var renderData = cvData;
   var renderLanguage = cvData.documentLanguage;
@@ -218,6 +226,8 @@
 
   var STATIC_COPY = [
     { selector: '.site-header nav a[href="/"]', id: 'Portofolio', en: 'Portfolio' },
+    { selector: '.site-header nav a[href="/artikel/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' },
+    { selector: '.site-header nav a[href="/panduan/contoh-cv-mahasiswa-informatika/"]', id: 'Panduan CV', en: 'CV Guide' },
     { selector: '.site-header nav a[href="#cara-pakai"]', id: 'Cara Pakai', en: 'How It Works' },
     { selector: '.header-link', id: 'Mulai Buat CV <span aria-hidden="true">↗</span>', en: 'Start Building <span aria-hidden="true">↗</span>', html: true },
     { selector: '.intro-copy > .eyebrow', id: 'ALAT GRATIS UNTUK UMUM · TANPA LOGIN', en: 'FREE COMMUNITY TOOL · NO SIGN-UP REQUIRED' },
@@ -445,6 +455,10 @@
   function setInterfaceLanguage(language) {
     var nextLanguage = language === 'en' ? 'en' : 'id';
     if (nextLanguage === UI_LANGUAGE) {
+      try {
+        localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
+        localStorage.setItem(SHARED_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
+      } catch (error) {}
       applyStaticCopy();
       return;
     }
@@ -457,7 +471,10 @@
       photo: cvData.photo
     };
     UI_LANGUAGE = nextLanguage;
-    try { localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE); } catch (error) {}
+    try {
+      localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
+      localStorage.setItem(SHARED_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
+    } catch (error) {}
 
     if (cvData.demoMode) {
       var sampleType = cvData.demoType ||
@@ -479,6 +496,14 @@
   }
 
   function uiText(key) { return UI_TEXT[UI_LANGUAGE][key] || UI_TEXT.id[key] || key; }
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === SHARED_LANGUAGE_STORAGE_KEY &&
+        (event.newValue === 'en' || event.newValue === 'id') &&
+        event.newValue !== UI_LANGUAGE) {
+      setInterfaceLanguage(event.newValue);
+    }
+  });
 
   var zoom = 0.78;
   var toastTimer = null;
