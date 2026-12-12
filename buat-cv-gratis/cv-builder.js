@@ -221,7 +221,7 @@
   };
 
   var STATIC_COPY = [
-    { selector: '.site-header nav a[href="/"]', id: 'Portofolio', en: 'Portfolio' },
+    { selector: '.site-header nav a[href="/"], .site-header nav a[href="/en/"]', id: 'Portofolio', en: 'Portfolio' },
     { selector: '.site-header nav a[href="/artikel/"], .site-header nav a[href="/en/articles/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' },
     { selector: '.site-header nav a[href="/panduan/contoh-cv-mahasiswa-informatika/"], .site-header nav a[href="/en/guides/informatics-student-cv/"]', id: 'Panduan CV', en: 'CV Guide' },
     { selector: '.site-header nav a[href="#cara-pakai"]', id: 'Cara Pakai', en: 'How It Works' },
