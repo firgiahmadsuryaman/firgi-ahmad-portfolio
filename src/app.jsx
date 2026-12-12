@@ -70,7 +70,7 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['cv-tool', 'CV Gratis'], ['articles', 'Articles'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
@@ -172,11 +172,11 @@ function Portfolio({ onProject }) {
 
 
 const articleItems = [{
-  title: 'Contoh CV Mahasiswa Informatika untuk Magang IT dan Junior Developer',
-  category: 'KARIER · INFORMATIKA',
-  date: '13 DES 2026',
-  read: '8 MENIT BACA',
-  description: 'Panduan menyusun CV mahasiswa Informatika dengan menonjolkan proyek software, skill teknis, dan tautan GitHub meski belum punya pengalaman kerja formal.',
+  title: 'Informatics Student CV Example for IT Internships and Junior Developer Roles',
+  category: 'CAREER · INFORMATICS',
+  date: 'DEC 13, 2026',
+  read: '8 MIN READ',
+  description: 'A practical guide to building an Informatics student CV that highlights software projects, technical skills, and GitHub links—even without formal work experience.',
   url: '/panduan/contoh-cv-mahasiswa-informatika/'
 }];
 
@@ -352,17 +352,17 @@ function App() {
         <Hero/>
         <section className="cv-promo section-wrap" aria-labelledby="cv-promo-title">
           <div className="cv-promo-copy">
-            <span className="eyebrow">FREE COMMUNITY TOOL / GRATIS UNTUK SEMUA</span>
-            <h2 id="cv-promo-title">BUAT CV GRATIS ONLINE<br/>LEBIH SIAP MELAMAR<span className="accent">.</span></h2>
-            <p>Buat CV profesional secara gratis dengan contoh CV fresh graduate dan profesional yang sudah terisi. Pilih template CV ATS atau desain modern, lalu ganti bahasa halaman ke Indonesia atau English langsung di satu halaman yang sama. Lihat pratinjau A4 dan download PDF tanpa registrasi.</p>
-            <a className="cv-promo-link" href="/buat-cv-gratis/">BUAT CV GRATIS SEKARANG <ArrowUpRight size={17}/></a>
+            <span className="eyebrow">FREE CV BUILDER / OPEN TO EVERYONE</span>
+            <h2 id="cv-promo-title">CREATE YOUR CV ONLINE<br/>BE READY TO APPLY<span className="accent">.</span></h2>
+            <p>Create a professional CV for free using pre-filled fresh graduate and professional examples. Choose an ATS-friendly or modern template, switch the interface between Indonesian and English on the same page, preview your A4 document, and export it as a PDF—no registration required.</p>
+            <a className="cv-promo-link" href="/buat-cv-gratis/">START BUILDING YOUR FREE CV <ArrowUpRight size={17}/></a>
           </div>
           <div className="cv-promo-features">
-            <span><b>01</b> CONTOH CV FRESH GRADUATE & PROFESIONAL</span>
-            <span><b>02</b> 4 TEMPLATE CV · ATS CLASSIC & MODERN</span>
-            <span><b>03</b> BAHASA INDONESIA & ENGLISH</span>
-            <span><b>04</b> PRATINJAU A4 · DOWNLOAD PDF GRATIS</span>
-            <span><b>05</b> TANPA LOGIN · DATA DISIMPAN DI BROWSER</span>
+            <span><b>01</b> PRE-FILLED FRESH GRADUATE & PROFESSIONAL EXAMPLES</span>
+            <span><b>02</b> 4 CV TEMPLATES · ATS CLASSIC & MODERN</span>
+            <span><b>03</b> INDONESIAN & ENGLISH INTERFACE</span>
+            <span><b>04</b> A4 PREVIEW · FREE PDF EXPORT</span>
+            <span><b>05</b> NO LOGIN · DATA STORED IN YOUR BROWSER</span>
           </div>
         </section>
         <Portfolio onProject={setProject}/>\n        <ArticlesPreview/>
