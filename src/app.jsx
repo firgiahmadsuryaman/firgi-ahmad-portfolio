@@ -8,7 +8,7 @@ import {
   ArrowUpRight, ArrowDown, ArrowRight, X, Menu, Github, Linkedin,
   Download, Pause, Play, Search, Plus, Minus, ChevronLeft, ChevronRight,
   ExternalLink, Code2, Terminal, Layers3, Database, Cpu, Globe2,
-  BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles
+  BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles, BookOpen
 } from 'lucide-react';
 import archive from './data/projects.json';
 import './styles.css';
@@ -70,16 +70,16 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['cv-tool', 'CV Gratis'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['cv-tool', 'CV Gratis'], ['articles', 'Articles'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
-    <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
+    <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions">
       <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Pause animations' : 'Enable animations'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
       <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
       <button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     </div>
-    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ...links].map(([id, label], i) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : `#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
+    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ...links].map(([id, label], i) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
   </header>;
 }
 
@@ -167,6 +167,34 @@ function Portfolio({ onProject }) {
     {projects.length === 0 && <div className="empty-state"><p>No projects match “{query}”.</p><button className="text-link" onClick={() => { setQuery(''); setCategory('All'); }}>Reset search <X size={15}/></button></div>}
     {expanded && results.length > limit && <div className="load-more"><button className="outline-button" onClick={() => setLimit(v => v + 9)}>Load more projects <Plus size={16}/></button><span>{projects.length} of {results.length} projects</span></div>}
     <BrandStrip/>
+  </section>;
+}
+
+
+const articleItems = [{
+  title: 'Contoh CV Mahasiswa Informatika untuk Magang IT dan Junior Developer',
+  category: 'KARIER · INFORMATIKA',
+  date: '13 DES 2026',
+  read: '8 MENIT BACA',
+  description: 'Panduan menyusun CV mahasiswa Informatika dengan menonjolkan proyek software, skill teknis, dan tautan GitHub meski belum punya pengalaman kerja formal.',
+  url: '/panduan/contoh-cv-mahasiswa-informatika/'
+}];
+
+function ArticlesPreview() {
+  const article = articleItems[0];
+  return <section id="articles" className="articles-preview section-wrap" aria-labelledby="articles-title">
+    <Reveal className="section-heading"><div><span className="eyebrow">05 / NOTES & RESOURCES</span><h2 id="articles-title">ARTICLES & GUIDES<span className="accent">.</span></h2></div><a className="text-link" href="/artikel/">VIEW ALL ARTICLES <ArrowRight size={21}/></a></Reveal>
+    <Reveal className="article-feature-card">
+      <a className="article-feature-main" href={article.url}>
+        <div className="article-feature-top"><span>{article.category}</span><span>{article.date} <i/> {article.read}</span></div>
+        <h3>{article.title}</h3><p>{article.description}</p>
+        <span className="article-read-link">READ THE GUIDE <ArrowUpRight size={17}/></span>
+      </a>
+      <a className="article-feature-side" href={article.url} aria-label={`Read ${article.title}`}>
+        <span className="article-side-index display">01</span><span className="article-side-mark">FIELD<br/>NOTES<span>.</span></span>
+        <span className="article-side-bottom">CAREER DEVELOPMENT / 2026 <ArrowUpRight size={17}/></span>
+      </a>
+    </Reveal>
   </section>;
 }
 
@@ -337,14 +365,14 @@ function App() {
             <span><b>05</b> TANPA LOGIN · DATA DISIMPAN DI BROWSER</span>
           </div>
         </section>
-        <Portfolio onProject={setProject}/>
+        <Portfolio onProject={setProject}/>\n        <ArticlesPreview/>
         <Recognition/>
         <Breakdown/>
         <About/>
         <Journey/>
         <Contact/>
       </main>
-      <footer className="footer"><a className="wordmark footer-wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a><span>© {new Date().getFullYear()} FIRGI AHMAD SURYAMAN. BUILT WITH PURPOSE.</span><div><a href="https://github.com/firgiahmadsuryaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="#contact" aria-label="Contact"><ArrowUpRight size={18}/></a></div></footer>
+      <footer className="footer"><a className="wordmark footer-wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="./Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a><span>© {new Date().getFullYear()} FIRGI AHMAD SURYAMAN. BUILT WITH PURPOSE.</span><div><a href="https://github.com/firgiahmadsuryaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="/artikel/" aria-label="Articles"><BookOpen size={17}/></a><a href="#contact" aria-label="Contact"><ArrowUpRight size={18}/></a></div></footer>
       <AnimatePresence>{project && <ProjectDialog key={project.title} project={project} onClose={close}/>}</AnimatePresence>
     </MotionConfig>
   </MotionContext.Provider>;
