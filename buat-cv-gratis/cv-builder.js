@@ -361,7 +361,8 @@
     { selector: '.faq-list details:nth-child(9) summary', id: 'Apakah hasil terjemahan bisa langsung dikirim ke perusahaan?', en: 'Can I send the translated CV to an employer right away?' },
     { selector: '.faq-list details:nth-child(9) p', id: 'Periksa dahulu ejaan, istilah profesi, nama sertifikasi, dan konteks pencapaian. Terjemahan otomatis membantu membuat draf bilingual, tetapi Anda tetap bertanggung jawab memastikan isi CV akurat dan profesional.', en: 'Review spelling, job titles, certification names, and achievement context first. Automatic translation helps create a bilingual draft, but you are responsible for ensuring the CV is accurate and professional.' },
     { selector: '.site-footer > p', id: 'Pembuat CV Gratis · Membantu lebih banyak orang mempersiapkan peluang berikutnya.', en: 'Free CV Builder · Helping more people prepare for their next opportunity.' },
-    { selector: '.site-footer > div a[href="/"]', id: 'Portofolio', en: 'Portfolio' }
+    { selector: '.site-footer > div a[href="/"]', id: 'Portofolio', en: 'Portfolio' },
+    { selector: '.site-footer > div a[href="/artikel/"]', id: 'Artikel & Panduan', en: 'Articles & Guides' }
   ];
 
   function applyStaticCopy() {
