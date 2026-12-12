@@ -137,8 +137,10 @@ for (const token of [
     process.exitCode = 1;
   }
 }
-if (cvHtml.includes('hreflang="en"') || cvHtml.includes('free-cv-builder/')) {
-  console.error('The CV builder must use one canonical page, not a separate English URL.');
+if (!cvHtml.includes('canonical" href="https://www.firgiahmad.web.id/buat-cv-gratis/"') ||
+    !cvHtml.includes('hreflang="en"') ||
+    !cvHtml.includes('https://www.firgiahmad.web.id/en/free-cv-builder/')) {
+  console.error('The Indonesian CV Builder must declare its English alternate and keep its own canonical URL.');
   process.exitCode = 1;
 }
 
