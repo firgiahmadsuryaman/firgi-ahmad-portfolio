@@ -229,6 +229,9 @@
       } catch (_) {}
     }
 
+    const brand = document.querySelector('.brand');
+    if (brand) brand.setAttribute('aria-label', language === 'en' ? 'Back to portfolio' : 'Kembali ke portofolio');
+
     const switcher = document.querySelector('.locale-switch');
     if (switcher) {
       switcher.setAttribute('aria-label', language === 'en' ? 'Choose page language' : 'Pilih bahasa halaman');
