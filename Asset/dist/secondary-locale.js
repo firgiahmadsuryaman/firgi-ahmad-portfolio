@@ -21,7 +21,6 @@
     '.hero h1': 'ARTICLES & GUIDES<span style="color:#60a5fa">.</span>',
     '.hero .lead': 'Practical notes and guides on software engineering, web development, technology careers, and the process of building digital products.',
     '.count': '1 ARTICLE AVAILABLE · UPDATED DECEMBER 13, 2026',
-    '.list': '',
     '.card .meta': 'CAREER · INFORMATICS <span>DEC 13, 2026</span><span>8 MIN READ</span>',
     '.card h2': 'Informatics Student CV Example for IT Internships and Junior Developer Roles',
     '.card p': 'A practical guide to building an Informatics student CV that highlights software projects, technical skills, and GitHub links—even without formal work experience.',
@@ -70,6 +69,7 @@
       'Choose skills based on the role you are applying for, not by copying a technology list from a job advertisement. Group them so recruiters can scan them easily.',
       'When stating skill levels, use realistic terms such as beginner, intermediate, or advanced. You do not need to assign an arbitrary 1–10 score that is difficult to verify.',
       'A simple format can improve readability, but no template guarantees that a CV will pass every ATS. Recruitment systems vary, and your CV must still match the role.',
+      'NEXT STEP',
       'Use the free CV Builder to start with a fresh graduate example or a blank document. Add your own experience, choose a template, review the A4 preview, and save it as a PDF.',
       'Yes. Highlight academic projects, personal projects, student organizations, competitions, or relevant activities you have actually completed. Do not present academic projects as formal work experience.',
       'Choose two to four relevant projects and explain your contribution clearly. The quality of the explanation matters more than the number of projects.',
@@ -190,6 +190,8 @@
       });
     });
 
+    const articleList = document.querySelector('.list');
+    if (articleList) articleList.setAttribute('aria-label', language === 'en' ? 'Article list' : 'Daftar artikel');
     document.documentElement.lang = language;
     document.title = language === 'en' ? meta.title : document.body.dataset.originalTitle || document.title;
     const description = language === 'en' ? meta.description : document.body.dataset.originalDescription;
