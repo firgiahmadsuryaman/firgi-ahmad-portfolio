@@ -11,11 +11,11 @@
     "roleId": "Pengembangan produk full-stack · PWA bisnis internal",
     "year": "2026",
     "category": "Product",
-    "image": "./Asset/img/projects/motoledger-overview.webp",
+    "image": "/Asset/img/projects/motoledger-overview.webp",
     "gallery": [
-      "./Asset/img/projects/motoledger-overview.webp",
-      "./Asset/img/projects/motoledger-analytics.webp",
-      "./Asset/img/projects/motoledger-management.webp"
+      "/Asset/img/projects/motoledger-overview.webp",
+      "/Asset/img/projects/motoledger-analytics.webp",
+      "/Asset/img/projects/motoledger-management.webp"
     ],
     "stack": [
       "Python",
@@ -40,9 +40,9 @@
     "roleId": "Produk keuangan pribadi · Dashboard & analitik",
     "year": "2026",
     "category": "Finance",
-    "image": "./Asset/img/projects/wealthpilot-market-monitor.webp",
+    "image": "/Asset/img/projects/wealthpilot-market-monitor.webp",
     "gallery": [
-      "./Asset/img/projects/wealthpilot-market-monitor.webp"
+      "/Asset/img/projects/wealthpilot-market-monitor.webp"
     ],
     "stack": [
       "Python",
@@ -67,11 +67,11 @@
     "roleId": "Presensi akademik · Prototipe verifikasi wajah",
     "year": "2026",
     "category": "Education",
-    "image": "./Asset/img/projects/attendance-admin.webp",
+    "image": "/Asset/img/projects/attendance-admin.webp",
     "gallery": [
-      "./Asset/img/projects/attendance-admin.webp",
-      "./Asset/img/projects/attendance-login.webp",
-      "./Asset/img/projects/attendance-programs.webp"
+      "/Asset/img/projects/attendance-admin.webp",
+      "/Asset/img/projects/attendance-login.webp",
+      "/Asset/img/projects/attendance-programs.webp"
     ],
     "stack": [
       "Python",
@@ -97,11 +97,11 @@
     "roleId": "Teknologi pariwisata · CMS web & ekosistem Android",
     "year": "2026",
     "category": "Travel",
-    "image": "./Asset/img/projects/wisataku-home.webp",
+    "image": "/Asset/img/projects/wisataku-home.webp",
     "gallery": [
-      "./Asset/img/projects/wisataku-home.webp",
-      "./Asset/img/projects/wisataku-explore.webp",
-      "./Asset/img/projects/wisataku-analytics.webp"
+      "/Asset/img/projects/wisataku-home.webp",
+      "/Asset/img/projects/wisataku-explore.webp",
+      "/Asset/img/projects/wisataku-analytics.webp"
     ],
     "stack": [
       "NestJS",
