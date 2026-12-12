@@ -4,13 +4,10 @@
   const LANGUAGE_KEY = 'firgi-language';
   const LEGACY_CV_KEY = 'firgi_cv_ui_language_v1';
   const validLanguage = value => value === 'id' || value === 'en';
-  let language = 'en';
-
+  let language = window.location.pathname.startsWith('/en/') ? 'en' : 'id';
   try {
-    const shared = localStorage.getItem(LANGUAGE_KEY);
-    const legacy = localStorage.getItem(LEGACY_CV_KEY);
-    language = validLanguage(shared) ? shared : (validLanguage(legacy) ? legacy : 'en');
-    if (!validLanguage(shared)) localStorage.setItem(LANGUAGE_KEY, language);
+    localStorage.setItem(LANGUAGE_KEY, language);
+    localStorage.setItem(LEGACY_CV_KEY, language);
   } catch (_) {}
 
   const page = document.body.dataset.page || (location.pathname.indexOf('/artikel/') === 0 ? 'archive' : 'guide');
@@ -232,6 +229,7 @@
     const brand = document.querySelector('.brand');
     if (brand) brand.setAttribute('aria-label', language === 'en' ? 'Back to portfolio' : 'Kembali ke portofolio');
 
+    updateLocalizedLinks();
     const switcher = document.querySelector('.locale-switch');
     if (switcher) {
       switcher.setAttribute('aria-label', language === 'en' ? 'Choose page language' : 'Pilih bahasa halaman');
@@ -241,6 +239,26 @@
         button.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });
     }
+  }
+
+  function updateLocalizedLinks() {
+    const links = language === 'en' ? {
+      '/': '/en/',
+      '/#portfolio': '/en/#portfolio',
+      '/artikel/': '/en/articles/',
+      '/panduan/contoh-cv-mahasiswa-informatika/': '/en/guides/informatics-student-cv/',
+      '/buat-cv-gratis/': '/en/free-cv-builder/'
+    } : {
+      '/en/': '/',
+      '/en/#portfolio': '/#portfolio',
+      '/en/articles/': '/artikel/',
+      '/en/guides/informatics-student-cv/': '/panduan/contoh-cv-mahasiswa-informatika/',
+      '/en/free-cv-builder/': '/buat-cv-gratis/'
+    };
+    document.querySelectorAll('a[href]').forEach(anchor => {
+      const href = anchor.getAttribute('href');
+      if (links[href]) anchor.setAttribute('href', links[href]);
+    });
   }
 
   function addSwitcher() {
@@ -253,12 +271,15 @@
     group.addEventListener('click', event => {
       const button = event.target.closest('[data-site-language]');
       if (!button) return;
-      language = button.dataset.siteLanguage === 'id' ? 'id' : 'en';
+      const nextLanguage = button.dataset.siteLanguage === 'id' ? 'id' : 'en';
       try {
-        localStorage.setItem(LANGUAGE_KEY, language);
-        localStorage.setItem(LEGACY_CV_KEY, language);
+        localStorage.setItem(LANGUAGE_KEY, nextLanguage);
+        localStorage.setItem(LEGACY_CV_KEY, nextLanguage);
       } catch (_) {}
-      applyLanguage();
+      const destination = page === 'archive'
+        ? (nextLanguage === 'en' ? '/en/articles/' : '/artikel/')
+        : (nextLanguage === 'en' ? '/en/guides/informatics-student-cv/' : '/panduan/contoh-cv-mahasiswa-informatika/');
+      window.location.assign(destination);
     });
     header.appendChild(group);
   }
@@ -284,9 +305,5 @@
   addSwitcher();
   applyLanguage();
 
-  window.addEventListener('storage', event => {
-    if (event.key !== LANGUAGE_KEY || !validLanguage(event.newValue)) return;
-    language = event.newValue;
-    applyLanguage();
-  });
+  // Each URL owns one language variant; cross-tab preferences do not override it.
 })();
