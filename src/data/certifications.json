@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Fundamentals of AI",
+    "issuer": "Cognitive Class",
+    "category": "ARTIFICIAL INTELLIGENCE",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://cognitiveclass.ai/certificates/830b395f-5496-428a-a1b7-2d9e8c315101"
+  },
+  {
+    "title": "Machine Learning Basics",
+    "issuer": "Cognitive Class",
+    "category": "AI & MACHINE LEARNING",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://cognitiveclass.ai/certificates/db2c72f8-08ef-4b8e-a397-8b9c90aa6221"
+  },
+  {
+    "title": "Fundamentals of AI Agents",
+    "issuer": "Cognitive Class",
+    "category": "AI AGENTS",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://cognitiveclass.ai/certificates/59e2f310-539d-4552-9d56-324683984aaa"
+  },
+  {
+    "title": "Agentic AI Hands-on",
+    "issuer": "Cognitive Class",
+    "category": "AGENTIC AI",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://cognitiveclass.ai/certificates/4c0c6cb8-c2d7-4f6a-9705-2c3d8344ab8e"
+  },
+  {
+    "title": "Getting Started with Large Language Models",
+    "issuer": "Cognitive Class",
+    "category": "GENERATIVE AI",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://cognitiveclass.ai/certificates/e9844fd8-cdd6-4c62-bb99-60a54d9aafcd"
+  },
+  {
+    "title": "Perencanaan Strategis di Era AI",
+    "issuer": "HP LIFE",
+    "category": "AI STRATEGY",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://www.life-global.org/certificate/bdcf311a-8f38-4758-ae8b-7a90a9507991"
+  },
+  {
+    "title": "Pengantar untuk Pemahaman Keamanan Siber",
+    "issuer": "HP LIFE",
+    "category": "CYBERSECURITY",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://www.life-global.org/certificate/23e59478-fb30-4053-be65-fa800fe1c8f9"
+  },
+  {
+    "title": "Intro to Programming",
+    "issuer": "Kaggle Learn",
+    "category": "PROGRAMMING",
+    "type": "COURSE CERTIFICATE",
+    "url": "https://www.kaggle.com/learn/certification/firgiahmad/intro-to-programming"
+  },
+  {
+    "title": "AWS Educate Introduction to Generative AI - Training Badge",
+    "issuer": "AWS Educate · Credly",
+    "category": "GENERATIVE AI",
+    "type": "TRAINING BADGE",
+    "url": "https://www.credly.com/badges/6aecafee-14e2-4e9e-a4fe-f92a6c710b8a/linked_in_profile"
+  },
+  {
+    "title": "AWS Educate Introduction to Cloud 101 - Training Badge",
+    "issuer": "AWS Educate · Credly",
+    "category": "CLOUD COMPUTING",
+    "type": "TRAINING BADGE",
+    "url": "https://www.credly.com/badges/1547d362-269e-4728-8576-c353f32d8b98"
+  },
+  {
+    "title": "AI Literacy",
+    "issuer": "Credly",
+    "category": "ARTIFICIAL INTELLIGENCE",
+    "type": "TRAINING BADGE",
+    "url": "https://www.credly.com/badges/6a5f54ed-3b50-4906-97fe-77ff2fd910cb/public_url"
+  },
+  {
+    "title": "AI Fundamentals: Language and Vision in AI",
+    "issuer": "Credly",
+    "category": "AI & MACHINE LEARNING",
+    "type": "TRAINING BADGE",
+    "url": "https://www.credly.com/badges/5a37cdec-1714-4c5b-b168-1d2160d10464"
+  },
+  {
+    "title": "AI Fundamentals: Foundations for Understanding AI",
+    "issuer": "Credly",
+    "category": "AI & MACHINE LEARNING",
+    "type": "TRAINING BADGE",
+    "url": "https://www.credly.com/badges/c153ebb9-4244-40a0-bf5c-da189fa2a268"
+  }
+]
