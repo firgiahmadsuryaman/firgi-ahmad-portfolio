@@ -100,6 +100,13 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY"]) {
+  if (!app.includes(token)) {
+    console.error('Missing certification section behaviour: ' + token);
+    process.exitCode = 1;
+  }
+}
+
 const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'));
 const projectNames = new Set(projects.map(project => project.title));
 for (const expected of ['MotoLedger', 'WealthPilot', 'Attendance UTI', 'WisataKu']) {
