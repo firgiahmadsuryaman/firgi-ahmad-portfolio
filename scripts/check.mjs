@@ -22,6 +22,7 @@ const requiredFiles = [
   'src/app.jsx',
   'src/styles.css',
   'src/data/projects.json',
+  'src/data/certifications.json',
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
@@ -99,6 +100,13 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY"]) {
+  if (!app.includes(token)) {
+    console.error('Missing certification section behaviour: ' + token);
+    process.exitCode = 1;
+  }
+}
+
 const projects = JSON.parse(await readFile('src/data/projects.json', 'utf8'));
 const projectNames = new Set(projects.map(project => project.title));
 for (const expected of ['MotoLedger', 'WealthPilot', 'Attendance UTI', 'WisataKu']) {
@@ -118,6 +126,26 @@ for (const project of projects) {
   }
 }
 
+
+const certifications = JSON.parse(await readFile('src/data/certifications.json', 'utf8'));
+if (certifications.length !== 13) {
+  console.error(`Expected 13 public credentials, found ${certifications.length}.`);
+  process.exitCode = 1;
+}
+const credentialTitles = new Set();
+const trustedCredentialHosts = new Set(['cognitiveclass.ai', 'www.life-global.org', 'www.kaggle.com', 'www.credly.com']);
+for (const credential of certifications) {
+  let validUrl = false;
+  try {
+    const url = new URL(credential.url);
+    validUrl = url.protocol === 'https:' && trustedCredentialHosts.has(url.hostname);
+  } catch {}
+  if (!credential.title || !credential.issuer || !credential.category || !credential.type || !validUrl || credentialTitles.has(credential.title)) {
+    console.error('Invalid or duplicate public credential entry: ' + credential.title);
+    process.exitCode = 1;
+  }
+  credentialTitles.add(credential.title);
+}
 
 const cvHtml = await readFile('buat-cv-gratis/index.html', 'utf8');
 for (const token of [
