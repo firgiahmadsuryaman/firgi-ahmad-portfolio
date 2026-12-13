@@ -24,6 +24,7 @@ const requiredFiles = [
   'src/data/projects.json',
   'src/data/certifications.json',
   'Asset/img/certifications-grid.webp',
+  'Asset/img/certifications-grid.webp',
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
@@ -101,7 +102,7 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
-for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY"]) {
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "certifications-grid.webp", "backgroundPosition"]) {
   if (!app.includes(token)) {
     console.error('Missing certification section behaviour: ' + token);
     process.exitCode = 1;
