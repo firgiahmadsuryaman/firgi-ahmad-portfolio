@@ -19,7 +19,7 @@
     'Pause technology rail': 'Jeda deretan teknologi', 'Play technology rail': 'Putar deretan teknologi', 'Previous technologies': 'Teknologi sebelumnya', 'Next technologies': 'Teknologi berikutnya', 'Technology stack, scroll to explore': 'Teknologi yang digunakan, gulir untuk menjelajah',
     '06 / LEARNING RECORD': '06 / CATATAN PEMBELAJARAN', 'CERTIFICATIONS & BADGES': 'SERTIFIKASI & BADGE',
     'A collection of course certificates and training badges. Open each public record to review its credential details on the issuing or verification platform.': 'Kumpulan sertifikat kursus dan badge pelatihan. Buka setiap catatan publik untuk melihat detail kredensial pada platform penerbit atau verifikasi.',
-    'PUBLIC': 'PUBLIK', 'CREDENTIALS': 'KREDENSIAL', 'COURSE CERTIFICATE': 'SERTIFIKAT KURSUS', 'TRAINING BADGE': 'BADGE PELATIHAN', 'VIEW CREDENTIAL': 'LIHAT KREDENSIAL',
+    'PUBLIC': 'PUBLIK', 'CREDENTIALS': 'KREDENSIAL', 'COURSE CERTIFICATE': 'SERTIFIKAT KURSUS', 'TRAINING BADGE': 'BADGE PELATIHAN', 'VIEW & VERIFY': 'LIHAT & VERIFIKASI',
     'Each link opens its credential record on the respective issuing or verification platform.': 'Setiap tautan membuka catatan kredensial pada platform penerbit atau verifikasi terkait.',
     'ARTIFICIAL INTELLIGENCE': 'KECERDASAN BUATAN', 'AI & MACHINE LEARNING': 'AI & MACHINE LEARNING', 'AI AGENTS': 'AGEN AI', 'AGENTIC AI': 'AGENTIC AI', 'GENERATIVE AI': 'AI GENERATIF', 'AI STRATEGY': 'STRATEGI AI', 'CYBERSECURITY': 'KEAMANAN SIBER', 'PROGRAMMING': 'PEMROGRAMAN', 'CLOUD COMPUTING': 'KOMPUTASI CLOUD',
     'RECOGNITION & CREDENTIALS': 'PENGHARGAAN & KREDENSIAL', 'LET THE': 'BIARKAN', 'WORK SPEAK.': 'KARYA YANG BERBICARA.', 'CRAFT': 'KARYA', 'OVER CLAIMS': 'LEBIH UTAMA DARI KLAIM',
