@@ -11,6 +11,7 @@ import {
   BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles, BookOpen
 } from 'lucide-react';
 import archive from './data/projects.json';
+import certifications from './data/certifications.json';
 import './styles.css';
 
 const MotionContext = createContext(true);
@@ -70,7 +71,7 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['certifications', 'Certifications'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
@@ -210,6 +211,33 @@ function Recognition() {
     <div className="recognition-list focus-list"><div className="recognition-list-head"><span>ENGINEERING FOCUS</span><span>WHAT I EXPLORE</span></div>{areas.map(([num,title,copy,Icon],i)=><Reveal as="article" className="focus-row" key={num} delay={i*.05}><span className="award-index">{num}</span><div><h3>{title}</h3><p>{copy}</p></div><Icon size={21}/></Reveal>)}<div className="recognition-foot"><span>PROBLEM-SOLVING · ENGINEERING · PRODUCT</span><span>ALWAYS LEARNING</span></div></div>
   </section>;
 }
+
+function Certifications() {
+  return <section id="certifications" className="certifications section-wrap" aria-labelledby="certifications-title">
+    <Reveal className="certifications-heading">
+      <div className="certifications-heading-copy">
+        <span className="eyebrow">06 / LEARNING RECORD</span>
+        <h2 id="certifications-title">CERTIFICATIONS & BADGES<span className="accent">.</span></h2>
+        <p>A collection of course certificates and training badges. Open each public record to review its credential details on the issuing or verification platform.</p>
+      </div>
+      <div className="certification-total"><strong className="display">13</strong><span>PUBLIC<br/>CREDENTIALS</span></div>
+    </Reveal>
+    <div className="certification-grid">
+      {certifications.map((credential, index) => <Reveal as="article" className="certification-card" key={credential.title} delay={(index % 3) * 0.045}>
+        <div className="certification-meta">
+          <span className="certification-number display">{String(index + 1).padStart(2, '0')}</span>
+          <span className="certification-type">{credential.type}</span>
+        </div>
+        <p className="certification-issuer">{credential.issuer}</p>
+        <h3>{credential.title}</h3>
+        <p className="certification-category">{credential.category}</p>
+        <a className="certification-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`View credential: ${credential.title}`}>VIEW CREDENTIAL <ExternalLink size={15}/></a>
+      </Reveal>)}
+    </div>
+    <p className="certification-note">Each link opens its credential record on the respective issuing or verification platform.</p>
+  </section>;
+}
+
 function Breakdown() {
   const ref = useRef(null);
   const enabled = useContext(MotionContext);
@@ -367,6 +395,7 @@ function App() {
         </section>
         <Portfolio onProject={setProject}/>\n        <ArticlesPreview/>
         <Recognition/>
+        <Certifications/>
         <Breakdown/>
         <About/>
         <Journey/>
