@@ -224,8 +224,8 @@ function Certifications() {
     </Reveal>
     <div className="certification-grid">
       {certifications.map((credential, index) => {
-        const column = index % 4;
-        const row = Math.floor(index / 4);
+        const column = credential.previewIndex % 4;
+        const row = Math.floor(credential.previewIndex / 4);
         const backgroundPosition = `${(column / 3) * 100}% ${(row / 3) * 100}%`;
         return <Reveal as="article" className="certification-card" key={credential.title} delay={(index % 3) * 0.045}>
           <a className="certification-preview-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`Open credential preview: ${credential.title}`}>
