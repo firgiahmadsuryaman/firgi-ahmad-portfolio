@@ -24,7 +24,6 @@ const requiredFiles = [
   'src/data/projects.json',
   'src/data/certifications.json',
   'Asset/img/certifications-grid.webp',
-  'Asset/img/certifications-grid.webp',
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
@@ -46,7 +45,7 @@ const html = await readFile('index.html', 'utf8');
 for (const token of [
   'Firgi Ahmad Suryaman',
   'firgi-portrait.webp',
-  './Asset/dist/locale.js',
+  '/Asset/dist/locale.js',
 ]) {
   if (!html.includes(token)) {
     console.error(`Missing HTML metadata or asset reference: ${token}`);
@@ -56,9 +55,9 @@ for (const token of [
 
 const app = await readFile('src/app.jsx', 'utf8');
 for (const token of [
-  'BUAT CV GRATIS ONLINE',
-  'contoh CV fresh graduate',
-  'satu halaman yang sama',
+  'CREATE YOUR CV ONLINE',
+  'Create a professional CV for free',
+  'FREE CV BUILDER / OPEN TO EVERYONE',
   '/buat-cv-gratis/',
   'Firgi Ahmad Suryaman',
   'Universitas Teknokrat Indonesia',
@@ -74,10 +73,15 @@ for (const token of [
     process.exitCode = 1;
   }
 }
-
+for (const token of ['type="range"', 'onChange={e => setCut(Number(e.target.value))}', 'value={cut}']) {
+  if (!app.includes(token)) {
+    console.error(`Missing interactive idea/product comparison control: ${token}`);
+    process.exitCode = 1;
+  }
+}
 
 const preview = await readFile('Asset/dist/app.js', 'utf8');
-for (const token of ['function updateComparison(value)', '--idea-center', '--product-center', 'comparison-ratio']) {
+for (const token of ['--idea-center', '--product-center', 'DRAG TO COMPARE']) {
   if (!preview.includes(token)) {
     console.error(`Missing interactive comparison behaviour in static preview: ${token}`);
     process.exitCode = 1;
@@ -95,7 +99,7 @@ if (!locale.includes('observer.observe(root, { childList: true, subtree: true })
   console.error('The language observer must not watch its own text/attribute translations.');
   process.exitCode = 1;
 }
-for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi Informatika']) {
+for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi Informatika', 'BUAT CV GRATIS ONLINE', 'contoh CV fresh graduate', 'satu halaman yang sama']) {
   if (!locale.includes(token)) {
     console.error(`Missing bilingual setting/content: ${token}`);
     process.exitCode = 1;
