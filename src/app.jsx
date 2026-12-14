@@ -212,6 +212,24 @@ function Recognition() {
   </section>;
 }
 
+function CertificationPreview({ credential }) {
+  const [failed, setFailed] = useState(false);
+  const previewPath = `/Asset/img/certifications/${String(credential.previewIndex).padStart(2, '0')}.webp`;
+  return <span className={`certification-preview${failed ? ' is-unavailable' : ''}`}>
+    <img
+      className="certification-preview-image"
+      src={previewPath}
+      alt={`Preview of ${credential.title}`}
+      width="450"
+      height="310"
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+    {failed && <span className="certification-preview-fallback">PREVIEW UNAVAILABLE</span>}
+  </span>;
+}
+
 function Certifications() {
   return <section id="certifications" className="certifications section-wrap" aria-labelledby="certifications-title">
     <Reveal className="certifications-heading">
@@ -224,12 +242,9 @@ function Certifications() {
     </Reveal>
     <div className="certification-grid">
       {certifications.map((credential, index) => {
-        const column = credential.previewIndex % 4;
-        const row = Math.floor(credential.previewIndex / 4);
-        const backgroundPosition = `${(column / 3) * 100}% ${(row / 3) * 100}%`;
         return <Reveal as="article" className="certification-card" key={credential.title} delay={(index % 3) * 0.045}>
           <a className="certification-preview-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`Open credential preview: ${credential.title}`}>
-            <span className="certification-preview" style={{ backgroundPosition, backgroundImage: "url('/Asset/img/certifications-grid.webp')" }} role="img" aria-label={`Preview image of ${credential.title}`}/>
+            <CertificationPreview credential={credential}/>
             <span className="certification-preview-action">OPEN RECORD <ExternalLink size={13}/></span>
           </a>
           <div className="certification-card-content">
