@@ -23,6 +23,8 @@ const requiredFiles = [
   'src/styles.css',
   'src/data/projects.json',
   'src/data/certifications.json',
+  'Asset/img/certifications-grid.webp',
+  'Asset/img/certifications-grid.webp',
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
@@ -100,7 +102,7 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
-for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY"]) {
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "certifications-grid.webp", "backgroundPosition"]) {
   if (!app.includes(token)) {
     console.error('Missing certification section behaviour: ' + token);
     process.exitCode = 1;
@@ -133,6 +135,7 @@ if (certifications.length !== 13) {
   process.exitCode = 1;
 }
 const credentialTitles = new Set();
+const credentialPreviewIndexes = new Set();
 const trustedCredentialHosts = new Set(['cognitiveclass.ai', 'www.life-global.org', 'www.kaggle.com', 'www.credly.com']);
 for (const credential of certifications) {
   let validUrl = false;
@@ -140,11 +143,16 @@ for (const credential of certifications) {
     const url = new URL(credential.url);
     validUrl = url.protocol === 'https:' && trustedCredentialHosts.has(url.hostname);
   } catch {}
-  if (!credential.title || !credential.issuer || !credential.category || !credential.type || !validUrl || credentialTitles.has(credential.title)) {
+  if (!credential.title || !credential.platform || !credential.category || !credential.type || !Number.isInteger(credential.previewIndex) || credential.previewIndex < 0 || credential.previewIndex > 12 || !validUrl || credentialTitles.has(credential.title)) {
     console.error('Invalid or duplicate public credential entry: ' + credential.title);
     process.exitCode = 1;
   }
   credentialTitles.add(credential.title);
+  if (credentialPreviewIndexes.has(credential.previewIndex)) {
+    console.error('Duplicate certificate preview index: ' + credential.previewIndex);
+    process.exitCode = 1;
+  }
+  credentialPreviewIndexes.add(credential.previewIndex);
 }
 
 const cvHtml = await readFile('buat-cv-gratis/index.html', 'utf8');

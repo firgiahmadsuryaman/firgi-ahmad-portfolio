@@ -71,7 +71,7 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['focus', 'Focus'], ['certifications', 'Certifications'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['certifications', 'Certifications'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
@@ -218,23 +218,34 @@ function Certifications() {
       <div className="certifications-heading-copy">
         <span className="eyebrow">06 / LEARNING RECORD</span>
         <h2 id="certifications-title">CERTIFICATIONS & BADGES<span className="accent">.</span></h2>
-        <p>A collection of course certificates and training badges. Open each public record to review its credential details on the issuing or verification platform.</p>
+        <p>Course certificates and training badges from learning platforms. Open each record to view its credential details and verification information.</p>
       </div>
       <div className="certification-total"><strong className="display">13</strong><span>PUBLIC<br/>CREDENTIALS</span></div>
     </Reveal>
     <div className="certification-grid">
-      {certifications.map((credential, index) => <Reveal as="article" className="certification-card" key={credential.title} delay={(index % 3) * 0.045}>
-        <div className="certification-meta">
-          <span className="certification-number display">{String(index + 1).padStart(2, '0')}</span>
-          <span className="certification-type">{credential.type}</span>
-        </div>
-        <p className="certification-issuer">{credential.issuer}</p>
-        <h3>{credential.title}</h3>
-        <p className="certification-category">{credential.category}</p>
-        <a className="certification-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`View and verify credential: ${credential.title}`}>VIEW & VERIFY <ExternalLink size={15}/></a>
-      </Reveal>)}
+      {certifications.map((credential, index) => {
+        const column = credential.previewIndex % 4;
+        const row = Math.floor(credential.previewIndex / 4);
+        const backgroundPosition = `${(column / 3) * 100}% ${(row / 3) * 100}%`;
+        return <Reveal as="article" className="certification-card" key={credential.title} delay={(index % 3) * 0.045}>
+          <a className="certification-preview-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`Open credential preview: ${credential.title}`}>
+            <span className="certification-preview" style={{ backgroundPosition }} role="img" aria-label={`Preview image of ${credential.title}`}/>
+            <span className="certification-preview-action">OPEN RECORD <ExternalLink size={13}/></span>
+          </a>
+          <div className="certification-card-content">
+            <div className="certification-meta">
+              <span className="certification-number display">{String(index + 1).padStart(2, '0')}</span>
+              <span className="certification-type">{credential.type}</span>
+            </div>
+            <p className="certification-platform">{credential.platform}</p>
+            <h3>{credential.title}</h3>
+            <p className="certification-category">{credential.category}</p>
+            <a className="certification-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`View and verify credential: ${credential.title}`}>VIEW & VERIFY <ArrowUpRight size={15}/></a>
+          </div>
+        </Reveal>;
+      })}
     </div>
-    <p className="certification-note">Each link opens its credential record on the respective issuing or verification platform.</p>
+    <p className="certification-note">Preview images are from the certificate and badge files. Verification details open on each credential platform.</p>
   </section>;
 }
 
@@ -393,7 +404,8 @@ function App() {
             <span><b>05</b> NO LOGIN · DATA STORED IN YOUR BROWSER</span>
           </div>
         </section>
-        <Portfolio onProject={setProject}/>\n        <ArticlesPreview/>
+        <Portfolio onProject={setProject}/>
+        <ArticlesPreview/>
         <Recognition/>
         <Certifications/>
         <Breakdown/>
