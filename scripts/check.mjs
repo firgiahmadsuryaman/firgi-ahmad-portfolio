@@ -1,4 +1,5 @@
 import { access, readFile } from 'node:fs/promises';
+import sharp from 'sharp';
 
 const requiredFiles = [
   'index.html',
@@ -106,7 +107,7 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
-for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "certifications-grid.webp", "backgroundPosition", "backgroundImage: \"url('/Asset/img/certifications-grid.webp')\""]) {
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "certifications-grid.webp?v=20261214", "certification-preview-image", "onError={() => setFailed(true)}"]) {
   if (!app.includes(token)) {
     console.error('Missing certification section behaviour: ' + token);
     process.exitCode = 1;
@@ -157,6 +158,24 @@ for (const credential of certifications) {
     process.exitCode = 1;
   }
   credentialPreviewIndexes.add(credential.previewIndex);
+}
+
+const certificationSpritePath = 'Asset/img/certifications-grid.webp';
+const certificationSprite = await sharp(certificationSpritePath).metadata();
+if (certificationSprite.width !== 1800 || certificationSprite.height !== 1240) {
+  console.error(`Certification sprite must be 1800×1240 (4×4 tiles of 450×310); found ${certificationSprite.width}×${certificationSprite.height}.`);
+  process.exitCode = 1;
+}
+for (const credential of certifications) {
+  const column = credential.previewIndex % 4;
+  const row = Math.floor(credential.previewIndex / 4);
+  const tile = await sharp(certificationSpritePath)
+    .extract({ left: column * 450, top: row * 310, width: 450, height: 310 })
+    .stats();
+  if (!tile.channels.slice(0, 3).some(channel => channel.stdev > 2)) {
+    console.error(`Certification preview tile is blank: ${credential.title} (index ${credential.previewIndex}).`);
+    process.exitCode = 1;
+  }
 }
 
 const cvHtml = await readFile('buat-cv-gratis/index.html', 'utf8');
