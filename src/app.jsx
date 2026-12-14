@@ -214,16 +214,21 @@ function Recognition() {
 
 function CertificationPreview({ credential }) {
   const [failed, setFailed] = useState(false);
-  const previewPath = `/Asset/img/certifications/${String(credential.previewIndex).padStart(2, '0')}.webp`;
+  const spriteColumn = credential.previewIndex % 4;
+  const spriteRow = Math.floor(credential.previewIndex / 4);
   return <span className={`certification-preview${failed ? ' is-unavailable' : ''}`}>
     <img
-      className="certification-preview-image"
-      src={previewPath}
+      className="certification-preview-image certification-preview-image-sprite"
+      src="/Asset/img/certifications-hd-grid.webp"
       alt={`Preview of ${credential.title}`}
-      width="450"
-      height="310"
+      width="4800"
+      height="3312"
       loading="lazy"
       decoding="async"
+      style={{
+        left: `-${spriteColumn * 100}%`,
+        top: `-${spriteRow * 100}%`
+      }}
       onError={() => setFailed(true)}
     />
     {failed && <span className="certification-preview-fallback">PREVIEW UNAVAILABLE</span>}
