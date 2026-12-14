@@ -162,15 +162,15 @@ for (const credential of certifications) {
 
 const certificationPreviewSprite = 'Asset/img/certifications-hd-grid.webp';
 const spriteMetadata = await sharp(certificationPreviewSprite).metadata();
-if (spriteMetadata.width !== 4800 || spriteMetadata.height !== 3312) {
-  console.error(`HD certification sprite must be 4800×3312: (${spriteMetadata.width}×${spriteMetadata.height}).`);
+if (spriteMetadata.width !== 3200 || spriteMetadata.height !== 2208) {
+  console.error(`HD certification sprite must be 3200×2208: (${spriteMetadata.width}×${spriteMetadata.height}).`);
   process.exitCode = 1;
 }
 for (const credential of certifications) {
   const column = credential.previewIndex % 4;
   const row = Math.floor(credential.previewIndex / 4);
   const stats = await sharp(certificationPreviewSprite)
-    .extract({ left: column * 1200, top: row * 828, width: 1200, height: 828 })
+    .extract({ left: column * 800, top: row * 552, width: 800, height: 552 })
     .stats();
   if (!stats.channels.slice(0, 3).some(channel => channel.stdev > 2)) {
     console.error(`Certificate preview is blank: ${credential.title} (index ${credential.previewIndex}).`);
