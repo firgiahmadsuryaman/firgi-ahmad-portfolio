@@ -229,7 +229,7 @@ function Certifications() {
         const backgroundPosition = `${(column / 3) * 100}% ${(row / 3) * 100}%`;
         return <Reveal as="article" className="certification-card" key={credential.title} delay={(index % 3) * 0.045}>
           <a className="certification-preview-link" href={credential.url} target="_blank" rel="noopener noreferrer" aria-label={`Open credential preview: ${credential.title}`}>
-            <span className="certification-preview" style={{ backgroundPosition }} role="img" aria-label={`Preview image of ${credential.title}`}/>
+            <span className="certification-preview" style={{ backgroundPosition, backgroundImage: "url('/Asset/img/certifications-grid.webp')" }} role="img" aria-label={`Preview image of ${credential.title}`}/>
             <span className="certification-preview-action">OPEN RECORD <ExternalLink size={13}/></span>
           </a>
           <div className="certification-card-content">
