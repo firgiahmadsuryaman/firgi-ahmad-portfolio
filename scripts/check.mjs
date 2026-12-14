@@ -102,7 +102,7 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
-for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "certifications-grid.webp", "backgroundPosition"]) {
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "certifications-grid.webp", "backgroundPosition", "backgroundImage: \"url('/Asset/img/certifications-grid.webp')\""]) {
   if (!app.includes(token)) {
     console.error('Missing certification section behaviour: ' + token);
     process.exitCode = 1;
