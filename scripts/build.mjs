@@ -1,6 +1,24 @@
 import { build } from 'esbuild';
 import sharp from 'sharp';
 
+// Build the certificate sprite from the tracked per-certificate source previews.
+// This keeps the HD gallery asset reproducible in CI and Vercel deployments.
+const certificateSpritePath = 'Asset/img/certifications-hd-grid.webp';
+const certificateTiles = await Promise.all(Array.from({ length: 13 }, async (_, index) => {
+  const source = `Asset/img/certifications/${String(index).padStart(2, '0')}.webp`;
+  const input = await sharp(source)
+    .resize(600, 414, { fit: 'fill', kernel: 'lanczos3' })
+    .webp({ quality: 82, effort: 6 })
+    .toBuffer();
+  return { input, left: (index % 4) * 600, top: Math.floor(index / 4) * 414 };
+}));
+await sharp({
+  create: { width: 2400, height: 1656, channels: 3, background: '#ffffff' }
+})
+  .composite(certificateTiles)
+  .webp({ quality: 82, effort: 6 })
+  .toFile(certificateSpritePath);
+
 // Generate Google-compatible raster favicons from the single-source FA SVG mark.
 const faviconSource = 'Asset/img/favicon.svg';
 await Promise.all([
