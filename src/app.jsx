@@ -221,8 +221,8 @@ function CertificationPreview({ credential }) {
       className="certification-preview-image certification-preview-image-sprite"
       src="/Asset/img/certifications-hd-grid.webp"
       alt={`Preview of ${credential.title}`}
-      width="4800"
-      height="3312"
+      width="4000"
+      height="2760"
       loading="lazy"
       decoding="async"
       style={{
