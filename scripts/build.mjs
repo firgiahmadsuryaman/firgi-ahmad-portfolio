@@ -1,4 +1,10 @@
 import { build } from 'esbuild';
+import { readFile, writeFile } from 'node:fs/promises';
+
+// Restore the optimized high-resolution credential sprite from its text source.
+const certificateSpriteBase64 = await readFile('Asset/img/certifications-hd-grid.webp.b64', 'utf8');
+await writeFile('Asset/img/certifications-hd-grid.webp', Buffer.from(certificateSpriteBase64.trim(), 'base64'));
+
 import sharp from 'sharp';
 
 // Generate Google-compatible raster favicons from the single-source FA SVG mark.
