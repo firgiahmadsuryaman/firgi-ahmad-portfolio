@@ -24,19 +24,7 @@ const requiredFiles = [
   'src/styles.css',
   'src/data/projects.json',
   'src/data/certifications.json',
-  'Asset/img/certifications/12.webp',
-  'Asset/img/certifications/11.webp',
-  'Asset/img/certifications/10.webp',
-  'Asset/img/certifications/09.webp',
-  'Asset/img/certifications/08.webp',
-  'Asset/img/certifications/07.webp',
-  'Asset/img/certifications/06.webp',
-  'Asset/img/certifications/05.webp',
-  'Asset/img/certifications/04.webp',
-  'Asset/img/certifications/03.webp',
-  'Asset/img/certifications/02.webp',
-  'Asset/img/certifications/01.webp',
-  'Asset/img/certifications/00.webp',
+  'Asset/img/certifications-hd-grid.webp',
   'buat-cv-gratis/index.html',
   'buat-cv-gratis/cv-builder.css',
   'buat-cv-gratis/cv-builder.js',
@@ -119,7 +107,7 @@ for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi In
   }
 }
 
-for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "Asset/img/certifications/", "certification-preview-image", "onError={() => setFailed(true)}"]) {
+for (const token of ["function Certifications()", "['certifications', 'Certifications']", "<Certifications/>", "VIEW & VERIFY", "Asset/img/certifications-hd-grid.webp", "certification-preview-image", "onError={() => setFailed(true)}"]) {
   if (!app.includes(token)) {
     console.error('Missing certification section behaviour: ' + token);
     process.exitCode = 1;
@@ -172,15 +160,18 @@ for (const credential of certifications) {
   credentialPreviewIndexes.add(credential.previewIndex);
 }
 
-const certificationPreviewDirectory = 'Asset/img/certifications';
+const certificationPreviewSprite = 'Asset/img/certifications-hd-grid.webp';
+const spriteMetadata = await sharp(certificationPreviewSprite).metadata();
+if (spriteMetadata.width !== 2400 || spriteMetadata.height !== 1656) {
+  console.error(`HD certification sprite must be 2400×1656: (${spriteMetadata.width}×${spriteMetadata.height}).`);
+  process.exitCode = 1;
+}
 for (const credential of certifications) {
-  const previewPath = `${certificationPreviewDirectory}/${String(credential.previewIndex).padStart(2, '0')}.webp`;
-  const preview = await sharp(previewPath).metadata();
-  if (preview.width !== 450 || preview.height !== 310) {
-    console.error(`Certificate preview must be 450×310: ${credential.title} (${preview.width}×${preview.height}).`);
-    process.exitCode = 1;
-  }
-  const stats = await sharp(previewPath).stats();
+  const column = credential.previewIndex % 4;
+  const row = Math.floor(credential.previewIndex / 4);
+  const stats = await sharp(certificationPreviewSprite)
+    .extract({ left: column * 600, top: row * 414, width: 600, height: 414 })
+    .stats();
   if (!stats.channels.slice(0, 3).some(channel => channel.stdev > 2)) {
     console.error(`Certificate preview is blank: ${credential.title} (index ${credential.previewIndex}).`);
     process.exitCode = 1;
