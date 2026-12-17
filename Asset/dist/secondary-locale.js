@@ -152,8 +152,8 @@
     twitterTitle: 'Articles & Guides | Firgi Ahmad Suryaman',
     twitterDescription: 'Practical guides on software engineering, technology careers, and digital product development.'
   } : {
-    title: 'Informatics Student CV Example for IT Internships | Firgi Ahmad',
-    description: 'Learn how to create an Informatics student CV for IT internships and junior developer roles. Includes CV structure, profile examples, GitHub project descriptions, technical skills, and a free template.',
+    title: 'Informatics Student CV for IT Internships | Firgi Ahmad',
+    description: 'Build an Informatics student CV for IT internships with project examples, GitHub tips, technical skills, and an editable template.',
     ogTitle: 'Informatics Student CV Example for IT Internships and Junior Developer Roles',
     ogDescription: 'A practical guide to building an Informatics student CV, highlighting software projects, technical skills, and GitHub links—even without formal work experience.',
     twitterTitle: 'Informatics Student CV Example for IT Internships',
