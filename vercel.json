@@ -6,6 +6,17 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "firgiahmad.web.id"
+        }
+      ],
+      "destination": "https://www.firgiahmad.web.id/:path*",
+      "permanent": true
+    },
+    {
       "source": "/free-cv-builder/:path*",
       "destination": "/buat-cv-gratis/",
       "permanent": true
