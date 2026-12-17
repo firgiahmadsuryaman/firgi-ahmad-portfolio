@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'firgi_cv_builder_v1';
+  var ACTIVE_PROFILE = new URLSearchParams(window.location.search).get('profile') === 'ai-agent' ? 'ai-agent' : 'graduate';
+  var STORAGE_KEY = ACTIVE_PROFILE === 'ai-agent' ? 'firgi_cv_ai_agent_v1' : 'firgi_cv_builder_v1';
   var DEFAULT_DATA = {
     template: 'ats',
     fontFamily: 'inter',
@@ -117,10 +118,50 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'professional'
   };
 
+  var SAMPLE_AI_AGENT_ID = {
+    template: 'ats', fontFamily: 'inter', fontScale: 'compact', accentColor: '#172b45', photo: '',
+    name: 'FIRGI AHMAD SURYAMAN', title: 'Junior AI / Agentic Systems Developer',
+    email: 'firgiahmad752@gmail.com', phone: '', location: 'Lampung, Indonesia',
+    linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
+    summary: 'Mahasiswa Informatika Universitas Teknokrat Indonesia (2023–sekarang) dengan pengalaman praktik membangun aplikasi web berbasis Python dan sistem pengelolaan data. Mengembangkan proyek menggunakan Flask, FastAPI, SQLAlchemy, SQLite/PostgreSQL, Docker, serta pengujian otomatis. Tertarik pada pengembangan AI agent, integrasi API yang aman, akurasi data keuangan, dan alur kerja human-in-the-loop; sedang memperluas pengalaman praktis di bidang agentic AI.',
+    experiences: [
+      { role: 'Full-Stack Developer — MotoLedger (Proyek Mandiri)', company: 'Progressive Web App Manajemen Bisnis Internal', period: '2026', location: 'Indonesia', bullets: ['Membangun PWA multi-pengguna menggunakan Python, Flask, SQLAlchemy, dan dukungan PostgreSQL untuk mengelola inventaris, modal pembelian, biaya operasional, ledger kas, tabungan, dan laporan.', 'Mengimplementasikan akses berbasis peran (Owner, Admin, Viewer), undangan anggota, target bulanan, analitik, serta alur ekspor dan pemulihan data.', 'Mengerjakan migrasi database dan alat impor data yang dapat diulang; memvalidasi perubahan backend dengan pengujian otomatis pytest (36 tes lulus).', 'Mengemas aplikasi menggunakan Docker dan menyiapkan deployment pada Linux VPS.'] },
+      { role: 'Backend Developer — WealthPilot (Proyek Mandiri)', company: 'Aplikasi Dashboard Keuangan Pribadi', period: '2026', location: 'Indonesia', bullets: ['Membangun aplikasi keuangan pribadi menggunakan Python, FastAPI, dan SQLite untuk mengelola transaksi, arus kas, target keuangan, dan pemantauan investasi.', 'Mengimplementasikan ledger transaksi, validasi saldo, perhitungan harga pokok rata-rata tertimbang, serta pemisahan modal investasi, nilai pasar, dan untung/rugi.', 'Mengembangkan ekspor CSV dan tampilan pemantauan pasar agar informasi keuangan lebih mudah ditinjau.'] },
+      { role: 'AI Agent Developer — Firgi SEO Agent (Dalam Pengembangan)', company: 'Proyek AI Agent Pribadi', period: '2026 – Present', location: 'Indonesia', bullets: ['Mengembangkan konsep personal AI agent untuk riset kompetitor, perencanaan konten, dan pemantauan performa website melalui Google Search Console dan Google Analytics 4.', 'Merancang alur kerja bertahap untuk riset, pelaporan, dan prioritas tugas, dengan persetujuan manusia sebelum publikasi atau perubahan website.', 'Proyek masih dalam pengembangan; fokus pada otomasi yang dapat ditelusuri, kontrol persetujuan, dan hasil mingguan yang terukur.'] }
+    ],
+    educations: [
+      { school: 'Universitas Teknokrat Indonesia', degree: 'S1 Informatika — Sedang menempuh pendidikan', period: '2023 – Sekarang', location: 'Bandar Lampung, Indonesia', note: '' }
+    ],
+    certifications: [],
+    skills: 'Python, Flask, FastAPI, REST API Development, SQL, PostgreSQL, SQLite, SQLAlchemy, Database Migrations, Data Import/Export, Docker, Docker Compose, Linux Fundamentals, Git, pytest, JavaScript, React, HTML, CSS, Backend Development, Database Design, Troubleshooting',
+    languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Intermediate',
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'ai-agent'
+  };
+
+  var SAMPLE_AI_AGENT_EN = {
+    template: 'ats', fontFamily: 'inter', fontScale: 'compact', accentColor: '#172b45', photo: '',
+    name: 'FIRGI AHMAD SURYAMAN', title: 'Junior AI / Agentic Systems Developer',
+    email: 'firgiahmad752@gmail.com', phone: '', location: 'Lampung, Indonesia',
+    linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
+    summary: 'Informatics student at Universitas Teknokrat Indonesia (2023–present) with hands-on experience building Python-based web applications and data-driven business tools. Developed projects using Flask, FastAPI, SQLAlchemy, SQLite/PostgreSQL, Docker, and automated tests. Interested in AI agent workflows, secure API integrations, financial-data accuracy, and human-in-the-loop systems; currently expanding practical experience in agentic AI development.',
+    experiences: [
+      { role: 'Full-Stack Developer — MotoLedger (Independent Project)', company: 'Internal Motorcycle Business Management PWA', period: '2026', location: 'Indonesia', bullets: ['Built a multi-user business PWA with Python, Flask, SQLAlchemy, and PostgreSQL support to manage inventory, purchasing capital, operating expenses, a cash ledger, savings, and reports.', 'Implemented role-based access (Owner, Admin, Viewer), member invitations, monthly targets, analytics, and data export/restore workflows.', 'Worked on database migrations and repeatable data-import tooling; validated backend changes with automated pytest coverage (36 tests passing).', 'Packaged the application with Docker and prepared deployment on a Linux VPS.'] },
+      { role: 'Backend Developer — WealthPilot (Independent Project)', company: 'Personal Finance Dashboard Application', period: '2026', location: 'Indonesia', bullets: ['Built a personal finance application with Python, FastAPI, and SQLite to organize transactions, cash flow, financial targets, and investment tracking.', 'Implemented transaction-ledger and balance-validation logic, weighted-average cost calculations, and clear separation of invested principal, market value, and profit/loss.', 'Developed CSV exports and market-monitoring views to make financial information easier to review.'] },
+      { role: 'AI Agent Developer — Firgi SEO Agent (In Development)', company: 'Personal AI Agent Project', period: '2026 – Present', location: 'Indonesia', bullets: ['Developing a personal AI-agent project for competitor research, content planning, and website-performance monitoring using Google Search Console and Google Analytics 4.', 'Designing multi-step workflows for research, reporting, and task prioritization, with human approval required before publishing or changing website content.', 'The project is in progress, with a focus on traceable automation, approval controls, and measurable weekly outcomes.'] }
+    ],
+    educations: [
+      { school: 'Universitas Teknokrat Indonesia', degree: 'Bachelor of Informatics — In Progress', period: '2023 – Present', location: 'Bandar Lampung, Indonesia', note: '' }
+    ],
+    certifications: [],
+    skills: 'Python, Flask, FastAPI, REST API Development, SQL, PostgreSQL, SQLite, SQLAlchemy, Database Migrations, Data Import/Export, Docker, Docker Compose, Linux Fundamentals, Git, pytest, JavaScript, React, HTML, CSS, Backend Development, Database Design, Troubleshooting',
+    languages: 'Indonesian — Native\nEnglish — Intermediate',
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'ai-agent'
+  };
+
   function sampleForLanguage(which, language) {
     var samples = language === 'en'
-      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN }
-      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID };
+      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN }
+      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID };
     return clone(samples[which] || samples.graduate);
   }
 
@@ -134,7 +175,7 @@
     localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
     localStorage.setItem(SHARED_LANGUAGE_STORAGE_KEY, UI_LANGUAGE);
   } catch (error) {}
-  var cvData = sampleForLanguage('graduate', UI_LANGUAGE);
+  var cvData = sampleForLanguage(ACTIVE_PROFILE, UI_LANGUAGE);
   var renderData = cvData;
   var renderLanguage = cvData.documentLanguage;
   var UI_TEXT = {
@@ -542,8 +583,8 @@
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        cvData = sampleForLanguage('graduate', UI_LANGUAGE);
-        cvData.demoType = 'graduate';
+        cvData = sampleForLanguage(ACTIVE_PROFILE, UI_LANGUAGE);
+        cvData.demoType = ACTIVE_PROFILE;
         return;
       }
       var parsed = JSON.parse(raw);
