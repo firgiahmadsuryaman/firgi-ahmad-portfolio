@@ -130,6 +130,7 @@
     linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
     summary: 'Mahasiswa S1 Informatika Universitas Teknokrat Indonesia (2023–sekarang) dengan fondasi pengembangan Python, REST API, database relasional, pengujian otomatis, dan deployment Docker. Telah membangun aplikasi backend menggunakan Flask dan FastAPI serta menyiapkan lingkungan eksperimen LLM lokal dengan Ollama dan Open WebUI. Saat ini mengembangkan Firgi SEO Agent, proyek AI agent untuk merancang alur riset dan otomasi SEO dengan pengawasan manusia. Tertarik membangun aplikasi AI/LLM yang andal, terintegrasi API, dapat diuji, dan tetap berada dalam kendali pengguna.',
     experiences: [
+      { role: 'Computer Vision Developer — Smart Attendance UTI (Prototipe)', company: 'Prototipe Sistem Presensi Akademik Berbasis Web', period: '2026', location: 'Indonesia', bullets: ['Mengembangkan prototipe presensi akademik berbasis Python dan Flask dengan alur dashboard Admin, Dosen, dan Mahasiswa.', 'Mengerjakan fitur pendaftaran wajah terpandu dan pencocokan profil wajah menggunakan OpenCV dan MediaPipe sebagai bagian dari verifikasi presensi.', 'Mengintegrasikan alur presensi QR code/token, validasi jendela waktu sesi, pencegahan presensi ganda, serta laporan dengan ekspor PDF dan Excel.', 'Proyek merupakan prototipe akademik; belum terhubung ke sistem akademik resmi dan pemeriksaan liveness masih berupa safeguard dasar, bukan anti-spoofing siap produksi.'] },
       { role: 'Local LLM Deployment & Experimentation (Proyek Lab Pribadi)', company: 'Lingkungan Inferensi LLM Lokal', period: '2026 – Sekarang', location: 'Indonesia', bullets: ['Menyiapkan Ollama dan Open WebUI pada Windows untuk menjalankan inferensi model bahasa lokal menggunakan GPU NVIDIA.', 'Mengeksplorasi penggunaan model lokal 8B serta pengaturan inferensi, panjang konteks, dan keterbatasan sumber daya perangkat untuk kebutuhan asisten AI.'] },
       { role: 'AI Agent Developer — Firgi SEO Agent (Dalam Pengembangan)', company: 'Proyek AI Agent Pribadi', period: '2026 – Sekarang', location: 'Indonesia', bullets: ['Merumuskan kebutuhan AI agent untuk riset kompetitor, audit SEO, perencanaan artikel, dan laporan performa website berkala.', 'Merancang alur pengambilan data Google Search Console dan Google Analytics 4; integrasi data dan otomasi agent masih dalam tahap pengembangan.', 'Menerapkan prinsip human-in-the-loop: rekomendasi dan perubahan website harus ditinjau serta disetujui pengguna sebelum diterapkan.'] },
       { role: 'Full-Stack Developer — MotoLedger (Proyek Mandiri)', company: 'Progressive Web App Manajemen Bisnis Internal', period: '2026 – Sekarang', location: 'Indonesia', bullets: ['Membangun PWA multi-pengguna menggunakan Python, Flask, SQLAlchemy, dan dukungan PostgreSQL untuk mengelola inventaris, modal pembelian, biaya operasional, arus kas, dan laporan.', 'Mengimplementasikan akses berbasis peran Owner, Admin, dan Viewer, target bulanan, analitik, migrasi database, serta alur impor, ekspor, dan pemulihan data.', 'Memvalidasi perubahan backend dengan pengujian otomatis pytest (36 tes lulus), serta mengemas aplikasi menggunakan Docker untuk deployment Linux.'] },
@@ -139,7 +140,7 @@
       { school: 'Universitas Teknokrat Indonesia', degree: 'S1 Informatika — Sedang menempuh pendidikan', period: '2023 – Sekarang', location: 'Bandar Lampung, Indonesia', note: '' }
     ],
     certifications: [],
-    skills: 'Python, AI/LLM Application Fundamentals, Local LLM Inference, Ollama, Open WebUI, Prompt Design, AI Agent Workflow Design, Human-in-the-Loop, REST API Development, Flask, FastAPI, SQL, PostgreSQL, SQLite, SQLAlchemy, Database Design, Database Migrations, pytest, Docker, Docker Compose, Git, GitHub, Linux Fundamentals, Data Import/Export, Troubleshooting',
+    skills: 'Python, Computer Vision, OpenCV, MediaPipe, Face Verification, Face Matching, Basic Liveness Checks, AI/LLM Application Fundamentals, Local LLM Inference, Ollama, Open WebUI, Prompt Design, AI Agent Workflow Design, Human-in-the-Loop, REST API Development, Flask, FastAPI, SQL, PostgreSQL, SQLite, SQLAlchemy, Database Design, Database Migrations, pytest, Docker, Docker Compose, Git, GitHub, Linux Fundamentals, Data Import/Export, Troubleshooting',
     languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Intermediate',
     inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'ai-agent'
   };
@@ -151,6 +152,7 @@
     linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
     summary: 'Informatics undergraduate at Universitas Teknokrat Indonesia (2023–present) with foundations in Python development, REST APIs, relational databases, automated testing, and Docker-based deployment. Built backend applications with Flask and FastAPI and configured a local LLM experimentation environment using Ollama and Open WebUI. Currently developing Firgi SEO Agent, a personal AI-agent project focused on SEO research workflows and human-reviewed automation. Interested in building reliable, API-integrated, testable AI/LLM applications with clear user oversight.',
     experiences: [
+      { role: 'Computer Vision Developer — Smart Attendance UTI (Prototype)', company: 'Web-Based Academic Attendance Prototype', period: '2026', location: 'Indonesia', bullets: ['Developed a Python and Flask academic attendance prototype with separate Admin, Lecturer, and Student workflows.', 'Worked on guided face enrollment and face-profile matching using OpenCV and MediaPipe as part of attendance verification.', 'Implemented QR-code/token attendance flows, session time-window validation, duplicate-attendance checks, and PDF/Excel report exports.', 'This is an academic prototype, not connected to the university’s official academic system; liveness checks are basic safeguards, not production-grade anti-spoofing.'] },
       { role: 'Local LLM Deployment & Experimentation (Personal Lab Project)', company: 'Local LLM Inference Environment', period: '2026 – Present', location: 'Indonesia', bullets: ['Set up Ollama and Open WebUI on Windows to run local language-model inference on an NVIDIA GPU.', 'Explored an 8B local model and inference settings, context length, and hardware constraints for AI assistant use cases.'] },
       { role: 'AI Agent Developer — Firgi SEO Agent (In Development)', company: 'Personal AI Agent Project', period: '2026 – Present', location: 'Indonesia', bullets: ['Defined requirements for an AI agent supporting competitor research, SEO audits, article planning, and recurring website-performance reports.', 'Designed planned data workflows for Google Search Console and Google Analytics 4; data integration and agent automation remain in development.', 'Designed a human-in-the-loop workflow in which recommendations and website changes require user review and approval before implementation.'] },
       { role: 'Full-Stack Developer — MotoLedger (Independent Project)', company: 'Internal Business Management Progressive Web App', period: '2026 – Present', location: 'Indonesia', bullets: ['Built a multi-user PWA with Python, Flask, SQLAlchemy, and PostgreSQL support to manage inventory, purchasing capital, operating expenses, cash flow, and reports.', 'Implemented Owner, Admin, and Viewer access, monthly targets, analytics, database migrations, and data import, export, and restore workflows.', 'Validated backend changes with automated pytest coverage (36 tests passing) and packaged the application with Docker for Linux deployment.'] },
@@ -160,7 +162,7 @@
       { school: 'Universitas Teknokrat Indonesia', degree: 'Bachelor of Informatics — In Progress', period: '2023 – Present', location: 'Bandar Lampung, Indonesia', note: '' }
     ],
     certifications: [],
-    skills: 'Python, AI/LLM Application Fundamentals, Local LLM Inference, Ollama, Open WebUI, Prompt Design, AI Agent Workflow Design, Human-in-the-Loop, REST API Development, Flask, FastAPI, SQL, PostgreSQL, SQLite, SQLAlchemy, Database Design, Database Migrations, pytest, Docker, Docker Compose, Git, GitHub, Linux Fundamentals, Data Import/Export, Troubleshooting',
+    skills: 'Python, Computer Vision, OpenCV, MediaPipe, Face Verification, Face Matching, Basic Liveness Checks, AI/LLM Application Fundamentals, Local LLM Inference, Ollama, Open WebUI, Prompt Design, AI Agent Workflow Design, Human-in-the-Loop, REST API Development, Flask, FastAPI, SQL, PostgreSQL, SQLite, SQLAlchemy, Database Design, Database Migrations, pytest, Docker, Docker Compose, Git, GitHub, Linux Fundamentals, Data Import/Export, Troubleshooting',
     languages: 'Indonesian — Native\nEnglish — Intermediate',
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'ai-agent'
   };
@@ -703,6 +705,28 @@
         cvData.translatedFields = {};
         cvData.translatedSignature = '';
         cvData.aiResumePresetUpdatedV2 = true;
+        saveData();
+      }
+
+      if (ACTIVE_PROFILE === 'ai-agent' && !cvData.aiResumePresetUpdatedV3) {
+        var aiV3Language = cvData.inputLanguage === 'en' ? 'en' : 'id';
+        var aiV3Preset = sampleForLanguage('ai-agent', aiV3Language);
+        var attendanceProject = aiV3Preset.experiences.filter(function (item) {
+          return /Smart Attendance UTI/i.test(String(item.role || '') + ' ' + String(item.company || ''));
+        })[0];
+        var alreadyHasAttendance = cvData.experiences.some(function (item) {
+          return /Smart Attendance UTI/i.test(String(item.role || '') + ' ' + String(item.company || ''));
+        });
+        if (attendanceProject && !alreadyHasAttendance) {
+          cvData.experiences.unshift(clone(attendanceProject));
+        }
+        var cvSkills = String(cvData.skills || '').split(',').map(function (skill) { return skill.trim(); }).filter(Boolean);
+        ['Computer Vision', 'OpenCV', 'MediaPipe', 'Face Verification', 'Face Matching', 'Basic Liveness Checks'].forEach(function (skill) {
+          var found = cvSkills.some(function (existing) { return existing.toLowerCase() === skill.toLowerCase(); });
+          if (!found) cvSkills.push(skill);
+        });
+        cvData.skills = cvSkills.join(', ');
+        cvData.aiResumePresetUpdatedV3 = true;
         saveData();
       }
 
