@@ -671,6 +671,19 @@
         cvData.accentColor = savedDesign.accentColor;
         cvData.photo = savedDesign.photo;
       }
+      if (ACTIVE_PROFILE === 'frontend' && !cvData.frontendSeoAgentPresetAdded) {
+        var seoAgentPreset = sampleForLanguage('frontend', UI_LANGUAGE).experiences.filter(function (item) {
+          return /Firgi SEO Agent/i.test(String(item.role || ''));
+        })[0];
+        var hasSeoAgentProject = cvData.experiences.some(function (item) {
+          return /Firgi SEO Agent/i.test([item.role, item.company].join(' '));
+        });
+        if (seoAgentPreset && !hasSeoAgentProject) {
+          cvData.experiences.push(clone(seoAgentPreset));
+        }
+        cvData.frontendSeoAgentPresetAdded = true;
+        saveData();
+      }
     } catch (error) {
       console.warn('CV data could not be loaded:', error);
       cvData = clone(DEFAULT_DATA);
