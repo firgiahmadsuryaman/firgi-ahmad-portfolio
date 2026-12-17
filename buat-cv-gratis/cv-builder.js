@@ -2,12 +2,14 @@
   'use strict';
 
   var requestedProfile = new URLSearchParams(window.location.search).get('profile');
-  var ACTIVE_PROFILE = ['ai-agent', 'frontend'].indexOf(requestedProfile) !== -1 ? requestedProfile : 'graduate';
+  var ACTIVE_PROFILE = ['ai-agent', 'frontend', 'keibi'].indexOf(requestedProfile) !== -1 ? requestedProfile : 'graduate';
   var STORAGE_KEY = ACTIVE_PROFILE === 'ai-agent'
     ? 'firgi_cv_ai_agent_v1'
     : ACTIVE_PROFILE === 'frontend'
       ? 'firgi_cv_frontend_v1'
-      : 'firgi_cv_builder_v1';
+      : ACTIVE_PROFILE === 'keibi'
+        ? 'firgi_cv_keibi_v1'
+        : 'firgi_cv_builder_v1';
   var DEFAULT_DATA = {
     template: 'ats',
     fontFamily: 'inter',
@@ -211,10 +213,52 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'frontend'
   };
 
+  var SAMPLE_KEIBI_ID = {
+    template: 'ats', fontFamily: 'inter', fontScale: 'compact', accentColor: '#172b45', photo: '',
+    name: 'FIRGI AHMAD SURYAMAN', title: 'Software Engineer | Backend Systems & AI-Assisted Development',
+    email: 'firgiahmad752@gmail.com', phone: '', location: 'Lampung, Indonesia',
+    linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
+    summary: 'Informatics undergraduate at Universitas Teknokrat Indonesia with project-based experience building backend services and data-driven business applications. Hands-on with Python, Flask, FastAPI, relational databases, SQLAlchemy, PostgreSQL/SQLite, REST APIs, Docker, and automated testing. Built transaction-ledger and balance-validation workflows, data-import/export processes, role-based access, and database migrations. Has project exposure to TypeScript-based application ecosystems and uses AI-assisted development to break down tasks, iterate on implementations, and review changes against requirements and tests. Interested in building reliable business systems and AI-native product workflows.',
+    experiences: [
+      { role: 'Full-Stack Developer — MotoLedger (Independent Project)', company: 'Internal Business Operations Progressive Web App', period: '2026 – Present', location: 'Indonesia', bullets: ['Built a multi-user business PWA with Python, Flask, SQLAlchemy, and PostgreSQL support to manage inventory, purchase capital, operating expenses, cash ledger entries, savings, and business reports.', 'Implemented Owner, Admin, and Viewer access, member invitations, monthly targets, analytics, and role-based workflows.', 'Developed and maintained database migrations and repeatable data-import, export, and restore workflows.', 'Validated backend changes with automated pytest tests (36 passing) and packaged the application with Docker for Linux deployment.'] },
+      { role: 'Backend Developer — WealthPilot (Independent Project)', company: 'Personal Finance & Investment Dashboard', period: '2026', location: 'Indonesia', bullets: ['Built a Python, FastAPI, and SQLite application for transaction records, cash-flow tracking, financial goals, and investment monitoring.', 'Implemented transaction-ledger and balance-validation logic, weighted-average cost calculations, and separate tracking for invested principal, market value, and profit/loss.', 'Added CSV export and structured financial views to make records easier to review and reconcile.'] },
+      { role: 'Software Development — WisataKu (Project)', company: 'Lampung Tourism Platform · API, Web CMS & Mobile Ecosystem', period: '2026', location: 'Indonesia', bullets: ['Worked with a documented application ecosystem using NestJS, TypeScript, Prisma, and PostgreSQL for the REST API, alongside a Next.js/TypeScript CMS and React Native Expo application.', 'Gained project-based exposure to typed backend routes, relational data models, API-connected interfaces, and content-management workflows.', 'The project documentation describes destination management, reviews, user administration, analytics, and connected client applications.'] },
+      { role: 'AI Workflow Developer — Firgi SEO Agent (In Development)', company: 'Personal AI Agent Project', period: '2026 – Present', location: 'Indonesia', bullets: ['Defining workflows for competitor research, SEO audits, content planning, and recurring website-performance reporting.', 'Planning data workflows around Google Search Console and Google Analytics 4; integrations and agent automation remain in development.', 'Designing human approval checkpoints before website or content changes, and using AI-assisted iteration with review and validation rather than accepting generated code uncritically.'] }
+    ],
+    educations: [
+      { school: 'Universitas Teknokrat Indonesia', degree: 'Bachelor of Informatics — In Progress', period: '2023 – Present', location: 'Bandar Lampung, Indonesia', note: '' }
+    ],
+    certifications: [],
+    skills: 'Python, TypeScript (Project Experience), JavaScript, SQL, PostgreSQL, SQLite, REST API Development, Flask, FastAPI, NestJS (Project Exposure), SQLAlchemy, Prisma (Project Exposure), Relational Database Design, Transaction Ledger Logic, Balance Validation, Data Import/Export, Database Migrations, Automated Testing, pytest, Docker, Docker Compose, Git, GitHub, Linux Fundamentals, AI-Assisted Development, Prompt Design, Task Decomposition, Code Review, Human-in-the-Loop Workflows, Troubleshooting',
+    languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Intermediate',
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'keibi'
+  };
+
+  var SAMPLE_KEIBI_EN = {
+    template: 'ats', fontFamily: 'inter', fontScale: 'compact', accentColor: '#172b45', photo: '',
+    name: 'FIRGI AHMAD SURYAMAN', title: 'Software Engineer | Backend Systems & AI-Assisted Development',
+    email: 'firgiahmad752@gmail.com', phone: '', location: 'Lampung, Indonesia',
+    linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
+    summary: 'Informatics undergraduate at Universitas Teknokrat Indonesia with project-based experience building backend services and data-driven business applications. Hands-on with Python, Flask, FastAPI, relational databases, SQLAlchemy, PostgreSQL/SQLite, REST APIs, Docker, and automated testing. Built transaction-ledger and balance-validation workflows, data-import/export processes, role-based access, and database migrations. Has project exposure to TypeScript-based application ecosystems and uses AI-assisted development to break down tasks, iterate on implementations, and review changes against requirements and tests. Interested in building reliable business systems and AI-native product workflows.',
+    experiences: [
+      { role: 'Full-Stack Developer — MotoLedger (Independent Project)', company: 'Internal Business Operations Progressive Web App', period: '2026 – Present', location: 'Indonesia', bullets: ['Built a multi-user business PWA with Python, Flask, SQLAlchemy, and PostgreSQL support to manage inventory, purchase capital, operating expenses, cash ledger entries, savings, and business reports.', 'Implemented Owner, Admin, and Viewer access, member invitations, monthly targets, analytics, and role-based workflows.', 'Developed and maintained database migrations and repeatable data-import, export, and restore workflows.', 'Validated backend changes with automated pytest tests (36 passing) and packaged the application with Docker for Linux deployment.'] },
+      { role: 'Backend Developer — WealthPilot (Independent Project)', company: 'Personal Finance & Investment Dashboard', period: '2026', location: 'Indonesia', bullets: ['Built a Python, FastAPI, and SQLite application for transaction records, cash-flow tracking, financial goals, and investment monitoring.', 'Implemented transaction-ledger and balance-validation logic, weighted-average cost calculations, and separate tracking for invested principal, market value, and profit/loss.', 'Added CSV export and structured financial views to make records easier to review and reconcile.'] },
+      { role: 'Software Development — WisataKu (Project)', company: 'Lampung Tourism Platform · API, Web CMS & Mobile Ecosystem', period: '2026', location: 'Indonesia', bullets: ['Worked with a documented application ecosystem using NestJS, TypeScript, Prisma, and PostgreSQL for the REST API, alongside a Next.js/TypeScript CMS and React Native Expo application.', 'Gained project-based exposure to typed backend routes, relational data models, API-connected interfaces, and content-management workflows.', 'The project documentation describes destination management, reviews, user administration, analytics, and connected client applications.'] },
+      { role: 'AI Workflow Developer — Firgi SEO Agent (In Development)', company: 'Personal AI Agent Project', period: '2026 – Present', location: 'Indonesia', bullets: ['Defining workflows for competitor research, SEO audits, content planning, and recurring website-performance reporting.', 'Planning data workflows around Google Search Console and Google Analytics 4; integrations and agent automation remain in development.', 'Designing human approval checkpoints before website or content changes, and using AI-assisted iteration with review and validation rather than accepting generated code uncritically.'] }
+    ],
+    educations: [
+      { school: 'Universitas Teknokrat Indonesia', degree: 'Bachelor of Informatics — In Progress', period: '2023 – Present', location: 'Bandar Lampung, Indonesia', note: '' }
+    ],
+    certifications: [],
+    skills: 'Python, TypeScript (Project Experience), JavaScript, SQL, PostgreSQL, SQLite, REST API Development, Flask, FastAPI, NestJS (Project Exposure), SQLAlchemy, Prisma (Project Exposure), Relational Database Design, Transaction Ledger Logic, Balance Validation, Data Import/Export, Database Migrations, Automated Testing, pytest, Docker, Docker Compose, Git, GitHub, Linux Fundamentals, AI-Assisted Development, Prompt Design, Task Decomposition, Code Review, Human-in-the-Loop Workflows, Troubleshooting',
+    languages: 'Indonesian — Native\nEnglish — Intermediate',
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'keibi'
+  };
+
   function sampleForLanguage(which, language) {
     var samples = language === 'en'
-      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN, frontend: SAMPLE_FRONTEND_EN }
-      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID, frontend: SAMPLE_FRONTEND_ID };
+      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN, frontend: SAMPLE_FRONTEND_EN, keibi: SAMPLE_KEIBI_EN }
+      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID, frontend: SAMPLE_FRONTEND_ID, keibi: SAMPLE_KEIBI_ID };
     return clone(samples[which] || samples.graduate);
   }
 
