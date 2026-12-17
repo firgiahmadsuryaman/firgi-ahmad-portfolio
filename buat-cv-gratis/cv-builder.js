@@ -2,14 +2,16 @@
   'use strict';
 
   var requestedProfile = new URLSearchParams(window.location.search).get('profile');
-  var ACTIVE_PROFILE = ['ai-agent', 'frontend', 'keibi'].indexOf(requestedProfile) !== -1 ? requestedProfile : 'graduate';
+  var ACTIVE_PROFILE = ['ai-agent', 'frontend', 'keibi', 'alignerr'].indexOf(requestedProfile) !== -1 ? requestedProfile : 'graduate';
   var STORAGE_KEY = ACTIVE_PROFILE === 'ai-agent'
     ? 'firgi_cv_ai_agent_v1'
     : ACTIVE_PROFILE === 'frontend'
       ? 'firgi_cv_frontend_v1'
       : ACTIVE_PROFILE === 'keibi'
         ? 'firgi_cv_keibi_v1'
-        : 'firgi_cv_builder_v1';
+        : ACTIVE_PROFILE === 'alignerr'
+          ? 'firgi_cv_alignerr_v1'
+          : 'firgi_cv_builder_v1';
   var DEFAULT_DATA = {
     template: 'ats',
     fontFamily: 'inter',
@@ -255,10 +257,22 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'keibi'
   };
 
+  var SAMPLE_ALIGNERR_ID = clone(SAMPLE_KEIBI_ID);
+  SAMPLE_ALIGNERR_ID.title = 'Software Engineer | AI Training & Code Evaluation';
+  SAMPLE_ALIGNERR_ID.summary = 'Mahasiswa Informatika Universitas Teknokrat Indonesia dengan pengalaman berbasis proyek dalam membangun aplikasi backend dan sistem berbasis data menggunakan Python, Flask, FastAPI, SQL, PostgreSQL, REST API, dan Docker. Mengembangkan proyek mandiri yang mencakup logika transaksi, validasi data, akses berbasis peran, migrasi database, serta pengujian otomatis. Tertarik pada AI training dan evaluasi software, termasuk meninjau kode yang dihasilkan AI, mengidentifikasi bug dan edge cases, memverifikasi perilaku program, serta menjelaskan perbaikan teknis. Menggunakan AI-assisted development sebagai alat bantu dengan tetap meninjau dan menguji hasilnya.';
+  SAMPLE_ALIGNERR_ID.skills = SAMPLE_KEIBI_ID.skills + ', Evaluasi Kode AI, Debugging, Analisis Edge Cases, Validasi Output AI';
+  SAMPLE_ALIGNERR_ID.demoType = 'alignerr';
+
+  var SAMPLE_ALIGNERR_EN = clone(SAMPLE_KEIBI_EN);
+  SAMPLE_ALIGNERR_EN.title = 'Software Engineer | AI Training & Code Evaluation';
+  SAMPLE_ALIGNERR_EN.summary = 'Informatics undergraduate at Universitas Teknokrat Indonesia with project-based experience building backend applications and data-driven systems using Python, Flask, FastAPI, SQL, PostgreSQL, REST APIs, and Docker. Developed independent projects involving transaction logic, data validation, role-based access, database migrations, and automated testing. Interested in AI training and software evaluation, including reviewing AI-generated code, identifying bugs and edge cases, verifying program behavior, and explaining technical improvements. Uses AI-assisted development as a support tool while reviewing and testing its output.';
+  SAMPLE_ALIGNERR_EN.skills = SAMPLE_KEIBI_EN.skills + ', AI Code Evaluation, Debugging, Edge-Case Analysis, AI Output Validation';
+  SAMPLE_ALIGNERR_EN.demoType = 'alignerr';
+
   function sampleForLanguage(which, language) {
     var samples = language === 'en'
-      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN, frontend: SAMPLE_FRONTEND_EN, keibi: SAMPLE_KEIBI_EN }
-      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID, frontend: SAMPLE_FRONTEND_ID, keibi: SAMPLE_KEIBI_ID };
+      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN, frontend: SAMPLE_FRONTEND_EN, keibi: SAMPLE_KEIBI_EN, alignerr: SAMPLE_ALIGNERR_EN }
+      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID, frontend: SAMPLE_FRONTEND_ID, keibi: SAMPLE_KEIBI_ID, alignerr: SAMPLE_ALIGNERR_ID };
     return clone(samples[which] || samples.graduate);
   }
 
