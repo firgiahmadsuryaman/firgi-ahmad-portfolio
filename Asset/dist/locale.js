@@ -458,7 +458,7 @@
       });
     }
     button.dataset.currentLang = language;
-    const label = language === 'en' ? 'EN / ID — Ganti bahasa ke Indonesia' : 'EN / ID — Switch language to English';
+    const label = 'EN / ID';
     if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
     if (button.title !== label) button.title = label;
   }
