@@ -76,7 +76,7 @@ function Header({ enabled, onToggle }) {
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions">
-      <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Pause animations' : 'Enable animations'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
+      <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Motion on — pause animations' : 'Motion off — enable animations'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
       <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
       <button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     </div>
