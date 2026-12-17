@@ -10,7 +10,6 @@
       "has": [
         {
           "type": "host",
-          "key": "host",
           "value": "firgiahmad.web.id"
         }
       ],
