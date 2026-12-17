@@ -1,8 +1,13 @@
 (function () {
   'use strict';
 
-  var ACTIVE_PROFILE = new URLSearchParams(window.location.search).get('profile') === 'ai-agent' ? 'ai-agent' : 'graduate';
-  var STORAGE_KEY = ACTIVE_PROFILE === 'ai-agent' ? 'firgi_cv_ai_agent_v1' : 'firgi_cv_builder_v1';
+  var requestedProfile = new URLSearchParams(window.location.search).get('profile');
+  var ACTIVE_PROFILE = ['ai-agent', 'frontend'].indexOf(requestedProfile) !== -1 ? requestedProfile : 'graduate';
+  var STORAGE_KEY = ACTIVE_PROFILE === 'ai-agent'
+    ? 'firgi_cv_ai_agent_v1'
+    : ACTIVE_PROFILE === 'frontend'
+      ? 'firgi_cv_frontend_v1'
+      : 'firgi_cv_builder_v1';
   var DEFAULT_DATA = {
     template: 'ats',
     fontFamily: 'inter',
@@ -158,10 +163,52 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'ai-agent'
   };
 
+  var SAMPLE_FRONTEND_ID = {
+    template: 'ats', fontFamily: 'inter', fontScale: 'compact', accentColor: '#172b45', photo: '',
+    name: 'FIRGI AHMAD SURYAMAN', title: 'Frontend Developer | React, TypeScript & Next.js',
+    email: 'firgiahmad752@gmail.com', phone: '', location: 'Lampung, Indonesia',
+    linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
+    summary: 'Mahasiswa Informatika Universitas Teknokrat Indonesia dengan pengalaman berbasis proyek dalam membangun antarmuka web interaktif dan aplikasi bisnis. Mengembangkan portofolio menggunakan React dan JavaScript, serta mengerjakan ekosistem aplikasi dengan Next.js, TypeScript, dan Tailwind CSS. Memahami pengembangan UI responsif, dashboard dan alur CRUD, aplikasi berbasis REST API, Git, serta penggunaan AI coding tools untuk mempercepat pekerjaan dengan tetap meninjau dan menguji perubahan. Tertarik membangun antarmuka produk yang andal, mudah digunakan, dan mudah dipelihara.',
+    experiences: [
+      { role: 'Frontend Developer — Personal Portfolio (Proyek Mandiri)', company: 'Personal Portfolio Website', period: '2026', location: 'Indonesia', bullets: ['Membangun website portofolio berbasis React dengan komponen antarmuka, navigasi, daftar proyek interaktif, filter kategori, dan detail proyek.', 'Mengembangkan layout dan styling responsif menggunakan JavaScript, HTML, CSS, Framer Motion, dan Lucide icons.', 'Mengelola konten proyek melalui data terstruktur dan menghubungkan halaman portofolio dengan GitHub serta halaman studi kasus.'] },
+      { role: 'Frontend / Product Developer — WisataKu (Proyek)', company: 'SaiBumi Explore — Platform Pariwisata Lampung', period: '2026', location: 'Indonesia', bullets: ['Mengerjakan ekosistem produk yang mencakup web CMS berbasis Next.js App Router, TypeScript, dan Tailwind CSS, dengan dashboard statistik serta halaman pengelolaan destinasi dan kategori.', 'Mengembangkan alur antarmuka untuk manajemen konten, moderasi ulasan, pengelolaan pengguna, dan profil admin.', 'Bekerja dengan arsitektur aplikasi yang terhubung ke NestJS REST API dan PostgreSQL; CMS juga menyediakan fallback localStorage saat API tidak tersedia.'] },
+      { role: 'Frontend / Full-Stack Developer — MotoLedger (Proyek Mandiri)', company: 'Internal Business Management PWA', period: '2026', location: 'Indonesia', bullets: ['Mengembangkan antarmuka PWA untuk operasional bisnis yang mencakup inventaris, pencatatan modal dan biaya, arus kas, tabungan, analitik, serta laporan.', 'Menerapkan alur workspace multi-pengguna dengan peran Owner, Admin, dan Viewer, termasuk pengalaman kerja yang berbeda berdasarkan hak akses.', 'Bekerja lintas frontend dan backend menggunakan JavaScript, Python, Flask, SQLAlchemy, dan PostgreSQL; turut mengembangkan alur pengujian serta deployment Docker.'] },
+      { role: 'Web Application Developer — Attendance UTI (Prototipe)', company: 'Academic Attendance Web Application', period: '2026', location: 'Indonesia', bullets: ['Membangun prototipe aplikasi web dengan dashboard terpisah untuk Admin, Dosen, dan Mahasiswa.', 'Mengembangkan alur interaktif untuk jadwal, sesi presensi QR/token, pendaftaran dan verifikasi wajah, serta laporan kehadiran.', 'Menyediakan fitur ekspor laporan PDF dan Excel; proyek merupakan prototipe dan belum terhubung ke sistem akademik resmi universitas.'] }
+    ],
+    educations: [
+      { school: 'Universitas Teknokrat Indonesia', degree: 'S1 Informatika — Sedang menempuh pendidikan', period: '2023 – Sekarang', location: 'Bandar Lampung, Indonesia', note: '' }
+    ],
+    certifications: [],
+    skills: 'React, Next.js, React Native Expo, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Responsive Web Design, UI Development, Interactive Dashboards, CRUD Interfaces, REST API Concepts, API-Connected Applications, Progressive Web Apps (PWA), localStorage, Git, GitHub, Framer Motion, Lucide Icons, Python, Flask, FastAPI, SQL, PostgreSQL, Docker, AI-Assisted Development',
+    languages: 'Bahasa Indonesia — Native\nBahasa Inggris — Intermediate',
+    inputLanguage: 'id', documentLanguage: 'id', demoMode: true, demoType: 'frontend'
+  };
+
+  var SAMPLE_FRONTEND_EN = {
+    template: 'ats', fontFamily: 'inter', fontScale: 'compact', accentColor: '#172b45', photo: '',
+    name: 'FIRGI AHMAD SURYAMAN', title: 'Frontend Developer | React, TypeScript & Next.js',
+    email: 'firgiahmad752@gmail.com', phone: '', location: 'Lampung, Indonesia',
+    linkedin: 'linkedin.com/in/firgi-ahmad-suryaman-37a00328b', website: 'www.firgiahmad.web.id | github.com/firgiahmadsuryaman',
+    summary: 'Informatics student at Universitas Teknokrat Indonesia with project-based experience building interactive web interfaces and business applications. Developed a React and JavaScript portfolio, and worked on application projects using Next.js, TypeScript, and Tailwind CSS. Familiar with responsive UI development, dashboards and CRUD workflows, REST API-based applications, Git, and using AI coding tools to accelerate development while reviewing and testing changes. Interested in building reliable, usable, and maintainable product interfaces.',
+    experiences: [
+      { role: 'Frontend Developer — Personal Portfolio (Independent Project)', company: 'Personal Portfolio Website', period: '2026', location: 'Indonesia', bullets: ['Built a React-based portfolio website with reusable interface components, navigation, interactive project listings, category filters, and project detail views.', 'Developed responsive layouts and styling using JavaScript, HTML, CSS, Framer Motion, and Lucide icons.', 'Managed project content through structured data and connected portfolio pages with GitHub repositories and project case studies.'] },
+      { role: 'Frontend / Product Developer — WisataKu (Project)', company: 'SaiBumi Explore — Lampung Tourism Platform', period: '2026', location: 'Indonesia', bullets: ['Worked on a product ecosystem that includes a web CMS built with Next.js App Router, TypeScript, and Tailwind CSS, with analytics dashboards and destination/category management pages.', 'Developed interface workflows for content management, review moderation, user administration, and admin profile management.', 'Worked with an application architecture connected to a NestJS REST API and PostgreSQL; the CMS also provides a localStorage fallback when the API is unavailable.'] },
+      { role: 'Frontend / Full-Stack Developer — MotoLedger (Independent Project)', company: 'Internal Business Management PWA', period: '2026', location: 'Indonesia', bullets: ['Developed PWA interfaces for business operations, including inventory, capital and expense records, cash flow, savings, analytics, and reporting.', 'Implemented multi-user workspace workflows with Owner, Admin, and Viewer roles, including role-specific access and experiences.', 'Worked across frontend and backend using JavaScript, Python, Flask, SQLAlchemy, and PostgreSQL; also contributed to test workflows and Docker deployment.'] },
+      { role: 'Web Application Developer — Attendance UTI (Prototype)', company: 'Academic Attendance Web Application', period: '2026', location: 'Indonesia', bullets: ['Built a web application prototype with separate dashboards for Admin, Lecturers, and Students.', 'Developed interactive workflows for schedules, QR/token attendance sessions, face enrollment and verification, and attendance reports.', 'Provided PDF and Excel report exports; the project is a prototype and is not connected to the university’s official academic system.'] }
+    ],
+    educations: [
+      { school: 'Universitas Teknokrat Indonesia', degree: 'Bachelor of Informatics — In Progress', period: '2023 – Present', location: 'Bandar Lampung, Indonesia', note: '' }
+    ],
+    certifications: [],
+    skills: 'React, Next.js, React Native Expo, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Responsive Web Design, UI Development, Interactive Dashboards, CRUD Interfaces, REST API Concepts, API-Connected Applications, Progressive Web Apps (PWA), localStorage, Git, GitHub, Framer Motion, Lucide Icons, Python, Flask, FastAPI, SQL, PostgreSQL, Docker, AI-Assisted Development',
+    languages: 'Indonesian — Native\nEnglish — Intermediate',
+    inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'frontend'
+  };
+
   function sampleForLanguage(which, language) {
     var samples = language === 'en'
-      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN }
-      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID };
+      ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN, frontend: SAMPLE_FRONTEND_EN }
+      : { graduate: SAMPLE_GRADUATE_ID, professional: SAMPLE_PROFESSIONAL_ID, 'ai-agent': SAMPLE_AI_AGENT_ID, frontend: SAMPLE_FRONTEND_ID };
     return clone(samples[which] || samples.graduate);
   }
 
