@@ -1006,7 +1006,7 @@
   }
   function headerHtml(showPhoto, centered) {
     var photo = showPhoto && renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="' + (renderLanguage === 'en' ? 'Profile photo' : 'Foto profil') + '">' : '';
-    var info = '<div class="cv-identity"><h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
+    var info = '<div class="cv-identity"><p class="cv-name">' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</p>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       '<div class="cv-contact">' + contactLine() + '</div></div>';
     if (centered) return '<header class="cv-header">' + info + '</header>';
@@ -1015,7 +1015,7 @@
   function renderATS() {
     var experience = itemList(renderData.experiences, 'role', 'company', 'period', null);
     var education = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
-    return '<div class="cv-doc template-ats"><header class="cv-header"><h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
+    return '<div class="cv-doc template-ats"><header class="cv-header"><p class="cv-name">' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</p>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       '<div class="cv-contact">' + contactLine() + '</div></header>' +
       section(docText('summary'), summaryHtml()) +
@@ -1031,7 +1031,7 @@
     var edu = itemList(renderData.educations, 'school', 'degree', 'period', 'note');
     return '<div class="cv-doc template-modern"><aside class="cv-sidebar">' +
       (renderData.photo ? '<img class="cv-photo" src="' + renderData.photo + '" alt="' + (renderLanguage === 'en' ? 'Profile photo' : 'Foto profil') + '">' : '') +
-      '<h1>' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</h1>' +
+      '<p class="cv-name">' + escapeHtml(renderData.name || (renderLanguage === 'en' ? 'YOUR FULL NAME' : 'NAMA LENGKAP ANDA')) + '</p>' +
       (renderData.title ? '<p class="cv-role">' + escapeHtml(renderData.title) + '</p>' : '') +
       contact + section(docText('skills'), skillHtml(true)) + section(docText('languages'), languagesHtml()) +
       '</aside><div class="cv-main">' + section(docText('profile'), summaryHtml()) + section(docText('experience'), exp) +

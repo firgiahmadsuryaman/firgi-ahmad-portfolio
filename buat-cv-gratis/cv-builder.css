@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .cv-doc.scale-standard{--cv-scale:1}
 .cv-doc.scale-comfortable{--cv-scale:1.06}
 .cv-doc h1,.cv-doc h2,.cv-doc h3,.cv-doc p{margin-top:0}
-.cv-doc h1{font-size:calc(22px * var(--cv-scale));line-height:1.16;margin-bottom:4px;color:#111827}
+.cv-doc .cv-name{font-size:calc(22px * var(--cv-scale));line-height:1.16;margin-bottom:4px;color:#111827}
 .cv-doc .cv-role{font-size:calc(12px * var(--cv-scale));font-weight:700;color:var(--cv-accent);margin-bottom:7px}
 .cv-doc .cv-contact{font-size:calc(9px * var(--cv-scale));color:#475569;line-height:1.55}
 .cv-doc .cv-section{margin-top:15px}
@@ -159,21 +159,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .cv-doc .cv-empty-hint{color:#9aa4b2;font-style:italic;font-size:10px}
 .template-ats{padding:14mm}
 .template-ats .cv-header{text-align:center;border-bottom:2px solid var(--cv-accent);padding-bottom:11px}
-.template-ats .cv-header h1{text-transform:uppercase;letter-spacing:.01em}
+.template-ats .cv-header .cv-name{text-transform:uppercase;letter-spacing:.01em}
 .template-ats .cv-role{margin:5px 0}
 .template-ats .cv-section{margin-top:13px}
 .template-modern{display:grid;grid-template-columns:32% 68%;min-height:297mm}
 .template-modern .cv-sidebar{padding:12mm 8mm;background:var(--cv-accent);color:white}
 .template-modern .cv-sidebar .cv-section-title{color:#e4efff;border-color:#ffffff55}
 .template-modern .cv-sidebar .cv-contact,.template-modern .cv-sidebar .cv-item-sub,.template-modern .cv-sidebar li,.template-modern .cv-sidebar .cv-note{color:#f0f5fc}
-.template-modern .cv-sidebar h1{color:white;font-size:calc(20px * var(--cv-scale))}
+.template-modern .cv-sidebar .cv-name{color:white;font-size:calc(20px * var(--cv-scale))}
 .template-modern .cv-sidebar .cv-role{color:#dbeafe}
 .template-modern .cv-main{padding:13mm 10mm}
 .template-modern .cv-sidebar .cv-chip{border-color:#ffffff55;color:white;background:#ffffff12}
 .template-modern .cv-photo{width:27mm;height:27mm;border-radius:5px;object-fit:cover;border:2px solid #ffffff70;margin-bottom:15px}
 .template-executive{padding:0}
 .template-executive .cv-header{background:#111d2d;color:white;padding:11mm 13mm;border-bottom:5px solid var(--cv-accent);display:flex;align-items:center;gap:18px}
-.template-executive .cv-header h1{color:white}
+.template-executive .cv-header .cv-name{color:white}
 .template-executive .cv-header .cv-role{color:#b9d8ff}
 .template-executive .cv-header .cv-contact{color:#d3dce8}
 .template-executive .cv-photo{width:25mm;height:25mm;object-fit:cover;border-radius:5px;border:2px solid #ffffff55}
@@ -181,7 +181,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .template-executive .cv-two-col{display:grid;grid-template-columns:1.35fr .9fr;gap:18px}
 .template-swiss{padding:14mm}
 .template-swiss .cv-header{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;border-bottom:2px solid var(--cv-accent);padding-bottom:14px}
-.template-swiss .cv-header h1{font-size:calc(24px * var(--cv-scale))}
+.template-swiss .cv-header .cv-name{font-size:calc(24px * var(--cv-scale))}
 .template-swiss .cv-header .cv-contact{text-align:right}
 .template-swiss .cv-section{display:grid;grid-template-columns:27% 73%;gap:10px}
 .template-swiss .cv-section-title{border:0;padding:0;margin:0}
