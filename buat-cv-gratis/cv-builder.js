@@ -257,18 +257,19 @@
     inputLanguage: 'en', documentLanguage: 'en', demoMode: true, demoType: 'keibi'
   };
 
-  var SAMPLE_ALIGNERR_ID = clone(SAMPLE_KEIBI_ID);
+  var SAMPLE_ALIGNERR_ID = clone(SAMPLE_AI_AGENT_ID);
   SAMPLE_ALIGNERR_ID.title = 'Software Engineer | AI Training & Code Evaluation';
-  SAMPLE_ALIGNERR_ID.summary = 'Mahasiswa Informatika Universitas Teknokrat Indonesia dengan pengalaman berbasis proyek dalam membangun aplikasi backend dan sistem berbasis data menggunakan Python, Flask, FastAPI, SQL, PostgreSQL, REST API, dan Docker. Mengembangkan proyek mandiri yang mencakup logika transaksi, validasi data, akses berbasis peran, migrasi database, serta pengujian otomatis. Tertarik pada AI training dan evaluasi software, termasuk meninjau kode yang dihasilkan AI, mengidentifikasi bug dan edge cases, memverifikasi perilaku program, serta menjelaskan perbaikan teknis. Menggunakan AI-assisted development sebagai alat bantu dengan tetap meninjau dan menguji hasilnya.';
-  SAMPLE_ALIGNERR_ID.skills = SAMPLE_KEIBI_ID.skills + ', Evaluasi Kode AI, Debugging, Analisis Edge Cases, Validasi Output AI';
+  SAMPLE_ALIGNERR_ID.summary = 'Mahasiswa Informatika Universitas Teknokrat Indonesia dengan pengalaman proyek mandiri dalam membangun aplikasi backend dan sistem berbasis data menggunakan Python, Flask, FastAPI, SQL, PostgreSQL, REST API, dan Docker. Mengembangkan aplikasi dengan logika transaksi, validasi data, kontrol akses berbasis peran, migrasi database, serta pengujian otomatis. Memiliki pengalaman menggunakan AI coding tools dalam alur pengembangan, kemudian memeriksa perubahan, menjalankan pengujian, menelusuri bug, dan memvalidasi perilaku aplikasi. Tertarik berkontribusi pada AI training melalui penulisan kode, evaluasi keluaran AI, analisis edge cases, dan penjelasan teknis yang terstruktur.';
+  SAMPLE_ALIGNERR_ID.skills = 'Python, JavaScript, TypeScript (Project Experience), SQL, PostgreSQL, SQLite, Flask, FastAPI, REST API Development, SQLAlchemy, Database Design, Database Migrations, Transaction Logic, Data Validation, Role-Based Access Control, Automated Testing, pytest, Debugging, Troubleshooting, Git, GitHub, Docker, AI-Assisted Development, Prompt Design, AI Workflow Design, Computer Vision Fundamentals, OpenCV, MediaPipe';
+  SAMPLE_ALIGNERR_ID.languages = 'Bahasa Indonesia — Native\nBahasa Inggris — Basic';
   SAMPLE_ALIGNERR_ID.demoType = 'alignerr';
 
-  var SAMPLE_ALIGNERR_EN = clone(SAMPLE_KEIBI_EN);
+  var SAMPLE_ALIGNERR_EN = clone(SAMPLE_AI_AGENT_EN);
   SAMPLE_ALIGNERR_EN.title = 'Software Engineer | AI Training & Code Evaluation';
-  SAMPLE_ALIGNERR_EN.summary = 'Informatics undergraduate at Universitas Teknokrat Indonesia with project-based experience building backend applications and data-driven systems using Python, Flask, FastAPI, SQL, PostgreSQL, REST APIs, and Docker. Developed independent projects involving transaction logic, data validation, role-based access, database migrations, and automated testing. Interested in AI training and software evaluation, including reviewing AI-generated code, identifying bugs and edge cases, verifying program behavior, and explaining technical improvements. Uses AI-assisted development as a support tool while reviewing and testing its output.';
-  SAMPLE_ALIGNERR_EN.skills = SAMPLE_KEIBI_EN.skills + ', AI Code Evaluation, Debugging, Edge-Case Analysis, AI Output Validation';
+  SAMPLE_ALIGNERR_EN.summary = 'Informatics undergraduate at Universitas Teknokrat Indonesia with independent project experience building backend applications and data-driven systems using Python, Flask, FastAPI, SQL, PostgreSQL, REST APIs, and Docker. Developed applications involving transaction logic, data validation, role-based access control, database migrations, and automated testing. Experienced in using AI coding tools during development, then reviewing changes, running tests, investigating bugs, and validating application behavior. Interested in contributing to AI training through software development, evaluation of AI-generated outputs, edge-case analysis, and structured technical explanations.';
+  SAMPLE_ALIGNERR_EN.skills = 'Python, JavaScript, TypeScript (Project Experience), SQL, PostgreSQL, SQLite, Flask, FastAPI, REST API Development, SQLAlchemy, Database Design, Database Migrations, Transaction Logic, Data Validation, Role-Based Access Control, Automated Testing, pytest, Debugging, Troubleshooting, Git, GitHub, Docker, AI-Assisted Development, Prompt Design, AI Workflow Design, Computer Vision Fundamentals, OpenCV, MediaPipe';
+  SAMPLE_ALIGNERR_EN.languages = 'Indonesian — Native\nEnglish — Basic';
   SAMPLE_ALIGNERR_EN.demoType = 'alignerr';
-
   function sampleForLanguage(which, language) {
     var samples = language === 'en'
       ? { graduate: SAMPLE_GRADUATE_EN, professional: SAMPLE_PROFESSIONAL_EN, 'ai-agent': SAMPLE_AI_AGENT_EN, frontend: SAMPLE_FRONTEND_EN, keibi: SAMPLE_KEIBI_EN, alignerr: SAMPLE_ALIGNERR_EN }
