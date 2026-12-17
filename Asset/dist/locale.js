@@ -429,11 +429,11 @@
   function updateMeta() {
     document.documentElement.lang = language;
     document.title = language === 'id'
-      ? 'Firgi Ahmad Suryaman | Mahasiswa Informatika & Software Developer'
-      : 'Firgi Ahmad Suryaman | Informatics Student & Software Developer';
+      ? 'Firgi Ahmad | Mahasiswa Informatika & Software Developer'
+      : 'Informatics Student & Software Developer | Firgi Ahmad';
     const description = language === 'id'
-      ? 'Firgi Ahmad Suryaman — Mahasiswa Program Studi Informatika di Universitas Teknokrat Indonesia. Tertarik pada rekayasa perangkat lunak, backend, full-stack, API, database, dan pengembangan produk digital.'
-      : 'Firgi Ahmad Suryaman — Informatics student at Universitas Teknokrat Indonesia. Interested in software engineering, backend and full-stack development, APIs, databases, and digital product development.';
+      ? 'Firgi Ahmad Suryaman, mahasiswa Informatika di Universitas Teknokrat Indonesia. Lihat proyek software, backend, full-stack, dan produk digital.'
+      : 'Firgi Ahmad Suryaman is an Informatics student and software developer. Explore projects in backend, full-stack development, and digital products.';
     const meta = document.querySelector('meta[name="description"]');
     const og = document.querySelector('meta[property="og:description"]');
     if (meta) meta.content = description;

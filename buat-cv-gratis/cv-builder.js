@@ -424,12 +424,12 @@
     var isEnglish = UI_LANGUAGE === 'en';
     document.documentElement.lang = UI_LANGUAGE;
     document.title = isEnglish
-      ? 'Free Online CV Builder — ATS Resume Templates & A4 PDF | Firgi Ahmad'
+      ? 'Free CV Builder — ATS Templates & A4 PDF'
       : 'Buat CV Gratis Online — CV ATS & PDF A4 | Firgi Ahmad';
     var metadata = {
       'meta[name="description"]': isEnglish
-        ? 'Free online CV builder with fresh graduate and professional examples, four professional templates, bilingual CV options, A4 preview, and PDF download. No sign-up required.'
-        : 'Buat CV online gratis dengan contoh fresh graduate dan profesional, 4 template CV ATS, pilihan Bahasa Indonesia dan English, pratinjau A4, serta download PDF tanpa login.',
+        ? 'Create a CV with free ATS templates, graduate examples, bilingual editing, A4 preview, and PDF export. No account needed.'
+        : 'Buat CV online gratis dengan 4 template ATS, contoh fresh graduate, editor Indonesia & English, pratinjau A4, dan ekspor PDF.',
       'meta[property="og:title"]': isEnglish
         ? 'Free Online CV Builder — ATS Resume Templates & A4 PDF | Firgi Ahmad'
         : 'Buat CV Gratis Online — Template ATS & PDF A4 | Firgi Ahmad',
