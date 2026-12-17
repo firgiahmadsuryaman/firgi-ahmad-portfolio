@@ -100,7 +100,7 @@ if (!locale.includes('observer.observe(root, { childList: true, subtree: true })
   console.error('The language observer must not watch its own text/attribute translations.');
   process.exitCode = 1;
 }
-for (const token of ['firgi-language', 'Pariwisata', 'Mahasiswa Program Studi Informatika', 'BUAT CV GRATIS ONLINE', 'contoh CV fresh graduate', 'satu halaman yang sama']) {
+for (const token of ['firgi-language', 'Pariwisata', 'mahasiswa Informatika di Universitas Teknokrat Indonesia', 'BUAT CV GRATIS ONLINE', 'contoh CV fresh graduate', 'satu halaman yang sama']) {
   if (!locale.includes(token)) {
     console.error(`Missing bilingual setting/content: ${token}`);
     process.exitCode = 1;
