@@ -453,9 +453,22 @@
   clearButton?.addEventListener("click", clearFiles);
   downloadButton?.addEventListener("click", () => {
     if (busy || !pendingDownload) return;
+    const outputType = pendingDownload.name.split(".").pop().toUpperCase();
     triggerDownload(pendingDownload.blob, pendingDownload.name);
+
+    // A browser download click cannot confirm that a file was written to disk.
+    // Confirm that the download was handed to the browser, then reset for the next file.
+    selectedFiles = [];
+    input.value = "";
+    fileName.textContent = isIndonesian ? "Belum ada file dipilih" : "No file selected";
+    if (fileList) fileList.replaceChildren();
+    clearPendingDownload();
+    resetProgress();
+    refreshControls();
     setStatus(
-      isIndonesian ? "Unduhan dimulai. File hasil tetap tersedia sampai pilihan dibatalkan." : "Download started. The converted file remains available until you cancel the selection.",
+      isIndonesian
+        ? "Unduhan " + outputType + " berhasil dimulai. Silakan pilih file berikutnya."
+        : outputType + " download started successfully. Choose the next file to continue.",
       "success"
     );
   });
