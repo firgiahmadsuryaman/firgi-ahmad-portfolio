@@ -56,6 +56,7 @@ for (const token of [
   "jszip@3.10.1",
   "pdf-lib@1.17.1",
   "getDocument",
+  "loadingTask.destroy()",
   "page.render",
   "embedJpg",
   "30 * 1024 * 1024",
@@ -70,6 +71,10 @@ for (const token of [
 }
 if (/fetch\s*\(/.test(converter)) {
   console.error("The converter must not upload or transmit selected document files.");
+  process.exitCode = 1;
+}
+if (converter.includes("pdf.destroy()")) {
+  console.error("PDF.js 6 does not expose PDFDocumentProxy.destroy(); clean up the loadingTask instead.");
   process.exitCode = 1;
 }
 

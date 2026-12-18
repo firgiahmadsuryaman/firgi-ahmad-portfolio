@@ -151,6 +151,7 @@
     resetProgress();
     setStatus("Loading the PDF conversion engine…");
     track("conversion_started", { tool_name: tool });
+    let loadingTask = null;
     try {
       const [pdfModule, zipModule] = await Promise.all([
         import("https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs"),
@@ -160,7 +161,7 @@
       const JSZip = zipModule.default || zipModule;
       pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs";
       const data = new Uint8Array(await file.arrayBuffer());
-      const loadingTask = pdfjs.getDocument({ data });
+      loadingTask = pdfjs.getDocument({ data });
       const pdf = await loadingTask.promise;
       if (pdf.numPages > 50) {
         throw new Error("This PDF has " + pdf.numPages + " pages. The current limit is 50 pages per conversion.");
@@ -196,12 +197,18 @@
       setProgress(100, "Conversion complete");
       setStatus(pdf.numPages + " page(s) converted into JPG images. Download started.", "success");
       track("conversion_succeeded", { page_count: pdf.numPages });
-      await pdf.destroy();
     } catch (error) {
       console.error("PDF to JPG conversion failed", error);
       setStatus(error && error.message ? error.message : "Conversion failed. Try another PDF or a modern browser.", "error");
       track("conversion_failed", { error_type: error && error.name ? error.name : "unknown" });
     } finally {
+      if (loadingTask && typeof loadingTask.destroy === "function" && !loadingTask.destroyed) {
+        try {
+          await loadingTask.destroy();
+        } catch (cleanupError) {
+          console.warn("PDF.js worker cleanup failed", cleanupError);
+        }
+      }
       setBusy(false);
       processButton.disabled = selectedFiles.length === 0;
     }
