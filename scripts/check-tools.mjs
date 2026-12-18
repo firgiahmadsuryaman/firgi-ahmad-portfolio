@@ -95,6 +95,10 @@ for (const token of [
   "clearPendingDownload",
   "prepareDownload",
   'downloadButton?.addEventListener("click"',
+  "download started successfully",
+  "Unduhan ",
+  "selectedFiles = [];",
+  'fileName.textContent = isIndonesian ? "Belum ada file dipilih" : "No file selected"',
   "Cancel selection",
   "Batal pilihan",
   "30 * 1024 * 1024",
@@ -117,6 +121,18 @@ if (converter.includes("pdf.destroy()")) {
 }
 if (/triggerDownload\((?:archive|output),/.test(converter)) {
   console.error("Conversions must prepare a result first and wait for an explicit user download click.");
+  process.exitCode = 1;
+}
+const downloadHandlerStart = converter.indexOf('downloadButton?.addEventListener("click"');
+const downloadHandlerEnd = converter.indexOf('clearPendingDownload();', downloadHandlerStart);
+const downloadHandler = converter.slice(downloadHandlerStart, downloadHandlerEnd);
+if (downloadHandlerStart < 0 ||
+    !downloadHandler.includes("triggerDownload(pendingDownload.blob, pendingDownload.name)") ||
+    !downloadHandler.includes("selectedFiles = [];") ||
+    !downloadHandler.includes("fileName.textContent") ||
+    !downloadHandler.includes("refreshControls()") ||
+    !downloadHandler.includes('"success"')) {
+  console.error("A successful download click must confirm the download and reset the converter for the next file.");
   process.exitCode = 1;
 }
 if (converter.includes("remove.addEventListener")) {
