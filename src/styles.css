@@ -358,3 +358,31 @@ html[data-motion=off] .idea-board,html[data-motion=off] .product-showcase{transi
 .certification-note{margin-top:17px;color:var(--muted);font-size:10px;line-height:1.7}
 @media(max-width:1000px){.certification-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.certifications{padding-top:44px;padding-bottom:44px}.certifications-heading{align-items:flex-start;gap:18px}.certifications-heading h2{font-size:25px}.certifications-heading-copy>p{font-size:11px}.certification-total{gap:8px;padding-left:12px}.certification-total strong{font-size:36px}.certification-total>span{font-size:7px}.certification-grid{grid-template-columns:1fr;gap:14px}.certification-card{border-radius:9px}.certification-card-content{padding:15px 16px}.certification-card h3{font-size:15px}.certification-preview-action{opacity:1;transform:none}}
+
+
+/* Firgi Tools homepage showcase */
+.tools-promo{border-top:1px solid var(--line);background:radial-gradient(ellipse at 88% 10%,#17365a42,transparent 46%)}
+.tools-promo-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:24px}
+.tools-promo-heading h2{font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.045em;margin:15px 0 0}
+.tools-promo-intro{max-width:410px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.tools-promo-intro p{font-size:12px;line-height:1.8;color:#aebbd0;margin:0}
+.tools-promo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tools-promo-card{position:relative;min-width:0;min-height:216px;padding:17px 16px 15px;border:1px solid var(--line);background:linear-gradient(145deg,#101b2a,#0a111b);display:flex;flex-direction:column;align-items:flex-start;transition:border-color .22s,transform .22s,background .22s}
+a.tools-promo-card:hover{border-color:#527baa;transform:translateY(-3px);background:linear-gradient(145deg,#14243a,#0c1420);text-decoration:none}
+.tools-format-flow{display:inline-flex;align-items:center;gap:7px;min-height:46px;margin-bottom:12px}
+.tools-format-file{width:38px;height:43px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #38506d;border-radius:6px;background:#122036;color:#b9cce4}
+.tools-format-file b{font-size:7px;line-height:1.1;letter-spacing:.06em}
+.tools-format-file.format-pdf{color:#fca5a5;border-color:#82464b;background:#2b171c}
+.tools-format-file.format-jpg{color:#c4b5fd;border-color:#55477f;background:#211b35}
+.tools-format-file.format-docx{color:#93c5fd;border-color:#375e91;background:#142642}
+.tools-format-file.format-pptx{color:#fdba74;border-color:#80522e;background:#2b1d13}
+.tools-format-file.format-xlsx{color:#86efac;border-color:#32654b;background:#12271d}
+.tools-format-arrow{color:#8196b2;flex:0 0 auto}
+.tools-promo-status{font-size:8px;line-height:1.5;font-weight:800;letter-spacing:.1em;color:#86efac;margin-bottom:8px}
+.is-planned .tools-promo-status{color:#a4b1c4}
+.tools-promo-card h3{font-size:11px;line-height:1.4;letter-spacing:.07em;margin:0 0 7px;color:var(--ink)}
+.tools-promo-card p{font-size:10px;line-height:1.65;color:var(--muted);margin:0 0 14px}
+.tools-promo-open{display:flex;align-items:center;gap:8px;margin-top:auto;color:var(--blue-light);font-size:8px;font-weight:800;letter-spacing:.1em}
+@media(max-width:1100px){.desktop-nav{display:none}.menu-toggle{display:inline-flex}.mobile-menu{position:absolute;top:65px;left:0;right:0;display:flex;flex-direction:column;padding:10px var(--gutter) 20px;background:#0e1624;border-bottom:1px solid #29466b;max-height:calc(100svh - 66px);overflow:auto}.mobile-menu>a{display:flex;align-items:center;gap:18px;min-height:52px;border-bottom:1px solid var(--line);font-size:15px}.mobile-menu>a>span{font-size:10px;color:var(--blue-light)}.mobile-menu>a>svg{margin-left:auto;color:var(--muted)}.tools-promo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.tools-promo-heading{display:block}.tools-promo-intro{margin-top:14px}.tools-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-promo-card{min-height:205px}}
+@media(max-width:600px){.tools-promo{padding-top:44px;padding-bottom:44px}.tools-promo-heading h2{font-size:31px}.tools-promo-intro p{font-size:11px}.tools-promo-grid{gap:9px}.tools-promo-card{padding:13px 12px;min-height:210px}.tools-promo-card h3{font-size:10px}.tools-promo-card p{font-size:9px}.tools-format-file{width:34px;height:40px}.tools-format-flow{gap:5px}}

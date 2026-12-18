@@ -8,7 +8,7 @@ import {
   ArrowUpRight, ArrowDown, ArrowRight, X, Menu, Github, Linkedin,
   Download, Pause, Play, Search, Plus, Minus, ChevronLeft, ChevronRight,
   ExternalLink, Code2, Terminal, Layers3, Database, Cpu, Globe2,
-  BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles, BookOpen
+  BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles, BookOpen, FileImage, FileSpreadsheet, FileText, Presentation
 } from 'lucide-react';
 import archive from './data/projects.json';
 import certifications from './data/certifications.json';
@@ -38,6 +38,69 @@ function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   return <Component className={className} initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.12 }} transition={{ duration: enabled ? 0.75 : 0, delay, ease: EASE }}>{children}</Component>;
 }
 
+const FORMAT_ICONS = {
+  PDF: FileText,
+  JPG: FileImage,
+  DOCX: FileText,
+  PPTX: Presentation,
+  XLSX: FileSpreadsheet,
+};
+
+function ConversionMark({ from, to }) {
+  const FromIcon = FORMAT_ICONS[from];
+  const ToIcon = FORMAT_ICONS[to];
+  return <span className="tools-format-flow" aria-label={`${from} to ${to}`}>
+    <span className={`tools-format-file format-${from.toLowerCase()}`}>
+      <FromIcon size={19} strokeWidth={1.8} /><b>{from}</b>
+    </span>
+    <ArrowRight className="tools-format-arrow" size={17} aria-hidden="true" />
+    <span className={`tools-format-file format-${to.toLowerCase()}`}>
+      <ToIcon size={19} strokeWidth={1.8} /><b>{to}</b>
+    </span>
+  </span>;
+}
+
+function ToolsPromo() {
+  const items = [
+    { title: 'PDF TO JPG', from: 'PDF', to: 'JPG', description: 'Convert every PDF page into high-quality JPG images.', href: '/tools/pdf-to-jpg/', available: true },
+    { title: 'JPG TO PDF', from: 'JPG', to: 'PDF', description: 'Combine multiple JPG images into one PDF document.', href: '/tools/jpg-to-pdf/', available: true },
+    { title: 'PDF TO WORD', from: 'PDF', to: 'DOCX', description: 'Turn PDF text into an editable Word document.', available: false },
+    { title: 'PDF TO POWERPOINT', from: 'PDF', to: 'PPTX', description: 'Create presentation slides from PDF pages.', available: false },
+    { title: 'PDF TO EXCEL', from: 'PDF', to: 'XLSX', description: 'Extract tabular information into a spreadsheet.', available: false },
+    { title: 'WORD TO PDF', from: 'DOCX', to: 'PDF', description: 'Convert Word documents into shareable PDF files.', available: false },
+    { title: 'POWERPOINT TO PDF', from: 'PPTX', to: 'PDF', description: 'Export presentation slides as a PDF document.', available: false },
+    { title: 'EXCEL TO PDF', from: 'XLSX', to: 'PDF', description: 'Convert spreadsheet sheets into a PDF document.', available: false },
+  ];
+
+  return <section id="tools" className="tools-promo section-wrap" aria-labelledby="tools-promo-title">
+    <Reveal className="tools-promo-heading">
+      <div>
+        <span className="eyebrow">FREE PDF & DOCUMENT TOOLS</span>
+        <h2 id="tools-promo-title">CONVERT DOCUMENTS.<br/>KEEP WORKING<span className="accent">.</span></h2>
+      </div>
+      <div className="tools-promo-intro">
+        <p>Practical file converters for everyday work. Start with PDF and JPG tools that run directly in your browser. More formats are being prepared.</p>
+        <a className="text-link" href="/tools/">EXPLORE ALL TOOLS <ArrowRight size={19}/></a>
+      </div>
+    </Reveal>
+    <div className="tools-promo-grid">
+      {items.map(item => item.available
+        ? <a className="tools-promo-card is-available" href={item.href} key={item.title}>
+            <ConversionMark from={item.from} to={item.to}/>
+            <span className="tools-promo-status">AVAILABLE NOW</span>
+            <h3>{item.title}</h3><p>{item.description}</p>
+            <span className="tools-promo-open">OPEN CONVERTER <ArrowUpRight size={14}/></span>
+          </a>
+        : <article className="tools-promo-card is-planned" key={item.title} aria-label={item.title + ' — in development'}>
+            <ConversionMark from={item.from} to={item.to}/>
+            <span className="tools-promo-status">IN DEVELOPMENT</span>
+            <h3>{item.title}</h3><p>{item.description}</p>
+          </article>
+      )}
+    </div>
+  </section>;
+}
+
 function MediaImage({ src, alt, className = '', priority = false }) {
   const [state, setState] = useState('loading');
   return <span className={`media-image ${state} ${className}`}>
@@ -61,6 +124,12 @@ function Magnetic({ children, className = '', ...props }) {
 function Header({ enabled, onToggle }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
+  const isEnglishRoute = window.location.pathname.startsWith('/en/');
+  const toggleLanguage = () => {
+    const nextLanguage = isEnglishRoute ? 'id' : 'en';
+    try { localStorage.setItem('firgi-language', nextLanguage); } catch {}
+    window.location.assign(nextLanguage === 'en' ? '/en/' : '/');
+  };
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-15% 0px -65% 0px' });
     document.querySelectorAll('main > section[id]').forEach(el => observer.observe(el));
@@ -71,16 +140,17 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['certifications', 'Certifications'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['tools', 'Tools'], ['articles', 'Articles'], ['certifications', 'Certifications'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
-    <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
+    <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'tools' ? '/tools/' : id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions">
       <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Motion on' : 'Motion off'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
+      <button className="language-toggle" type="button" onClick={toggleLanguage} data-current-lang={isEnglishRoute ? 'en' : 'id'} aria-label="EN / ID" title="EN / ID"><span data-lang-option="en">EN</span><i>/</i><span data-lang-option="id">ID</span></button>
       <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
       <button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     </div>
-    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ...links].map(([id, label], i) => <a key={id} href={id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
+    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', 'Home'], ...links].map(([id, label], i) => <a key={id} href={id === 'tools' ? '/tools/' : id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
   </header>;
 }
 
@@ -424,6 +494,7 @@ function App() {
             <span><b>05</b> NO LOGIN · DATA STORED IN YOUR BROWSER</span>
           </div>
         </section>
+        <ToolsPromo/>
         <Portfolio onProject={setProject}/>
         <ArticlesPreview/>
         <Recognition/>
@@ -433,7 +504,7 @@ function App() {
         <Journey/>
         <Contact/>
       </main>
-      <footer className="footer"><a className="wordmark footer-wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a><span>© {new Date().getFullYear()} FIRGI AHMAD SURYAMAN. BUILT WITH PURPOSE.</span><div><a href="https://github.com/firgiahmadsuryaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="/artikel/" aria-label="Articles"><BookOpen size={17}/></a><a href="#contact" aria-label="Contact"><ArrowUpRight size={18}/></a></div></footer>
+      <footer className="footer"><a className="wordmark footer-wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a><span>© {new Date().getFullYear()} FIRGI AHMAD SURYAMAN. BUILT WITH PURPOSE.</span><div><a href="https://github.com/firgiahmadsuryaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={17}/></a><a href="https://www.linkedin.com/in/firgi-ahmad-suryaman-37a00328b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="/artikel/" aria-label="Articles"><BookOpen size={17}/></a><a href="/tools/" aria-label="Tools">TOOLS</a><a href="#contact" aria-label="Contact"><ArrowUpRight size={18}/></a></div></footer>
       <AnimatePresence>{project && <ProjectDialog key={project.title} project={project} onClose={close}/>}</AnimatePresence>
     </MotionConfig>
   </MotionContext.Provider>;
