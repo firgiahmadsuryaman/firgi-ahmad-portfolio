@@ -7,6 +7,7 @@
   const chooseButton = document.getElementById("chooseButton");
   const processButton = document.getElementById("processButton");
   const clearButton = document.getElementById("clearButton");
+  const downloadButton = document.getElementById("downloadButton");
   const fileName = document.getElementById("fileName");
   const status = document.getElementById("statusMessage");
   const progressWrap = document.getElementById("progressWrap");
@@ -18,6 +19,8 @@
   const quality = document.getElementById("quality");
   let selectedFiles = [];
   let busy = false;
+  let pendingDownload = null;
+  const isIndonesian = (document.documentElement.lang || "").toLowerCase().startsWith("id");
 
   const track = (eventName, extra = {}) => {
     if (typeof window.gtag === "function") window.gtag("event", eventName, { tool_name: tool, ...extra });
@@ -43,11 +46,37 @@
     progressValue.textContent = "0%";
     progressLabel.textContent = "Ready";
   };
+  const refreshControls = () => {
+    const hasSelection = selectedFiles.length > 0;
+    const hasDownload = Boolean(pendingDownload);
+    if (input) input.disabled = busy || hasSelection;
+    if (chooseButton) chooseButton.disabled = busy || hasSelection;
+    if (clearButton) clearButton.disabled = busy || !hasSelection;
+    if (processButton) processButton.disabled = busy || !hasSelection || hasDownload;
+    if (downloadButton) downloadButton.disabled = busy || !hasDownload;
+    if (dropZone) {
+      dropZone.classList.toggle("locked", hasSelection);
+      dropZone.setAttribute("aria-disabled", hasSelection ? "true" : "false");
+    }
+  };
   const setBusy = (value) => {
     busy = value;
-    processButton.disabled = value || selectedFiles.length === 0;
-    if (clearButton) clearButton.disabled = value || selectedFiles.length === 0;
-    if (chooseButton) chooseButton.disabled = value;
+    refreshControls();
+  };
+  const clearPendingDownload = () => {
+    pendingDownload = null;
+    if (downloadButton) {
+      downloadButton.hidden = true;
+      downloadButton.disabled = true;
+    }
+  };
+  const prepareDownload = (blob, name, extension) => {
+    pendingDownload = { blob, name };
+    if (downloadButton) {
+      downloadButton.textContent = (isIndonesian ? "Unduh " : "Download ") + extension;
+      downloadButton.hidden = false;
+    }
+    refreshControls();
   };
   const triggerDownload = (blob, name) => {
     const url = URL.createObjectURL(blob);
@@ -64,6 +93,15 @@
   function acceptFiles(list) {
     const files = Array.from(list || []);
     if (!files.length) return;
+    if (selectedFiles.length) {
+      setStatus(
+        isIndonesian
+          ? "File sudah dipilih. Klik Batal pilihan sebelum memilih file lain."
+          : "Files are already selected. Click Cancel selection before choosing different files.",
+        "error"
+      );
+      return;
+    }
     if (tool === "pdf-to-jpg") {
       const file = files[0];
       if (!file || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) {
@@ -79,33 +117,36 @@
     } else {
       const valid = files.filter(file => /\.jpe?g$/i.test(file.name) || file.type === "image/jpeg");
       if (valid.length !== files.length) {
-        setStatus("Only JPG/JPEG images are supported. Unsupported files were skipped.", "error");
+        setStatus(
+          isIndonesian
+            ? "Hanya gambar JPG/JPEG yang didukung. Pilihan ditolak; silakan pilih ulang."
+            : "Only JPG/JPEG images are supported. Selection rejected; please choose again.",
+          "error"
+        );
+        return;
       }
-      const combined = selectedFiles.concat(valid);
-      const unique = [];
-      const seen = new Set();
-      for (const file of combined) {
-        const key = file.name + ":" + file.size + ":" + file.lastModified;
-        if (!seen.has(key)) { seen.add(key); unique.push(file); }
-      }
-      const total = unique.reduce((sum, file) => sum + file.size, 0);
-      if (unique.length > 30) {
-        setStatus("A maximum of 30 images can be converted at once.", "error");
+      const total = valid.reduce((sum, file) => sum + file.size, 0);
+      if (valid.length > 30) {
+        setStatus(isIndonesian ? "Maksimal 30 gambar untuk sekali konversi." : "A maximum of 30 images can be converted at once.", "error");
         return;
       }
       if (total > 60 * 1024 * 1024) {
-        setStatus("The combined image size must be 60 MB or less.", "error");
+        setStatus(isIndonesian ? "Total ukuran gambar maksimal 60 MB." : "The combined image size must be 60 MB or less.", "error");
         return;
       }
-      selectedFiles = unique;
-      fileName.textContent = unique.length + " JPG image(s) · " + formatBytes(total);
+      selectedFiles = valid;
+      fileName.textContent = valid.length + " JPG image(s) · " + formatBytes(total);
       renderFileList();
     }
-    processButton.disabled = busy || selectedFiles.length === 0;
-    if (clearButton) clearButton.disabled = busy || selectedFiles.length === 0;
+    clearPendingDownload();
+    refreshControls();
     resetProgress();
     track("file_selected", { file_count: selectedFiles.length, file_size_bucket: selectedFiles[0] ? (selectedFiles[0].size < 5e6 ? "under_5mb" : selectedFiles[0].size < 20e6 ? "5_to_20mb" : "over_20mb") : "unknown" });
-    setStatus("Ready to convert. Your document stays in this browser.");
+    setStatus(
+      isIndonesian
+        ? "File dipilih. Untuk mengganti file, klik Batal pilihan terlebih dahulu."
+        : "Files selected. To choose different files, click Cancel selection first."
+    );
   }
 
   function renderFileList() {
@@ -116,19 +157,7 @@
       row.className = "file-item";
       const label = document.createElement("span");
       label.textContent = (index + 1) + ". " + file.name + " · " + formatBytes(file.size);
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.textContent = "Remove";
-      remove.setAttribute("aria-label", "Remove " + file.name);
-      remove.addEventListener("click", () => {
-        selectedFiles.splice(index, 1);
-        fileName.textContent = selectedFiles.length + " JPG image(s)";
-        renderFileList();
-        processButton.disabled = selectedFiles.length === 0;
-        clearButton.disabled = selectedFiles.length === 0;
-        setStatus(selectedFiles.length ? "Image removed. Ready to convert." : "Choose one or more JPG images.");
-      });
-      row.append(label, remove);
+      row.append(label);
       fileList.appendChild(row);
     });
   }
@@ -136,12 +165,12 @@
   function clearFiles() {
     selectedFiles = [];
     input.value = "";
-    fileName.textContent = "No file selected";
+    fileName.textContent = isIndonesian ? "Belum ada file dipilih" : "No file selected";
     if (fileList) fileList.replaceChildren();
-    processButton.disabled = true;
-    clearButton.disabled = true;
+    clearPendingDownload();
+    refreshControls();
     resetProgress();
-    setStatus("Choose a file to get started.");
+    setStatus(isIndonesian ? "Pilihan dibatalkan. Silakan pilih file yang benar." : "Selection cancelled. Choose the correct file to continue.");
   }
 
   async function convertPdfToJpg() {
@@ -151,6 +180,8 @@
     resetProgress();
     setStatus("Loading the PDF conversion engine…");
     track("conversion_started", { tool_name: tool });
+    clearPendingDownload();
+    refreshControls();
     let loadingTask = null;
     try {
       const [pdfModule, zipModule] = await Promise.all([
@@ -193,9 +224,14 @@
       const archive = await zip.generateAsync({ type: "blob", compression: "DEFLATE", compressionOptions: { level: 4 } }, metadata => {
         setProgress(82 + metadata.percent * 0.18, "Preparing your JPG download");
       });
-      triggerDownload(archive, base + "-jpg-images.zip");
+      prepareDownload(archive, base + "-jpg-images.zip", "ZIP");
       setProgress(100, "Conversion complete");
-      setStatus(pdf.numPages + " page(s) converted into JPG images. Download started.", "success");
+      setStatus(
+        isIndonesian
+          ? pdf.numPages + " halaman berhasil dikonversi. Periksa pilihan file, lalu klik Unduh ZIP untuk menyimpan hasil."
+          : pdf.numPages + " page(s) converted successfully. Review the selected file, then click Download ZIP to save the result.",
+        "success"
+      );
       track("conversion_succeeded", { page_count: pdf.numPages });
     } catch (error) {
       console.error("PDF to JPG conversion failed", error);
@@ -210,7 +246,6 @@
         }
       }
       setBusy(false);
-      processButton.disabled = selectedFiles.length === 0;
     }
   }
 
@@ -301,6 +336,8 @@
     resetProgress();
     setStatus("Loading the PDF creation engine…");
     track("conversion_started", { tool_name: tool });
+    clearPendingDownload();
+    refreshControls();
     try {
       const pdfModule = await import("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm");
       const PDFDocument = pdfModule.PDFDocument;
@@ -362,9 +399,14 @@
       }
       const bytes = await pdf.save();
       const output = new Blob([bytes], { type: "application/pdf" });
-      triggerDownload(output, "firgi-tools-images.pdf");
+      prepareDownload(output, "firgi-tools-images.pdf", "PDF");
       setProgress(100, "Conversion complete");
-      setStatus(selectedFiles.length + " image(s) combined into one PDF. Download started.", "success");
+      setStatus(
+        isIndonesian
+          ? selectedFiles.length + " gambar berhasil digabungkan. Periksa pilihan file, lalu klik Unduh PDF untuk menyimpan hasil."
+          : selectedFiles.length + " image(s) combined successfully. Review the selected files, then click Download PDF to save the result.",
+        "success"
+      );
       track("conversion_succeeded", { file_count: selectedFiles.length });
     } catch (error) {
       console.error("JPG to PDF conversion failed", error);
@@ -372,18 +414,35 @@
       track("conversion_failed", { error_type: error && error.name ? error.name : "unknown" });
     } finally {
       setBusy(false);
-      processButton.disabled = selectedFiles.length === 0;
     }
   }
 
   if (!input || !dropZone || !processButton || !status) return;
   chooseButton?.addEventListener("click", () => input.click());
-  input.addEventListener("change", event => acceptFiles(event.target.files));
-  dropZone.addEventListener("dragover", event => { event.preventDefault(); dropZone.classList.add("dragging"); });
+  input.addEventListener("change", event => {
+    acceptFiles(event.target.files);
+    // Reset the native input after reading the File objects; selectedFiles owns the locked selection.
+    input.value = "";
+    refreshControls();
+  });
+  dropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+    if (selectedFiles.length || busy) return;
+    dropZone.classList.add("dragging");
+  });
   dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragging"));
   dropZone.addEventListener("drop", event => {
     event.preventDefault();
     dropZone.classList.remove("dragging");
+    if (selectedFiles.length || busy) {
+      setStatus(
+        isIndonesian
+          ? "File sudah dipilih. Klik Batal pilihan sebelum memilih file lain."
+          : "Files are already selected. Click Cancel selection before choosing different files.",
+        "error"
+      );
+      return;
+    }
     acceptFiles(event.dataTransfer.files);
   });
   processButton.addEventListener("click", () => {
@@ -392,8 +451,16 @@
     if (tool === "jpg-to-pdf") convertJpgToPdf();
   });
   clearButton?.addEventListener("click", clearFiles);
-  processButton.disabled = true;
-  if (clearButton) clearButton.disabled = true;
-  setStatus("Choose a file to get started.");
+  downloadButton?.addEventListener("click", () => {
+    if (busy || !pendingDownload) return;
+    triggerDownload(pendingDownload.blob, pendingDownload.name);
+    setStatus(
+      isIndonesian ? "Unduhan dimulai. File hasil tetap tersedia sampai pilihan dibatalkan." : "Download started. The converted file remains available until you cancel the selection.",
+      "success"
+    );
+  });
+  clearPendingDownload();
+  refreshControls();
+  setStatus(isIndonesian ? "Pilih file untuk memulai." : "Choose a file to get started.");
   track("tool_open");
 })();
