@@ -116,5 +116,57 @@ if (packageJson.scripts.check !== "node scripts/check.mjs && node scripts/check-
   process.exitCode = 1;
 }
 
+
+const portfolioCss = await readFile("src/styles.css", "utf8");
+const toolCardsHtml = [enLanding, idLanding].join("\n");
+for (const token of [
+  "function ToolsPromo()",
+  '<section id="tools" className="tools-promo section-wrap"',
+  "<ToolsPromo/>",
+  "PDF TO POWERPOINT",
+  "POWERPOINT TO PDF",
+  "tools-promo-card"
+]) {
+  if (!app.includes(token)) {
+    console.error("Missing homepage Tools showcase integration: " + token);
+    process.exitCode = 1;
+  }
+}
+for (const token of [
+  "tools-promo-grid",
+  "tools-promo-card",
+  "tools-format-flow",
+  "@media(max-width:1100px)"
+]) {
+  if (!portfolioCss.includes(token)) {
+    console.error("Missing responsive Tools showcase styling: " + token);
+    process.exitCode = 1;
+  }
+}
+for (const token of [
+  "'PDF TO JPG': 'PDF KE JPG'",
+  "'JPG TO PDF': 'JPG KE PDF'",
+  "'AVAILABLE NOW': 'SUDAH TERSEDIA'",
+  "'IN DEVELOPMENT': 'SEDANG DIKEMBANGKAN'",
+  "'/tools/pdf-to-jpg/': '/alat/pdf-ke-jpg/'",
+  "'/tools/jpg-to-pdf/': '/alat/jpg-ke-pdf/'"
+]) {
+  if (!locale.includes(token)) {
+    console.error("Missing bilingual Tools synchronization: " + token);
+    process.exitCode = 1;
+  }
+}
+for (const extension of ["pdf", "jpg", "docx", "pptx", "xlsx"]) {
+  if (!toolCardsHtml.includes("format-" + extension)) {
+    console.error("Missing professional format icon for " + extension.toUpperCase());
+    process.exitCode = 1;
+  }
+}
+const svgIconCount = (html) => (html.match(/class="conversion-mark"/g) || []).length;
+if (svgIconCount(enLanding) !== 8 || svgIconCount(idLanding) !== 8) {
+  console.error("Every converter card must have its own format-to-format SVG icon.");
+  process.exitCode = 1;
+}
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log("Firgi Tools checks passed: SEO pages, bilingual routes, browser converters, sitemap and portfolio integration.");

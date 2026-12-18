@@ -396,6 +396,31 @@
     'FIRGI AHMAD SURYAMAN': 'FIRGI AHMAD SURYAMAN'
   };
 
+    'FREE PDF & DOCUMENT TOOLS': 'ALAT PDF & DOKUMEN GRATIS',
+    'CONVERT DOCUMENTS.': 'KONVERSI DOKUMEN.',
+    'KEEP WORKING': 'TETAP PRODUKTIF',
+    'Practical file converters for everyday work. Start with PDF and JPG tools that run directly in your browser. More formats are being prepared.': 'Alat konversi file praktis untuk kebutuhan sehari-hari. Mulai dengan konverter PDF dan JPG yang berjalan langsung di browser. Format lainnya sedang disiapkan.',
+    'EXPLORE ALL TOOLS': 'JELAJAHI SEMUA ALAT',
+    'PDF TO JPG': 'PDF KE JPG',
+    'JPG TO PDF': 'JPG KE PDF',
+    'PDF TO WORD': 'PDF KE WORD',
+    'PDF TO POWERPOINT': 'PDF KE POWERPOINT',
+    'PDF TO EXCEL': 'PDF KE EXCEL',
+    'WORD TO PDF': 'WORD KE PDF',
+    'POWERPOINT TO PDF': 'POWERPOINT KE PDF',
+    'EXCEL TO PDF': 'EXCEL KE PDF',
+    'Convert every PDF page into high-quality JPG images.': 'Ubah setiap halaman PDF menjadi gambar JPG berkualitas tinggi.',
+    'Combine multiple JPG images into one PDF document.': 'Gabungkan beberapa gambar JPG menjadi satu dokumen PDF.',
+    'Turn PDF text into an editable Word document.': 'Ubah teks PDF menjadi dokumen Word yang dapat diedit.',
+    'Create presentation slides from PDF pages.': 'Buat slide presentasi dari halaman PDF.',
+    'Extract tabular information into a spreadsheet.': 'Ekstrak informasi berbentuk tabel ke spreadsheet.',
+    'Convert Word documents into shareable PDF files.': 'Konversi dokumen Word menjadi file PDF yang mudah dibagikan.',
+    'Export presentation slides as a PDF document.': 'Ekspor slide presentasi sebagai dokumen PDF.',
+    'Convert spreadsheet sheets into a PDF document.': 'Konversi lembar spreadsheet menjadi dokumen PDF.',
+    'AVAILABLE NOW': 'SUDAH TERSEDIA',
+    'IN DEVELOPMENT': 'SEDANG DIKEMBANGKAN',
+    'OPEN CONVERTER': 'BUKA KONVERTER',
+
   const attrs = ['aria-label', 'placeholder', 'title', 'alt'];
   const reverse = Object.fromEntries(Object.entries(enToId).map(([en, id]) => [id, en]));
   const isEnglishRoute = window.location.pathname.startsWith('/en/');
@@ -465,8 +490,8 @@
 
   function updateLocalizedLinks() {
     const links = language === 'en'
-      ? { '/artikel/': '/en/articles/', '/buat-cv-gratis/': '/en/free-cv-builder/', '/alat/': '/tools/' }
-      : { '/en/articles/': '/artikel/', '/en/free-cv-builder/': '/buat-cv-gratis/', '/tools/': '/alat/' };
+      ? { '/artikel/': '/en/articles/', '/buat-cv-gratis/': '/en/free-cv-builder/', '/alat/': '/tools/', '/alat/pdf-ke-jpg/': '/tools/pdf-to-jpg/', '/alat/jpg-ke-pdf/': '/tools/jpg-to-pdf/' }
+      : { '/en/articles/': '/artikel/', '/en/free-cv-builder/': '/buat-cv-gratis/', '/tools/': '/alat/', '/tools/pdf-to-jpg/': '/alat/pdf-ke-jpg/', '/tools/jpg-to-pdf/': '/alat/jpg-ke-pdf/' };
     root.querySelectorAll('a[href]').forEach(anchor => {
       const href = anchor.getAttribute('href');
       if (links[href]) anchor.setAttribute('href', links[href]);

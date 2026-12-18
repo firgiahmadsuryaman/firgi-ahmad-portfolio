@@ -8,7 +8,7 @@ import {
   ArrowUpRight, ArrowDown, ArrowRight, X, Menu, Github, Linkedin,
   Download, Pause, Play, Search, Plus, Minus, ChevronLeft, ChevronRight,
   ExternalLink, Code2, Terminal, Layers3, Database, Cpu, Globe2,
-  BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles, BookOpen
+  BriefcaseBusiness, GraduationCap, Mail, Send, Check, Sparkles, BookOpen, FileImage, FileSpreadsheet, FileText, Presentation
 } from 'lucide-react';
 import archive from './data/projects.json';
 import certifications from './data/certifications.json';
@@ -36,6 +36,69 @@ function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   const enabled = useContext(MotionContext);
   const Component = motion[as];
   return <Component className={className} initial={enabled ? { opacity: 0, y: 32 } : false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.12 }} transition={{ duration: enabled ? 0.75 : 0, delay, ease: EASE }}>{children}</Component>;
+}
+
+const FORMAT_ICONS = {
+  PDF: FileText,
+  JPG: FileImage,
+  DOCX: FileText,
+  PPTX: Presentation,
+  XLSX: FileSpreadsheet,
+};
+
+function ConversionMark({ from, to }) {
+  const FromIcon = FORMAT_ICONS[from];
+  const ToIcon = FORMAT_ICONS[to];
+  return <span className="tools-format-flow" aria-label={`${from} to ${to}`}>
+    <span className={`tools-format-file format-${from.toLowerCase()}`}>
+      <FromIcon size={19} strokeWidth={1.8} /><b>{from}</b>
+    </span>
+    <ArrowRight className="tools-format-arrow" size={17} aria-hidden="true" />
+    <span className={`tools-format-file format-${to.toLowerCase()}`}>
+      <ToIcon size={19} strokeWidth={1.8} /><b>{to}</b>
+    </span>
+  </span>;
+}
+
+function ToolsPromo() {
+  const items = [
+    { title: 'PDF TO JPG', from: 'PDF', to: 'JPG', description: 'Convert every PDF page into high-quality JPG images.', href: '/tools/pdf-to-jpg/', available: true },
+    { title: 'JPG TO PDF', from: 'JPG', to: 'PDF', description: 'Combine multiple JPG images into one PDF document.', href: '/tools/jpg-to-pdf/', available: true },
+    { title: 'PDF TO WORD', from: 'PDF', to: 'DOCX', description: 'Turn PDF text into an editable Word document.', available: false },
+    { title: 'PDF TO POWERPOINT', from: 'PDF', to: 'PPTX', description: 'Create presentation slides from PDF pages.', available: false },
+    { title: 'PDF TO EXCEL', from: 'PDF', to: 'XLSX', description: 'Extract tabular information into a spreadsheet.', available: false },
+    { title: 'WORD TO PDF', from: 'DOCX', to: 'PDF', description: 'Convert Word documents into shareable PDF files.', available: false },
+    { title: 'POWERPOINT TO PDF', from: 'PPTX', to: 'PDF', description: 'Export presentation slides as a PDF document.', available: false },
+    { title: 'EXCEL TO PDF', from: 'XLSX', to: 'PDF', description: 'Convert spreadsheet sheets into a PDF document.', available: false },
+  ];
+
+  return <section id="tools" className="tools-promo section-wrap" aria-labelledby="tools-promo-title">
+    <Reveal className="tools-promo-heading">
+      <div>
+        <span className="eyebrow">FREE PDF & DOCUMENT TOOLS</span>
+        <h2 id="tools-promo-title">CONVERT DOCUMENTS.<br/>KEEP WORKING<span className="accent">.</span></h2>
+      </div>
+      <div className="tools-promo-intro">
+        <p>Practical file converters for everyday work. Start with PDF and JPG tools that run directly in your browser. More formats are being prepared.</p>
+        <a className="text-link" href="/tools/">EXPLORE ALL TOOLS <ArrowRight size={19}/></a>
+      </div>
+    </Reveal>
+    <div className="tools-promo-grid">
+      {items.map(item => item.available
+        ? <a className="tools-promo-card is-available" href={item.href} key={item.title}>
+            <ConversionMark from={item.from} to={item.to}/>
+            <span className="tools-promo-status">AVAILABLE NOW</span>
+            <h3>{item.title}</h3><p>{item.description}</p>
+            <span className="tools-promo-open">OPEN CONVERTER <ArrowUpRight size={14}/></span>
+          </a>
+        : <article className="tools-promo-card is-planned" key={item.title} aria-label={item.title + ' — in development'}>
+            <ConversionMark from={item.from} to={item.to}/>
+            <span className="tools-promo-status">IN DEVELOPMENT</span>
+            <h3>{item.title}</h3><p>{item.description}</p>
+          </article>
+      )}
+    </div>
+  </section>;
 }
 
 function MediaImage({ src, alt, className = '', priority = false }) {
@@ -424,6 +487,7 @@ function App() {
             <span><b>05</b> NO LOGIN · DATA STORED IN YOUR BROWSER</span>
           </div>
         </section>
+        <ToolsPromo/>
         <Portfolio onProject={setProject}/>
         <ArticlesPreview/>
         <Recognition/>
