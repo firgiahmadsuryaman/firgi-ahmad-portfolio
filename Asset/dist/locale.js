@@ -4,7 +4,7 @@
   if (!root) return;
 
   const enToId = {
-    'Certifications': 'Sertifikasi', 'Projects': 'Proyek', 'Recognition': 'Pencapaian', 'About': 'Tentang', 'Journey': 'Perjalanan', 'Contact': 'Kontak', 'Home': 'Beranda',
+    'Certifications': 'Sertifikasi', 'Projects': 'Proyek', 'Tools': 'Alat', 'Recognition': 'Pencapaian', 'About': 'Tentang', 'Journey': 'Perjalanan', 'Contact': 'Kontak', 'Home': 'Beranda',
     'Motion ': 'Animasi ', 'on': 'aktif', 'off': 'nonaktif', 'Let’s talk': 'Mari berdiskusi', 'Pause animations': 'Jeda animasi', 'Enable animations': 'Aktifkan animasi',
     'Close menu': 'Tutup menu', 'Open menu': 'Buka menu', 'Main navigation': 'Navigasi utama', 'Mobile navigation': 'Navigasi seluler', 'Skip to projects': 'Lewati ke proyek',
     'BUILDING DIGITAL PRODUCTS': 'MEMBANGUN PRODUK DIGITAL', 'Hello, I’m': 'Halo, saya',
@@ -465,8 +465,8 @@
 
   function updateLocalizedLinks() {
     const links = language === 'en'
-      ? { '/artikel/': '/en/articles/', '/buat-cv-gratis/': '/en/free-cv-builder/' }
-      : { '/en/articles/': '/artikel/', '/en/free-cv-builder/': '/buat-cv-gratis/' };
+      ? { '/artikel/': '/en/articles/', '/buat-cv-gratis/': '/en/free-cv-builder/', '/alat/': '/tools/' }
+      : { '/en/articles/': '/artikel/', '/en/free-cv-builder/': '/buat-cv-gratis/', '/tools/': '/alat/' };
     root.querySelectorAll('a[href]').forEach(anchor => {
       const href = anchor.getAttribute('href');
       if (links[href]) anchor.setAttribute('href', links[href]);
