@@ -46,6 +46,31 @@ for (const name of toolNames[1]) {
 }
 
 const converter = await readFile("tools/assets/converter.js", "utf8");
+const converterPages = [
+  ["tools/pdf-to-jpg/index.html", "Cancel selection", "Download ZIP"],
+  ["tools/jpg-to-pdf/index.html", "Cancel selection", "Download PDF"],
+  ["alat/pdf-ke-jpg/index.html", "Batal pilihan", "Unduh ZIP"],
+  ["alat/jpg-ke-pdf/index.html", "Batal pilihan", "Unduh PDF"]
+];
+for (const [file, cancelLabel, downloadLabel] of converterPages) {
+  const html = await readFile(file, "utf8");
+  for (const token of [
+    'id="clearButton"',
+    'id="downloadButton"',
+    cancelLabel,
+    downloadLabel,
+    'id="processButton"'
+  ]) {
+    if (!html.includes(token)) {
+      console.error("Missing manual file selection/download control in " + file + ": " + token);
+      process.exitCode = 1;
+    }
+  }
+  if (!html.includes('id="downloadButton" type="button" hidden')) {
+    console.error("Download must remain hidden until conversion completes in " + file + ".");
+    process.exitCode = 1;
+  }
+}
 try { new Function(converter); }
 catch (error) {
   console.error("Converter JavaScript syntax error: " + error.message);
@@ -65,6 +90,13 @@ for (const token of [
   "pdf.embedJpg(prepared.bytes)",
   "canvas.toBlob",
   "0xff",
+  "refreshControls",
+  "input.disabled = busy || hasSelection",
+  "clearPendingDownload",
+  "prepareDownload",
+  'downloadButton?.addEventListener("click"',
+  "Cancel selection",
+  "Batal pilihan",
   "30 * 1024 * 1024",
   "60 * 1024 * 1024",
   "conversion_succeeded",
@@ -81,6 +113,14 @@ if (/fetch\s*\(/.test(converter)) {
 }
 if (converter.includes("pdf.destroy()")) {
   console.error("PDF.js 6 does not expose PDFDocumentProxy.destroy(); clean up the loadingTask instead.");
+  process.exitCode = 1;
+}
+if (/triggerDownload\((?:archive|output),/.test(converter)) {
+  console.error("Conversions must prepare a result first and wait for an explicit user download click.");
+  process.exitCode = 1;
+}
+if (converter.includes("remove.addEventListener")) {
+  console.error("Selected batches must be replaced only through the explicit Cancel selection action.");
   process.exitCode = 1;
 }
 
