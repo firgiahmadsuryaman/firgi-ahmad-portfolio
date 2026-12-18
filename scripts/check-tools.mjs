@@ -98,6 +98,29 @@ const app = await readFile("src/app.jsx", "utf8");
 const locale = await readFile("Asset/dist/locale.js", "utf8");
 const rootHtml = await readFile("index.html", "utf8");
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+const navCvIndex = app.indexOf("['cv-tool', 'Free CV Builder']");
+const navToolsIndex = app.indexOf("['tools', 'Tools']");
+if (navCvIndex < 0 || navToolsIndex < 0 || navCvIndex > navToolsIndex) {
+  console.error("Homepage navigation must show Free CV Builder before Tools.");
+  process.exitCode = 1;
+}
+for (const token of [
+  'className="language-toggle"',
+  'data-lang-option="en"',
+  'data-lang-option="id"',
+  "window.location.assign(nextLanguage === 'en' ? '/en/' : '/')"
+]) {
+  if (!app.includes(token)) {
+    console.error("Missing persistent EN/ID switcher integration: " + token);
+    process.exitCode = 1;
+  }
+}
+for (const [index, html] of pages.entries()) {
+  if (!html.includes('src="/Asset/img/fa-monogram.svg"')) {
+    console.error("Firgi Tools page " + index + " must use the portfolio FA monogram.");
+    process.exitCode = 1;
+  }
+}
 for (const [file, token] of [
   ["src/app.jsx", "['tools', 'Tools']"],
   ["src/app.jsx", "'/tools/'"],
