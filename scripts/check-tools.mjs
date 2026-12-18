@@ -124,7 +124,7 @@ if (/triggerDownload\((?:archive|output),/.test(converter)) {
   process.exitCode = 1;
 }
 const downloadHandlerStart = converter.indexOf('downloadButton?.addEventListener("click"');
-const downloadHandlerEnd = converter.indexOf('clearPendingDownload();', downloadHandlerStart);
+const downloadHandlerEnd = converter.indexOf('  });\\n  clearPendingDownload();', downloadHandlerStart);
 const downloadHandler = converter.slice(downloadHandlerStart, downloadHandlerEnd);
 if (downloadHandlerStart < 0 ||
     !downloadHandler.includes("triggerDownload(pendingDownload.blob, pendingDownload.name)") ||
