@@ -124,12 +124,6 @@ function Magnetic({ children, className = '', ...props }) {
 function Header({ enabled, onToggle }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
-  const isEnglishRoute = window.location.pathname.startsWith('/en/');
-  const toggleLanguage = () => {
-    const nextLanguage = isEnglishRoute ? 'id' : 'en';
-    try { localStorage.setItem('firgi-language', nextLanguage); } catch {}
-    window.location.assign(nextLanguage === 'en' ? '/en/' : '/');
-  };
   useEffect(() => {
     const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-15% 0px -65% 0px' });
     document.querySelectorAll('main > section[id]').forEach(el => observer.observe(el));
@@ -140,13 +134,12 @@ function Header({ enabled, onToggle }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const links = [['portfolio', 'Projects'], ['cv-tool', 'Free CV Builder'], ['tools', 'Tools'], ['articles', 'Articles'], ['certifications', 'Certifications'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
+  const links = [['portfolio', 'Projects'], ['tools', 'Tools'], ['cv-tool', 'Free CV Builder'], ['articles', 'Articles'], ['certifications', 'Certifications'], ['focus', 'Focus'], ['approach', 'Approach'], ['about', 'About'], ['journey', 'Journey'], ['contact', 'Contact']];
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label="Firgi Ahmad, home"><img className="brand-symbol" src="/Asset/img/fa-monogram.svg" alt="" width="34" height="26"/><span className="brand-name">FIRGI AHMAD</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{links.map(([id, label]) => <a key={id} href={id === 'tools' ? '/tools/' : id === 'cv-tool' ? '/buat-cv-gratis/' : id === 'articles' ? '/artikel/' : `#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
     <div className="header-actions">
       <button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Motion on' : 'Motion off'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button>
-      <button className="language-toggle" type="button" onClick={toggleLanguage} data-current-lang={isEnglishRoute ? 'en' : 'id'} aria-label="EN / ID" title="EN / ID"><span data-lang-option="en">EN</span><i>/</i><span data-lang-option="id">ID</span></button>
       <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
       <button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     </div>

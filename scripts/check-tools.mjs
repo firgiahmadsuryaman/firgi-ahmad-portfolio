@@ -98,22 +98,25 @@ const app = await readFile("src/app.jsx", "utf8");
 const locale = await readFile("Asset/dist/locale.js", "utf8");
 const rootHtml = await readFile("index.html", "utf8");
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
-const navCvIndex = app.indexOf("['cv-tool', 'Free CV Builder']");
+const navProjectsIndex = app.indexOf("['portfolio', 'Projects']");
 const navToolsIndex = app.indexOf("['tools', 'Tools']");
-if (navCvIndex < 0 || navToolsIndex < 0 || navCvIndex > navToolsIndex) {
-  console.error("Homepage navigation must show Free CV Builder before Tools.");
+const navCvIndex = app.indexOf("['cv-tool', 'Free CV Builder']");
+if (navProjectsIndex < 0 || navToolsIndex < 0 || navCvIndex < 0 || !(navProjectsIndex < navToolsIndex && navToolsIndex < navCvIndex)) {
+  console.error("Homepage navigation must follow Projects, Tools, then Free CV Builder.");
   process.exitCode = 1;
 }
-for (const token of [
-  'className="language-toggle"',
-  'data-lang-option="en"',
-  'data-lang-option="id"',
-  "window.location.assign(nextLanguage === 'en' ? '/en/' : '/')"
-]) {
-  if (!app.includes(token)) {
-    console.error("Missing persistent EN/ID switcher integration: " + token);
-    process.exitCode = 1;
-  }
+if (app.includes('className="language-toggle"') || app.includes("const toggleLanguage")) {
+  console.error("The EN/ID switcher must remain owned by the existing locale.js layer.");
+  process.exitCode = 1;
+}
+try { new Function(locale); }
+catch (error) {
+  console.error("Locale JavaScript syntax error: " + error.message);
+  process.exitCode = 1;
+}
+if (!locale.includes("button.addEventListener('click'") || !locale.includes("button.className = 'language-toggle'")) {
+  console.error("The original locale layer must create and wire the EN/ID switcher.");
+  process.exitCode = 1;
 }
 for (const [index, html] of pages.entries()) {
   if (!html.includes('src="/Asset/img/fa-monogram.svg"')) {
@@ -142,6 +145,10 @@ if (packageJson.scripts.check !== "node scripts/check.mjs && node scripts/check-
 
 const portfolioCss = await readFile("src/styles.css", "utf8");
 const toolCardsHtml = [enLanding, idLanding].join("\n");
+if (portfolioCss.includes(".desktop-nav{display:none}.menu-toggle{display:inline-flex}")) {
+  console.error("Firgi Tools styles must not override the original portfolio navigation breakpoint.");
+  process.exitCode = 1;
+}
 for (const token of [
   "function ToolsPromo()",
   '<section id="tools" className="tools-promo section-wrap"',
