@@ -214,19 +214,85 @@
     }
   }
 
+  function hasJpegSignature(bytes) {
+    return bytes && bytes.length >= 3 &&
+      bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  }
+
   async function imageDimensions(file) {
     const url = URL.createObjectURL(file);
     try {
       const dimensions = await new Promise((resolve, reject) => {
         const image = new Image();
         image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
-        image.onerror = () => reject(new Error("Could not read " + file.name + ". The image may be damaged."));
+        image.onerror = () => reject(new Error("Could not read " + file.name + ". The image may be damaged or unsupported by this browser."));
         image.src = url;
       });
       return dimensions;
     } finally {
       URL.revokeObjectURL(url);
     }
+  }
+
+  async function rasterizeJpeg(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const image = await new Promise((resolve, reject) => {
+        const element = new Image();
+        element.onload = () => resolve(element);
+        element.onerror = () => reject(new Error("Could not decode " + file.name + ". Open it in an image editor and save it as a standard JPG/JPEG."));
+        element.src = url;
+      });
+
+      const sourceWidth = image.naturalWidth;
+      const sourceHeight = image.naturalHeight;
+      if (!sourceWidth || !sourceHeight) {
+        throw new Error("Could not read the dimensions of " + file.name + ".");
+      }
+
+      // Limit canvas dimensions when normalizing unusual or mislabeled image files.
+      const scale = Math.min(1, 6000 / Math.max(sourceWidth, sourceHeight));
+      const width = Math.max(1, Math.round(sourceWidth * scale));
+      const height = Math.max(1, Math.round(sourceHeight * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d", { alpha: false });
+      if (!context) throw new Error("Your browser could not prepare " + file.name + " for PDF conversion.");
+
+      // Flatten transparent pixels onto white so the resulting JPEG is valid and predictable.
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(image, 0, 0, width, height);
+
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(result => {
+          if (result) resolve(result);
+          else reject(new Error("Your browser could not encode " + file.name + " as JPEG."));
+        }, "image/jpeg", 0.94);
+      });
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      if (!hasJpegSignature(bytes)) {
+        throw new Error("The browser did not produce a valid JPEG for " + file.name + ".");
+      }
+      return { bytes, width, height };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function prepareJpegForPdf(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (hasJpegSignature(bytes)) {
+      return { bytes, dimensions: await imageDimensions(file) };
+    }
+
+    // Some files use a .jpg name or image/jpeg MIME type without containing JPEG data.
+    const normalized = await rasterizeJpeg(file);
+    return {
+      bytes: normalized.bytes,
+      dimensions: { width: normalized.width, height: normalized.height }
+    };
   }
 
   async function convertJpgToPdf() {
@@ -245,8 +311,23 @@
       const size = pageSize.value;
       for (let index = 0; index < selectedFiles.length; index += 1) {
         const file = selectedFiles[index];
-        const dimensions = await imageDimensions(file);
-        const jpg = await pdf.embedJpg(new Uint8Array(await file.arrayBuffer()));
+        const prepared = await prepareJpegForPdf(file);
+        let jpg;
+        try {
+          jpg = await pdf.embedJpg(prepared.bytes);
+        } catch (embedError) {
+          // Re-encode once if the file has a JPEG header but uses an encoding pdf-lib cannot parse.
+          try {
+            const normalized = await rasterizeJpeg(file);
+            jpg = await pdf.embedJpg(normalized.bytes);
+            prepared.dimensions = { width: normalized.width, height: normalized.height };
+          } catch (normalizationError) {
+            throw new Error(
+              "Could not convert " + file.name + " into a valid JPEG. Try opening it and saving it again as JPG/JPEG."
+            );
+          }
+        }
+        const dimensions = prepared.dimensions;
         let pageWidth;
         let pageHeight;
         if (size === "a4") {
