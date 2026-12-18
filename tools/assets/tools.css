@@ -13,3 +13,7 @@
 .format-file.format-xlsx{color:#86efac;border-color:#32654b;background:#12271d}
 .conversion-arrow{width:17px;height:17px;color:#8196b2;flex:0 0 auto}
 @media(max-width:600px){.format-file{width:34px;height:40px}.conversion-mark{gap:5px}}
+
+/* Use the same FA monogram as the main portfolio header. */
+.brand-symbol{display:block;width:36px;height:30px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 9px #168bff35)}
+@media(max-width:760px){.brand-symbol{width:33px;height:28px}}
